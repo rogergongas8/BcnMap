@@ -47,8 +47,8 @@ services:
       - GROQ_API_KEY=${GROQ_API_KEY}
       - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
       - AQICN_API_KEY=${AQICN_API_KEY}
-      - TMB_APP_ID=6fedcdb0
-      - TMB_APP_KEY=030821a40ec558ee757ef5b33bb845df
+      - TMB_APP_ID=${TMB_APP_ID}
+      - TMB_APP_KEY=${TMB_APP_KEY}
       - BROADCAST_CONNECTION=reverb
       - REVERB_APP_ID=bcnlive
       - REVERB_APP_KEY=bcnlive_key
@@ -115,8 +115,8 @@ services:
       - GROQ_API_KEY=${GROQ_API_KEY}
       - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
       - AQICN_API_KEY=${AQICN_API_KEY}
-      - TMB_APP_ID=6fedcdb0
-      - TMB_APP_KEY=030821a40ec558ee757ef5b33bb845df
+      - TMB_APP_ID=${TMB_APP_ID}
+      - TMB_APP_KEY=${TMB_APP_KEY}
       - BROADCAST_CONNECTION=reverb
       - REVERB_APP_ID=bcnlive
       - REVERB_APP_KEY=bcnlive_key
