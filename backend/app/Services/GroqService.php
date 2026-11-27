@@ -109,7 +109,7 @@ PROMPT;
                 ->post(self::API_URL, [
                     'model'            => config('services.groq.model'),
                     'messages'         => $messages,
-                    'temperature'      => 0.7,
+                    'temperature'      => 0.4,
                     'max_tokens'       => 2048,
                     'reasoning_effort' => 'low',
                     'response_format' => ['type' => 'json_object'],
