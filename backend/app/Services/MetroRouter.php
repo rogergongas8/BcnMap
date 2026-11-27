@@ -21,8 +21,9 @@ class MetroRouter
 
     private function build(): void
     {
-        $stations = Cache::get('metro:stations', []);
-        $lines    = Cache::get('metro:lines',    []);
+        $metro    = app(MetroService::class);
+        $stations = $metro->getCurrent();
+        $lines    = $metro->getLines();
 
         foreach ($stations as $s) {
             if (($s['type'] ?? '') === 'metro') {

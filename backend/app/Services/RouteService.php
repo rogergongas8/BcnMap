@@ -87,9 +87,7 @@ class RouteService
 
     private function scoreRoutes(array $options, ?string $constraint): string
     {
-        $weather    = Cache::get('weather_current_es')
-                  ?? Cache::get('weather_current_ca')
-                  ?? Cache::get('weather_current_en');
+        $weather    = app(WeatherService::class)->getCurrent('es');
         $desc       = strtolower($weather['description'] ?? '');
         $windSpeed  = (float)($weather['wind_speed'] ?? 0);
         $temp       = (float)($weather['temp'] ?? 20);
@@ -199,9 +197,7 @@ class RouteService
 
             $data = $r->json();
             $congestion = $this->currentCongestion();
-            $weather    = Cache::get('weather_current_es')
-                       ?? Cache::get('weather_current_ca')
-                       ?? Cache::get('weather_current_en');
+            $weather    = app(WeatherService::class)->getCurrent('es');
             $desc       = strtolower($weather['description'] ?? '');
             $isRainy    = (bool) preg_match('/rain|llovi|lluvia|shower|drizzle|llovizn|pluja|xàfec/i', $desc);
             $isStormy   = (bool) preg_match('/storm|tormenta|thunder/i', $desc);
@@ -289,7 +285,7 @@ class RouteService
 
     private function bicingRoute(float $fromLat, float $fromLng, float $toLat, float $toLng): array
     {
-        $stations = Cache::get('bicing_current', []);
+        $stations = app(BicingService::class)->getCurrent();
         if (empty($stations)) {
             return $this->singleSegment('pedestrian', $fromLat, $fromLng, $toLat, $toLng, 'bike');
         }
@@ -561,7 +557,7 @@ class RouteService
         BusRouter $busRouter
     ): array {
         $metroRouter   = new MetroRouter();
-        $allStations   = Cache::get('metro:stations', []);
+        $allStations   = app(MetroService::class)->getCurrent();
         $metroStations = array_values(array_filter($allStations, fn($s) => ($s['type'] ?? '') === 'metro'));
         if (empty($metroStations)) return [];
 
@@ -783,7 +779,7 @@ class RouteService
 
     private function transitRoute(float $fromLat, float $fromLng, float $toLat, float $toLng): array
     {
-        $allStations   = Cache::get('metro:stations', []);
+        $allStations   = app(MetroService::class)->getCurrent();
         $metroStations = array_values(array_filter($allStations, fn($s) => ($s['type'] ?? '') === 'metro'));
 
         if (empty($metroStations)) {
@@ -1104,7 +1100,7 @@ class RouteService
      */
     private function trafficExcludeLocations(array $estados = ['cortado']): array
     {
-        $traffic = Cache::get('traffic_current', []);
+        $traffic = app(TrafficService::class)->getCurrent();
         $result  = [];
         $count   = 0;
 
@@ -1236,7 +1232,7 @@ class RouteService
 
     private function currentCongestion(): int
     {
-        $data = Cache::get('traffic_current', []);
+        $data = app(TrafficService::class)->getCurrent();
         if (empty($data)) return 30;
         $total  = count($data);
         $jammed = count(array_filter($data, fn($t) => in_array($t['estado'] ?? '', ['congestionado', 'cortado'])));

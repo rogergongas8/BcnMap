@@ -11,6 +11,9 @@ class BusRouter
     private const BASE             = 'https://api.tmb.cat/v1';
     private const CACHE_KEY        = 'bus:router:graph';
     private const CACHE_TTL        = 86400;  // 24h
+    // Snapshot of the graph shipped with the code, for hosts without a scheduler
+    // (the serverless demo). Refresh with: php artisan bus:warm-graph --snapshot
+    public  const SNAPSHOT_PATH    = 'resources/data/bus-graph.json';
     private const TRANSFER_PENALTY = 480;    // 8 min per line change (realistic wait)
     public  const BUS_SPEED_MS     = 4.2;    // ~15 km/h average BCN
 
@@ -21,7 +24,7 @@ class BusRouter
 
     public function __construct()
     {
-        $graph = Cache::get(self::CACHE_KEY);
+        $graph = Cache::get(self::CACHE_KEY) ?? $this->loadSnapshot();
         if ($graph !== null) {
             $this->stopMap       = $graph['stopMap']       ?? [];
             $this->adjacency     = $graph['adjacency']     ?? [];
@@ -30,6 +33,22 @@ class BusRouter
         }
         // If cache is empty the router will be marked empty — caller should check isEmpty().
         // Run `php artisan bus:warm-graph` or wait for scheduler to pre-warm.
+    }
+
+    private function loadSnapshot(): ?array
+    {
+        $path = base_path(self::SNAPSHOT_PATH);
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $graph = json_decode((string) file_get_contents($path), true);
+        if (!is_array($graph) || empty($graph['stopMap'])) {
+            return null;
+        }
+
+        Cache::put(self::CACHE_KEY, $graph, self::CACHE_TTL);
+        return $graph;
     }
 
     private function auth(): array
