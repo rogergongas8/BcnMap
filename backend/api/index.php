@@ -32,4 +32,10 @@ foreach ($defaults as $key => $value) {
     }
 }
 
+// The function lives at /api/index.php; without this Laravel would treat /api as
+// the base URL and strip it from /api/v1/... routes.
+$_SERVER['SCRIPT_NAME']     = '/index.php';
+$_SERVER['PHP_SELF']        = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/../public/index.php';
+
 require __DIR__ . '/../public/index.php';

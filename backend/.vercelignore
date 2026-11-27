@@ -6,3 +6,8 @@ storage/logs
 storage/framework/cache/data
 storage/framework/views
 tests
+package.json
+package-lock.json
+vite.config.js
+resources/js
+resources/css
