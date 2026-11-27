@@ -8,6 +8,16 @@ import { geocodeLabel } from '../utils/geocode'
 
 const BCN_HOME = { lat: 41.3851, lng: 2.1734, zoom: 13 }
 
+const MY_LOCATION_RE = /ubicaci[oó]n|posici[oó]n|aqu[ií]|mi\s+loc|my\s+loc/i
+
+// Origin when the visitor hasn't shared their location: whatever they are looking at.
+const fallbackOrigin = () => {
+  const center = useMapStore.getState().mapInstance?.getCenter()
+  return center
+    ? { lat: center.lat, lng: center.lng, label: 'Centro del mapa' }
+    : { lat: BCN_HOME.lat, lng: BCN_HOME.lng, label: 'Plaça Catalunya' }
+}
+
 async function executeMapActions(actions) {
   if (!Array.isArray(actions)) return
   const { flyTo } = useMapStore.getState()
@@ -61,9 +71,10 @@ async function executeMapActions(actions) {
         origin = { lat: action.origin_lat, lng: action.origin_lng, label: action.origin_label ?? 'Mi ubicación' }
       } else if (userLoc) {
         origin = { ...userLoc, label: 'Mi ubicación' }
-      } else if (action.origin_label) {
+      } else if (action.origin_label && !MY_LOCATION_RE.test(action.origin_label)) {
         origin = await geocodeLabel(action.origin_label + ' Barcelona')
       }
+      if (!origin) origin = fallbackOrigin()
 
       let dest = null
       if (action.dest_lat != null && action.dest_lng != null) {
@@ -101,13 +112,12 @@ async function executeMapActions(actions) {
       if (action.origin_lat != null && action.origin_lng != null) {
         origin = { lat: action.origin_lat, lng: action.origin_lng, label: action.origin_label ?? 'Origen' }
       } else if (action.origin_label) {
-        const isMyLocation = /ubicaci[oó]n|posici[oó]n|aqu[ií]|mi\s+loc/i.test(action.origin_label)
-        origin = isMyLocation && userLoc
-          ? { ...userLoc, label: 'Mi ubicación' }
-          : await geocodeLabel(action.origin_label + ' Barcelona')
+        const isMyLocation = MY_LOCATION_RE.test(action.origin_label)
+        if (!isMyLocation) origin = await geocodeLabel(action.origin_label + ' Barcelona')
       }
-      // Fallback to GPS location
+      // Fallback to GPS location, then to the map centre
       if (!origin && userLoc) origin = { ...userLoc, label: 'Mi ubicación' }
+      if (!origin) origin = fallbackOrigin()
 
       let dest = null
       if (action.dest_lat != null && action.dest_lng != null) {
