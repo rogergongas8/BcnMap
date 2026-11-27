@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -71,8 +72,9 @@ REGLAS CRÍTICAS:
 - REFERENCIA VISUAL: Si el usuario pidió buscar cerca de un monumento, parque o lugar famoso (ej. "Sagrada Familia", "Parc Güell"), INVENTA un POI para ese monumento usando sus coordenadas exactas e inclúyelo dentro del array de "show_pois" junto a los resultados. Ponle category: "monument" o similar, para que el usuario vea el punto de referencia en el mapa.
 - Si el usuario PREGUNTA por un lugar concreto (recomiéndame, cuál está más cerca, cuál es mejor) → "open_place" + "fly_to". Nunca uses plan_trip ni calculate_route para recomendaciones.
 - Si el usuario quiere ir a algún sitio SIN especificar modo (llévame, quiero ir, cómo llego, dame ruta) → usa "plan_trip". El sistema calculará el modo óptimo automáticamente.
-- Si el usuario especifica modo explícito ("en metro", "a pie", "en bici", "en coche") → usa "calculate_route" con ese modo.
-- "constraint" en plan_trip captura restricciones: "tengo prisa", "sin metro", "con bici", "prefiero no conducir", etc.
+- Si el usuario pide metro, bus o transporte público ("en metro", "en bus", "en transporte público") → usa "plan_trip" y pon esa petición en "constraint". El sistema recomendará ese modo y mostrará las alternativas.
+- Si el usuario pide ir "a pie", "en bici" o "en coche" → usa "calculate_route" con mode foot, bike o car.
+- "constraint" en plan_trip es OBLIGATORIO cuando el usuario menciona cualquier modo o preferencia: cópialo con sus palabras ("transporte público", "en metro", "sin coche", "prefiero no conducir", "tengo prisa", "odio el calor"). Solo es null si no menciona ninguna.
 - Nunca inicies una ruta sin que el usuario la pida.
 
 REGLAS PARA open_place:
@@ -104,16 +106,13 @@ PROMPT;
         $messages[] = ['role' => 'user', 'content' => $userMessage];
 
         try {
-            $response = Http::withToken(config('services.groq.key'))
-                ->timeout(20)
-                ->post(self::API_URL, [
-                    'model'            => config('services.groq.model'),
-                    'messages'         => $messages,
-                    'temperature'      => 0.4,
-                    'max_tokens'       => 2048,
-                    'reasoning_effort' => 'low',
-                    'response_format' => ['type' => 'json_object'],
-                ]);
+            $response = $this->complete(20, [
+                'messages'         => $messages,
+                'temperature'      => 0.4,
+                'max_tokens'       => 2048,
+                'reasoning_effort' => 'low',
+                'response_format' => ['type' => 'json_object'],
+            ]);
 
             if (!$response->successful()) {
                 Log::error('Groq API error: ' . $response->status() . ' ' . $response->body());
@@ -137,6 +136,28 @@ PROMPT;
             Log::error('GroqService exception: ' . $e->getMessage());
             return $this->errorResponse();
         }
+    }
+
+    /**
+     * POST to Groq with the configured model. On a rate limit (429) it retries once
+     * with the fallback model, which has its own per-minute quota on the free tier.
+     */
+    private function complete(int $timeout, array $payload): Response
+    {
+        $send = fn (string $model) => Http::withToken(config('services.groq.key'))
+            ->timeout($timeout)
+            ->post(self::API_URL, ['model' => $model] + $payload);
+
+        $model    = (string) config('services.groq.model');
+        $fallback = (string) config('services.groq.fallback_model');
+        $response = $send($model);
+
+        if ($response->status() === 429 && $fallback !== '' && $fallback !== $model) {
+            Log::warning("Groq: {$model} rate-limited, retrying with {$fallback}");
+            $response = $send($fallback);
+        }
+
+        return $response;
     }
 
     private function extractJson(string $content): ?array
@@ -181,15 +202,12 @@ NO uses saludos. Escribe máximo 3 líneas o 2 párrafos cortos.
 PROMPT;
 
         try {
-            $response = Http::withToken(config('services.groq.key'))
-                ->timeout(10)
-                ->post(self::API_URL, [
-                    'model'            => config('services.groq.model'),
-                    'messages'         => [['role' => 'user', 'content' => $prompt]],
-                    'temperature'      => 0.6,
-                    'max_tokens'       => 800,
-                    'reasoning_effort' => 'low',
-                ]);
+            $response = $this->complete(10, [
+                'messages'         => [['role' => 'user', 'content' => $prompt]],
+                'temperature'      => 0.6,
+                'max_tokens'       => 800,
+                'reasoning_effort' => 'low',
+            ]);
 
             if ($response->successful()) {
                 $content = $response->json('choices.0.message.content');

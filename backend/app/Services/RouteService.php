@@ -85,6 +85,54 @@ class RouteService
         return $result;
     }
 
+    /**
+     * Reads the trip constraint the chat sends (free text in ca/es/en) into
+     * exclusions, preferred modes and flags.
+     *
+     * @return array{no: array<string,bool>, allowed: list<string>, hurry: bool, hate_heat: bool}
+     */
+    private function parseConstraint(?string $constraint): array
+    {
+        $c   = mb_strtolower(trim((string) $constraint));
+        $has = fn (string $re) => $c !== '' && (bool) preg_match($re . 'iu', $c);
+        $neg = '(?:sin|sense|no|without|avoid|evitar|evita|ni)\\s+(?:el |la |en |amb |usar |the |a )?';
+
+        $words = [
+            'metro'  => '(?:metro|subway|underground|tube)',
+            'bus'    => '(?:bus|autob[uú]s|busos)',
+            'bicing' => '(?:bici|bicis|bicing|bicicleta|bike|cycling)',
+            'car'    => '(?:coche|cotxe|car|taxi|conducir|conduir|driving|drive)',
+        ];
+
+        $no = [];
+        foreach ($words as $mode => $w) {
+            $no[$mode] = $has("/{$neg}{$w}\\b/");
+        }
+        $no['car'] = $no['car'] || $has('/no\\s+(?:quiero|vull|want to)\\s+(?:conducir|conduir|drive)|prefiero no conducir|prefereixo no conduir/');
+
+        $allowed = [];
+        if ($has('/transporte?\\s+p[uú]blic|public\\s+transport|\\btransit\\b/')) {
+            $allowed = ['metro', 'bus'];
+        }
+        foreach ($words as $mode => $w) {
+            // A plain mention ("en metro", "by bike") that is not part of an exclusion.
+            if (!$no[$mode] && $has("/(?<![a-z])(?:en|amb|by|con|in|per|with)?\\s*{$w}\\b/") && !$has("/{$neg}{$w}\\b/")) {
+                $allowed[] = $mode;
+            }
+        }
+        if ($has('/a pie|a peu|caminando|caminant|andando|\\bwalk(?:ing)?\\b|on foot/')) {
+            $allowed[] = 'foot';
+        }
+        $allowed = array_values(array_unique(array_filter($allowed, fn ($m) => !($no[$m] ?? false))));
+
+        return [
+            'no'        => $no,
+            'allowed'   => $allowed,
+            'hurry'     => $has('/prisa|pressa|r[aà]pid|urgent|hurry|quick|fast|corriendo/'),
+            'hate_heat' => $has('/calor|\\bheat\\b|\\bhot\\b/'),
+        ];
+    }
+
     private function scoreRoutes(array $options, ?string $constraint): string
     {
         $weather    = app(WeatherService::class)->getCurrent('es');
@@ -100,12 +148,14 @@ class RouteService
         $congestion     = $this->currentCongestion();
         $congestionPenalty = 1.0 + max(0, min(1.5, ($congestion - 20) / 50));
 
-        $noMetro    = $constraint && preg_match('/sin metro|no metro|sense metro/i', $constraint);
-        $noBici     = $constraint && preg_match('/sin bici|no bici|sense bici/i', $constraint);
-        $noBus      = $constraint && preg_match('/sin bus|no bus|sense bus/i', $constraint);
-        $noCoche    = $constraint && preg_match('/sin coche|no coche|sense cotxe|a pie|a peu/i', $constraint);
-        $hurry      = $constraint && preg_match('/prisa|ràpid|rapido|urgent/i', $constraint);
-        $hateHeat   = $constraint && preg_match('/calor/i', $constraint);
+        $prefs      = $this->parseConstraint($constraint);
+        $noMetro    = $prefs['no']['metro'];
+        $noBici     = $prefs['no']['bicing'];
+        $noBus      = $prefs['no']['bus'];
+        $noCoche    = $prefs['no']['car'];
+        $hurry      = $prefs['hurry'];
+        $hateHeat   = $prefs['hate_heat'];
+        $allowed    = $prefs['allowed'];   // modes the user asked for; empty = no preference
 
         // Walking distance = baseline for proximity thresholds
         $walkDist    = (float)(($options['foot']['distance'] ?? 0));
@@ -155,6 +205,10 @@ class RouteService
                     if (!$isClose && $congestion > 40) $score *= 1.0 + max(0, ($congestion - 40) / 150);
                     break;
             }
+
+            // The user asked for specific modes ("en metro", "transporte público"…):
+            // push the rest well back, but keep them so there is always a recommendation.
+            if ($allowed && !in_array($mode, $allowed, true) && $score !== PHP_INT_MAX) $score *= 10.0;
 
             // Con prisa: penalizar modos lentos aún más
             if ($hurry && $mode === 'foot' && $distance > 1500) $score *= 1.5;
