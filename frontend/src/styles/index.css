@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Ciutat de nit — see DESIGN.md */
+  --night-0: #07090C;
+  --night-1: #0E1116;
+  --night-2: #151920;
+  --night-3: #1E232C;
+  --line:    #262C36;
+  --ink-1:   #EDEFF2;
+  --ink-2:   #A3ABB6;
+  --ink-3:   #8A939F;
+  --sodium:  #F3B95F;
+  --sodium-ink: #1A1204;
+  --ok:   #4CC38A;
+  --warn: #FF9F43;
+  --bad:  #FF5D63;
+  --me:   #4C9BFF;
+  --font-ui: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: dark;
+}
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -13,34 +34,58 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #0C0B09;
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    background: var(--night-0);
+    color: var(--ink-1);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection { background: rgba(243, 185, 95, 0.35); color: var(--ink-1); }
+  input, textarea { caret-color: var(--sodium); }
+
+  :focus-visible {
+    outline: 2px solid var(--sodium);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button:focus:not(:focus-visible) { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer utilities {
   /* Solid panel */
   .panel {
-    background: #151210;
-    border: 1px solid #2C2926;
-    border-radius: 8px;
+    background: var(--night-1);
+    border: 1px solid var(--line);
+    border-radius: 10px;
   }
   .panel-inner {
-    background: #211F1B;
-    border: 1px solid #2C2926;
-    border-radius: 6px;
-  }
-
-  /* Legacy glass — mantenim per compatibilitat */
-  .panel-glass {
-    background: #151210;
-    border: 1px solid #2C2926;
+    background: var(--night-2);
+    border: 1px solid var(--line);
     border-radius: 8px;
   }
 
-  /* Typographic utilities */
-  .font-syne  { font-family: 'Bricolage Grotesque', sans-serif; }
-  .font-imono { font-family: 'IBM Plex Mono', monospace; }
+  /* Floating panel over the map: the blur keeps the street grid legible underneath */
+  .panel-glass {
+    background: rgba(14, 17, 22, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Legacy class names now point at the single UI face; numbers stay tabular */
+  .font-syne  { font-family: var(--font-ui); letter-spacing: -0.01em; }
+  .font-imono { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 
   /* Accent bar (3px left edge on transport cards) */
   .accent-bar {
@@ -50,26 +95,26 @@
   }
 
   /* Text scale — warm grays with real contrast */
-  .text-hi   { color: #F7F6F4; }
-  .text-mid  { color: #B0ACA7; }
-  .text-lo   { color: #8C8884; }
+  .text-hi   { color: var(--ink-1); }
+  .text-mid  { color: var(--ink-2); }
+  .text-lo   { color: var(--ink-3); }
 
   /* Status badge */
   .badge {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     padding: 2px 6px;
     border-radius: 3px;
     text-transform: uppercase;
   }
 
   /* Status colors — kept for data layers */
-  .text-accent  { color: #B8885A; }
-  .text-success { color: #3CB887; }
-  .text-warn    { color: #C98E2E; }
-  .text-danger  { color: #D45555; }
+  .text-accent  { color: #F3B95F; }
+  .text-success { color: #4CC38A; }
+  .text-warn    { color: #FF9F43; }
+  .text-danger  { color: #FF5D63; }
 }
 
 /* Ensure MapLibre controls are always clickable above React overlays */
@@ -83,7 +128,7 @@
 
 /* Map cursor */
 .maplibregl-canvas {
-  cursor: crosshair;
+  cursor: default;
 }
 .maplibregl-canvas:active {
   cursor: grabbing;
@@ -100,17 +145,17 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: rgba(184, 136, 90, 0.2);
+  background: rgba(243, 185, 95, 0.2);
   animation: bcn-pin-pulse 1.6s ease-out infinite;
 }
 .bcn-pin-dot {
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  background: #B8885A;
+  background: #F3B95F;
   box-shadow:
     0 0 0 2px rgba(0, 0, 0, 0.7),
-    0 0 10px rgba(184, 136, 90, 0.6);
+    0 0 10px rgba(243, 185, 95, 0.6);
 }
 @keyframes bcn-pin-pulse {
   0%   { transform: scale(0.6); opacity: 0.8; }
@@ -139,11 +184,11 @@
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: #262C36;
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #333333;
+  background: #3A414C;
 }
 
 /* Beach marker (professional, monochrome SVG) */
@@ -218,4 +263,19 @@
   backdrop-filter: blur(8px);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
   transition: transform 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+
+/* Map attribution and controls in the night palette */
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: rgba(14, 17, 22, 0.78) !important;
+  color: var(--ink-3);
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+.maplibregl-ctrl-attrib a { color: var(--ink-2) !important; }
+.maplibregl-ctrl-attrib-button {
+  background-color: transparent !important;
+  filter: invert(0.85);
 }

@@ -78,7 +78,7 @@ export default function BusLayer({ onHover }) {
         minzoom: 15,
         layout: {
           'text-field':     ['get', 'stop_name'],
-          'text-font':      ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
+          'text-font':      ['Open Sans Bold'],
           'text-size':      10,
           'text-offset':    [0, 1.4],
           'text-anchor':    'top',

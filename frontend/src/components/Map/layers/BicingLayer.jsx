@@ -45,8 +45,8 @@ export default function BicingLayer({ onHover }) {
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 4, 16, 8],
             'circle-color': [
               'case',
-              ['==', ['get', 'status'], 'closed'], '#444444',
-              ['==', ['get', 'bikes'], 0],         '#444444',
+              ['==', ['get', 'status'], 'closed'], '#3A414C',
+              ['==', ['get', 'bikes'], 0],         '#3A414C',
               ['<=', ['get', 'bikes'], 3],          '#E67E22',
               '#00aaff',
             ],

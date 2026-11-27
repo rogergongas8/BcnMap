@@ -75,9 +75,28 @@ export default function MapClickHandler() {
     }
     mapInstance.on('contextmenu', contextHandler)
 
-    return () => { 
+    // Touch devices have no right click: a long press opens the same menu.
+    let pressTimer = null
+    const cancelPress = () => { clearTimeout(pressTimer); pressTimer = null }
+    const onTouchStart = (e) => {
+      if (e.originalEvent.touches?.length !== 1) return cancelPress()
+      const { lng, lat } = e.lngLat
+      const { x, y } = e.point
+      pressTimer = setTimeout(() => useContextMenuStore.getState().openMenu(x, y, lng, lat), 550)
+    }
+    mapInstance.on('touchstart', onTouchStart)
+    mapInstance.on('touchmove', cancelPress)
+    mapInstance.on('touchend', cancelPress)
+    mapInstance.on('touchcancel', cancelPress)
+
+    return () => {
+      cancelPress()
       mapInstance.off('click', handler)
       mapInstance.off('contextmenu', contextHandler)
+      mapInstance.off('touchstart', onTouchStart)
+      mapInstance.off('touchmove', cancelPress)
+      mapInstance.off('touchend', cancelPress)
+      mapInstance.off('touchcancel', cancelPress)
     }
   }, [mapInstance, openPlace])
 

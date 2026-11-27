@@ -9,8 +9,8 @@ export default function WeatherWidget() {
   if (!weather) return null
 
   const aqiColor = !airQuality ? '#666' :
-    airQuality.aqi <= 50  ? '#00ff88' :
-    airQuality.aqi <= 100 ? '#ffcc00' : '#ff3333'
+    airQuality.aqi <= 50  ? '#4CC38A' :
+    airQuality.aqi <= 100 ? '#FF9F43' : '#FF5D63'
 
   return (
     <motion.div

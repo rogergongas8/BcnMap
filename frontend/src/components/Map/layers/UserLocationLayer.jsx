@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useMapStore } from '../../../store/mapStore'
+import { isInBarcelona, toPosition, GEO_OPTIONS, locationStatusFromError } from '../../../utils/geo'
 
 const SRC = 'user-location-src'
 const LYR_PULSE = 'user-location-pulse'
@@ -36,7 +37,7 @@ export default function UserLocationLayer() {
           source: SRC,
           paint: {
             'circle-radius':  14,
-            'circle-color':   '#00b4ff',
+            'circle-color':   '#4C9BFF',
             'circle-opacity': 0.15,
           },
         })
@@ -47,7 +48,7 @@ export default function UserLocationLayer() {
           source: SRC,
           paint: {
             'circle-radius':       6,
-            'circle-color':        '#00b4ff',
+            'circle-color':        '#4C9BFF',
             'circle-opacity':      0.95,
             'circle-stroke-color': '#ffffff',
             'circle-stroke-width': 2,
@@ -62,24 +63,43 @@ export default function UserLocationLayer() {
     }
   }, [mapInstance, isLoaded, styleKey])
 
+  // Real geolocation: the browser asks for permission on first load.
   useEffect(() => {
-    // FAKE LOCATION FOR DEMO (Plaça Catalunya)
-    const demoLocation = { lat: 41.3874, lng: 2.1695 }
+    const store = useMapStore.getState()
+    if (!('geolocation' in navigator)) { store.setLocationStatus('unsupported'); return }
+    store.setLocationStatus('pending')
 
-    const onSuccess = (pos) => {
+    let centred = false
+    const show = (pos) => {
       useMapStore.getState().setUserLocation(pos)
-      const src = useMapStore.getState().mapInstance?.getSource(SRC)
-      src?.setData(buildGeojson(pos))
+      useMapStore.getState().mapInstance?.getSource(SRC)?.setData(buildGeojson(pos))
     }
 
-    // Set it immediately
-    onSuccess(demoLocation)
-
-    // Optional: we can simulate movement here later if needed,
-    // but a static location is perfect for most demos.
+    watchIdRef.current = navigator.geolocation.watchPosition(
+      (raw) => {
+        const pos = toPosition(raw)
+        if (!isInBarcelona(pos)) {
+          useMapStore.getState().setLocationStatus('outside')
+          show(null)
+          return
+        }
+        useMapStore.getState().setLocationStatus('granted')
+        show(pos)
+        if (!centred) {
+          centred = true
+          // Wait for the intro flight to finish so the two camera moves don't fight.
+          const map = useMapStore.getState().mapInstance
+          const go = () => useMapStore.getState().flyTo({ lat: pos.lat, lng: pos.lng, zoom: 15 })
+          if (map?.isMoving()) map.once('moveend', go)
+          else go()
+        }
+      },
+      (err) => useMapStore.getState().setLocationStatus(locationStatusFromError(err)),
+      GEO_OPTIONS,
+    )
 
     return () => {
-      // Nothing to clean up for fake location
+      if (watchIdRef.current != null) navigator.geolocation.clearWatch(watchIdRef.current)
     }
   }, [])
 

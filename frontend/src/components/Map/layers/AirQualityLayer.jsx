@@ -14,10 +14,10 @@ const BCN_BBOX = {
 }
 
 const LEVEL_COLOR = {
-  good:          '#00ff88',
-  moderate:      '#ffcc00',
+  good:          '#4CC38A',
+  moderate:      '#FF9F43',
   unhealthy:     '#ff6600',
-  very_unhealthy:'#ff3333',
+  very_unhealthy:'#FF5D63',
   hazardous:     '#cc0033',
 }
 
@@ -64,12 +64,12 @@ export default function AirQualityLayer({ visible }) {
           type:   'fill',
           source: SOURCE_ID,
           paint:  {
-            'fill-color':   LEVEL_COLOR[data?.level] ?? '#ff3333',
+            'fill-color':   LEVEL_COLOR[data?.level] ?? '#FF5D63',
             'fill-opacity': needsOverlay ? OVERLAY_OPACITY[data.level] : 0,
           },
         })
       } else if (data) {
-        mapInstance.setPaintProperty(LAYER_ID, 'fill-color', LEVEL_COLOR[data.level] ?? '#ff3333')
+        mapInstance.setPaintProperty(LAYER_ID, 'fill-color', LEVEL_COLOR[data.level] ?? '#FF5D63')
         mapInstance.setPaintProperty(LAYER_ID, 'fill-opacity',
           visible && needsOverlay ? OVERLAY_OPACITY[data.level] : 0)
       }

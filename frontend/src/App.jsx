@@ -22,6 +22,8 @@ import SideDrawer from './components/UI/Drawer/SideDrawer'
 import Tooltip from './components/UI/Tooltip'
 import EventPopup from './components/UI/EventPopup'
 import DisruptionToast from './components/UI/DisruptionToast'
+import DeparturesCard from './components/UI/DeparturesCard'
+import LocationNotice from './components/UI/LocationNotice'
 import ErrorBoundary from './components/UI/ErrorBoundary'
 
 import ChatPanel from './components/Chat/ChatPanel'
@@ -74,7 +76,7 @@ function AppContent() {
   }, [])
 
   return (
-    <div className="relative w-full h-full overflow-hidden" style={{ background: '#0e0e0e' }}>
+    <div className="relative w-full h-full overflow-hidden" style={{ background: '#07090C' }}>
       {/* ── Map (fills everything, topbar sits above) ── */}
       <MapContainer />
       <MapClickHandler />
@@ -108,6 +110,8 @@ function AppContent() {
 
       {/* ── Bottom HUDs ── */}
       <NavigationHUD />
+      <DeparturesCard />
+      <LocationNotice />
 
       {/* ── Hover tooltips ── */}
       {hoverInfo && <Tooltip info={hoverInfo} />}

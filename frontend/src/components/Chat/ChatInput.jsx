@@ -69,18 +69,18 @@ export default function ChatInput({ onSend, isLoading }) {
   const canSubmit   = text.trim() && !isLoading
 
   return (
-    <div className="flex-shrink-0" style={{ borderTop: '1px solid #201E1B', background: '#121008' }}>
+    <div className="flex-shrink-0" style={{ borderTop: '1px solid #171B22', background: '#0B0E12' }}>
       {/* Voice indicator */}
       {listening && (
         <div className="flex items-center gap-2 px-4 pt-3">
           <div className="flex gap-0.5 items-end h-3">
             {[0, 100, 200, 100, 0].map((d, i) => (
-              <span key={i} className="w-0.5 rounded-full animate-bounce"
-                style={{ background: '#B8885A', height: `${6 + i * 2}px`, animationDelay: `${d}ms`, animationDuration: '0.6s' }}
+              <span key={i} className="w-0.5 rounded-full animate-pulse"
+                style={{ background: '#F3B95F', height: `${6 + i * 2}px`, animationDelay: `${d}ms`, animationDuration: '0.6s' }}
               />
             ))}
           </div>
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: '#B8885A' }}>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: '#F3B95F' }}>
             {transcript || 'Escoltant…'}
           </span>
         </div>
@@ -95,12 +95,12 @@ export default function ChatInput({ onSend, isLoading }) {
             title={listening ? 'Aturar' : 'Parlar'}
             className="w-8 h-8 flex items-center justify-center rounded-lg transition-all flex-shrink-0 disabled:opacity-30"
             style={{
-              background: listening ? 'rgba(184,136,90,0.12)' : '#1E1C19',
-              border: `1px solid ${listening ? '#B8885A55' : '#2C2926'}`,
-              color: listening ? '#B8885A' : '#8C8884',
+              background: listening ? 'rgba(243,185,95,0.12)' : '#13171D',
+              border: `1px solid ${listening ? '#F3B95F55' : '#262C36'}`,
+              color: listening ? '#F3B95F' : '#8A939F',
             }}
-            onMouseEnter={e => { if (!listening) { e.currentTarget.style.color = '#B0ACA7'; e.currentTarget.style.borderColor = '#3D3A36' } }}
-            onMouseLeave={e => { if (!listening) { e.currentTarget.style.color = '#8C8884'; e.currentTarget.style.borderColor = '#2C2926' } }}
+            onMouseEnter={e => { if (!listening) { e.currentTarget.style.color = '#A3ABB6'; e.currentTarget.style.borderColor = '#3A414C' } }}
+            onMouseLeave={e => { if (!listening) { e.currentTarget.style.color = '#8A939F'; e.currentTarget.style.borderColor = '#262C36' } }}
           >
             {listening ? (
               <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
@@ -131,16 +131,16 @@ export default function ChatInput({ onSend, isLoading }) {
             readOnly={listening}
             className="w-full resize-none rounded-lg px-3 py-2 text-[12px] outline-none transition-all leading-relaxed disabled:opacity-40"
             style={{
-              background: '#181512',
-              border: '1px solid #2C2926',
-              color: '#F7F6F4',
+              background: '#10141A',
+              border: '1px solid #262C36',
+              color: '#EDEFF2',
               maxHeight: 80,
-              caretColor: listening ? 'transparent' : '#B8885A',
+              caretColor: listening ? 'transparent' : '#F3B95F',
             }}
-            onFocus={e => { e.target.style.borderColor = '#B8885A44' }}
+            onFocus={e => { e.target.style.borderColor = '#F3B95F44' }}
             onBlur={e => { e.target.style.borderColor = '#222' }}
           />
-          <style>{`textarea::placeholder { color: #7D7975; }`}</style>
+          <style>{`textarea::placeholder { color: #7B8491; }`}</style>
         </div>
 
         {/* Send */}
@@ -149,9 +149,9 @@ export default function ChatInput({ onSend, isLoading }) {
           disabled={!canSubmit}
           className="w-8 h-8 flex items-center justify-center rounded-lg transition-all flex-shrink-0 disabled:opacity-20 disabled:cursor-not-allowed"
           style={{
-            background: canSubmit ? '#B8885A' : '#1E1C19',
-            border: `1px solid ${canSubmit ? '#B8885A' : '#2C2926'}`,
-            color: canSubmit ? '#fff' : '#8C8884',
+            background: canSubmit ? '#F3B95F' : '#13171D',
+            border: `1px solid ${canSubmit ? '#F3B95F' : '#262C36'}`,
+            color: canSubmit ? '#fff' : '#8A939F',
           }}
         >
           {isLoading ? (

@@ -45,7 +45,7 @@ export default function SideDrawer() {
           className="absolute top-14 right-3 z-30 w-[340px] flex flex-col overflow-hidden shadow-[0_4px_32px_rgba(0,0,0,0.5)] pointer-events-auto"
           style={{
             maxHeight: isLimited ? 'min(580px, calc(100dvh - 80px))' : 'calc(100dvh - 56px)',
-            background: '#151210', border: '1px solid #2C2926', borderRadius: 8,
+            background: '#0E1116', border: '1px solid #262C36', borderRadius: 8,
           }}
         >
           <AnimatePresence mode="popLayout" initial={false}>
@@ -58,15 +58,15 @@ export default function SideDrawer() {
               className="flex flex-col flex-1 min-h-0 overflow-hidden"
             >
               {view !== 'place' && (
-                <header className="flex items-center justify-between px-4 py-3 flex-shrink-0" style={{ borderBottom: '1px solid #2C2926' }}>
+                <header className="flex items-center justify-between px-4 py-3 flex-shrink-0" style={{ borderBottom: '1px solid #262C36' }}>
                   <div className="flex items-center gap-2.5">
-                    {(() => { const Icon = ICONS[view] ?? Icons.pin; return <Icon size={13} style={{ color: view === 'disruptions' ? '#D45555' : '#8C8884' }} /> })()}
-                    <h2 className="font-syne text-[13px] font-medium" style={{ color: '#F7F6F4' }}>{TITLES[view]}</h2>
+                    {(() => { const Icon = ICONS[view] ?? Icons.pin; return <Icon size={13} style={{ color: view === 'disruptions' ? '#FF5D63' : '#8A939F' }} /> })()}
+                    <h2 className="font-syne text-[13px] font-medium" style={{ color: '#EDEFF2' }}>{TITLES[view]}</h2>
                   </div>
                   <button
                     onClick={close}
-                    className="w-7 h-7 flex items-center justify-center rounded-md transition-colors hover:bg-[#1C1C1C]"
-                    style={{ color: '#8C8884' }}
+                    className="w-7 h-7 flex items-center justify-center rounded-md transition-colors hover:bg-[#12161C]"
+                    style={{ color: '#8A939F' }}
                     aria-label="Cerrar"
                   >
                     <Icons.close size={13} />

@@ -54,20 +54,20 @@ export default function DisruptionToast() {
             className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl
               shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-opacity hover:opacity-90"
             style={{
-              background: '#1C1C1C',
-              border: '1px solid #D4555555',
-              borderColor: '#D45555',
+              background: '#12161C',
+              border: '1px solid #FF5D6355',
+              borderColor: '#FF5D63',
             }}
           >
-            <span className="flex-shrink-0" style={{ color: '#D45555' }}>
+            <span className="flex-shrink-0" style={{ color: '#FF5D63' }}>
               <Icons.alert size={13} />
             </span>
-            <span className="font-syne text-[12px] font-medium" style={{ color: '#EBEBEB' }}>
+            <span className="font-syne text-[12px] font-medium" style={{ color: '#EDEFF2' }}>
               {newCount === 1
                 ? 'Nova incidencia al metro'
                 : `${newCount} noves incidencies al metro`}
             </span>
-            <span className="font-mono text-[10px]" style={{ color: '#555' }}>Veure</span>
+            <span className="font-mono text-[11px]" style={{ color: '#555' }}>Veure</span>
           </button>
         </motion.div>
       )}

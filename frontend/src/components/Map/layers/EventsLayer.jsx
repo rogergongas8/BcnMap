@@ -10,12 +10,12 @@ const LAYER_TEXT = 'events-text'
 // Color por categoría — sin neones, paleta cálida
 const CATEGORY_COLOR = [
   'match', ['get', 'category'],
-  'musica',      '#C98E2E',
-  'esport',      '#3CB887',
+  'musica',      '#FF9F43',
+  'esport',      '#4CC38A',
   'cultura',     '#8B6AD4',
-  'gastronomia', '#B8885A',
-  'familia',     '#4D84D4',
-  /* altres */   '#6B6055',
+  'gastronomia', '#F3B95F',
+  'familia',     '#4C9BFF',
+  /* altres */   '#6B7480',
 ]
 
 const CATEGORY_LABELS = {
@@ -114,7 +114,7 @@ export default function EventsLayer({ onHover, onEventClick }) {
             'text-allow-overlap':   false,
           },
           paint: {
-            'text-color':         '#EDE8DF',
+            'text-color':         '#EDEFF2',
             'text-halo-color':    '#0C0A08',
             'text-halo-width':    1.5,
             'text-opacity':       0.85,

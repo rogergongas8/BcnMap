@@ -10,9 +10,9 @@ const LAYER_HEATMAP    = 'traffic-heatmap'
 
 const ESTADO_COLOR = [
   'match', ['get', 'estado'],
-  'fluido',        '#27AE60',
+  'fluido',        '#4CC38A',
   'lento',         '#E67E22',
-  'congestionado', '#C0392B',
+  'congestionado', '#FF5D63',
   'cortado',       '#7B241C',
   '#888888',
 ]

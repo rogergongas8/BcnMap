@@ -27,8 +27,8 @@ export default {
         },
       },
       fontFamily: {
-        syne: ['Syne', 'sans-serif'],
-        mono: ['Instrument Mono', 'monospace'],
+        syne: ['Schibsted Grotesk', 'sans-serif'],
+        mono: ['Schibsted Grotesk', 'system-ui', 'sans-serif'],
       },
       backdropBlur: {
         xs: '2px',

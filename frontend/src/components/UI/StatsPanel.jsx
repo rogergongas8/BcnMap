@@ -13,7 +13,7 @@ export default function StatsPanel() {
   const activeBicing = bicing.filter(s => s.status === 'active')
   const totalBikes   = activeBicing.reduce((a, s) => a + s.bikes_available, 0)
 
-  const congColor = pct == null ? '#666' : pct < 15 ? '#27AE60' : pct < 35 ? '#E67E22' : '#C0392B'
+  const congColor = pct == null ? '#666' : pct < 15 ? '#4CC38A' : pct < 35 ? '#E67E22' : '#FF5D63'
 
   return (
     <motion.div
@@ -48,7 +48,7 @@ export default function StatsPanel() {
 
       {pct != null && (
         <div className="mt-2 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#27AE60' }} />
+          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#4CC38A' }} />
           <span className="text-white/40 text-xs font-mono">EN VIVO</span>
         </div>
       )}

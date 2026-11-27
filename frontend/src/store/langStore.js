@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import i18n from '../i18n'
+import i18n, { initialLang } from '../i18n'
 
 const LANGS = [
   { id: 'ca', label: 'CA' },
@@ -8,10 +8,11 @@ const LANGS = [
 ]
 
 export const useLangStore = create((set) => ({
-  lang:    localStorage.getItem('bcn:lang') ?? 'ca',
+  lang:    initialLang,
   langs:   LANGS,
   setLang: (lang) => {
-    localStorage.setItem('bcn:lang', lang)
+    try { localStorage.setItem('bcn:lang', lang) } catch { /* storage blocked */ }
+    document.documentElement.lang = lang
     i18n.changeLanguage(lang)
     set({ lang })
   },

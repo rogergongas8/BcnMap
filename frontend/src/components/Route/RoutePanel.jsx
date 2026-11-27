@@ -28,7 +28,7 @@ function PointRow({ label, value, active, onClick }) {
     >
       <span className={`w-2 h-2 rounded-full flex-shrink-0 ${active ? 'bg-cyan-400 animate-pulse' : 'bg-white/25'}`} />
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] text-white/35 font-mono uppercase tracking-wider">{label}</p>
+        <p className="text-[11px] text-white/35 font-mono uppercase tracking-wider">{label}</p>
         <p className={`text-xs font-mono truncate ${value ? 'text-white/80' : 'text-white/30'}`}>
           {active ? 'Haz clic en el mapa...' : (value?.label ?? 'Seleccionar')}
         </p>
@@ -76,7 +76,7 @@ export default function RoutePanel() {
                 <button
                   key={m.id}
                   onClick={() => setMode(m.id)}
-                  className={`py-2 text-[10px] font-mono transition-colors flex flex-col items-center gap-0.5
+                  className={`py-2 text-[11px] font-mono transition-colors flex flex-col items-center gap-0.5
                     ${mode === m.id ? 'text-cyan-400 bg-cyan-500/10' : 'text-white/35 hover:text-white/65 bg-transparent'}`}
                 >
                   <span className="text-sm leading-none">{m.icon}</span>
@@ -125,9 +125,9 @@ export default function RoutePanel() {
               <div className="px-3 pb-3">
                 {isLoading && (
                   <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04]">
-                    <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: '0ms' }} />
+                    <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: '150ms' }} />
+                    <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: '300ms' }} />
                     <span className="text-xs text-white/35 font-mono ml-1">Calculando...</span>
                   </div>
                 )}
@@ -154,7 +154,7 @@ export default function RoutePanel() {
 
             {/* Hint when no points yet */}
             {!origin && !destination && !picking && (
-              <p className="text-center text-white/20 text-[10px] font-mono pb-3 px-4">
+              <p className="text-center text-white/20 text-[11px] font-mono pb-3 px-4">
                 Haz clic en "Origen" y luego en el mapa
               </p>
             )}

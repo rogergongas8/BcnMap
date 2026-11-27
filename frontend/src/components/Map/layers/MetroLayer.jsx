@@ -113,7 +113,7 @@ export default function MetroLayer({ onHover }) {
           minzoom: 14,
           layout: {
             'text-field':     ['get', 'station_name'],
-            'text-font':      ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
+            'text-font':      ['Open Sans Bold'],
             'text-size':      10,
             'text-offset':    [0, 1.5],
             'text-anchor':    'top',

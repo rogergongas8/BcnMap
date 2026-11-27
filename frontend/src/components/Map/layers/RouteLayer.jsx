@@ -33,7 +33,7 @@ function extractWaypoints(segments) {
           type: 'Feature',
           properties: {
             kind: 'bicing',
-            color: '#00ff88',
+            color: '#4CC38A',
             label: m.bikes_available != null ? String(m.bikes_available) : '',
           },
           geometry: { type: 'Point', coordinates: [m.from_lng, m.from_lat] },
@@ -44,7 +44,7 @@ function extractWaypoints(segments) {
           type: 'Feature',
           properties: {
             kind: 'bicing',
-            color: '#00ff88',
+            color: '#4CC38A',
             label: m.docks_available != null ? String(m.docks_available) : '',
           },
           geometry: { type: 'Point', coordinates: [m.to_lng, m.to_lat] },

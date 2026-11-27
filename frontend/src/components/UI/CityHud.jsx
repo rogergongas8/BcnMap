@@ -5,11 +5,11 @@ import { useDataStore } from '../../store/dataStore'
 import { useTimeStore } from '../../store/timeStore'
 
 const C = {
-  orange: '#B8885A',
-  blue:   '#4D84D4',
-  green:  '#3CB887',
-  amber:  '#C98E2E',
-  red:    '#D45555',
+  orange: '#F3B95F',
+  blue:   '#4C9BFF',
+  green:  '#4CC38A',
+  amber:  '#FF9F43',
+  red:    '#FF5D63',
 }
 
 function fmtTime(date) {
@@ -24,7 +24,7 @@ function fmtDate(date) {
 
 function DataBar({ pct, color }) {
   return (
-    <div className="h-[2px] w-full rounded-full" style={{ background: '#2C2926' }}>
+    <div className="h-[2px] w-full rounded-full" style={{ background: '#262C36' }}>
       <div
         className="h-full rounded-full transition-all duration-700"
         style={{ width: `${Math.min(100, Math.max(0, pct))}%`, background: color }}
@@ -37,7 +37,7 @@ function DataRow({ label, value, sub, pct, color }) {
   return (
     <div className="space-y-1">
       <div className="flex items-baseline justify-between">
-        <span className="text-[10px] font-mono uppercase tracking-[0.12em]" style={{ color: '#8C8884' }}>
+        <span className="text-[11px] font-mono uppercase tracking-[0.12em]" style={{ color: '#8A939F' }}>
           {label}
         </span>
         <div className="flex items-baseline gap-1.5">
@@ -45,7 +45,7 @@ function DataRow({ label, value, sub, pct, color }) {
             {value}
           </span>
           {sub && (
-            <span className="text-[10px] font-mono" style={{ color: '#8C8884' }}>
+            <span className="text-[11px] font-mono" style={{ color: '#8A939F' }}>
               {sub}
             </span>
           )}
@@ -62,7 +62,7 @@ function ForecastStrip({ forecast }) {
 
   return (
     <div className="px-3.5 py-3">
-      <p className="font-mono text-[9px] uppercase tracking-[0.14em] mb-2.5" style={{ color: '#8C8884' }}>
+      <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2.5" style={{ color: '#8A939F' }}>
         {t('weather.forecast')}
       </p>
       <div className="flex gap-1 overflow-x-auto pb-0.5" style={{ scrollbarWidth: 'none' }}>
@@ -75,9 +75,9 @@ function ForecastStrip({ forecast }) {
               className="flex flex-col items-center gap-1 flex-shrink-0 px-2 py-1.5 rounded-md"
               style={{ background: '#1A1816', minWidth: 44 }}
             >
-              <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>{slot.time}</span>
-              <span className="font-mono text-[11px] font-medium" style={{ color: '#F7F6F4' }}>{slot.temp}°</span>
-              <span className="font-mono text-[8px] text-center leading-tight" style={{ color: '#6C6864' }}>{label}</span>
+              <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>{slot.time}</span>
+              <span className="font-mono text-[11px] font-medium" style={{ color: '#EDEFF2' }}>{slot.temp}°</span>
+              <span className="font-mono text-[10px] text-center leading-tight" style={{ color: '#6C6864' }}>{label}</span>
             </div>
           )
         })}
@@ -107,33 +107,33 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
   return (
     <div className="panel w-[260px] overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
       {/* Header */}
-      <div className="w-full flex items-center justify-between px-3.5 py-2.5 border-b border-[#2C2926]">
+      <div className="w-full flex items-center justify-between px-3.5 py-2.5 border-b border-[#262C36]">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#3CB887] animate-pulse" />
-          <span className="font-mono text-[9px] uppercase tracking-[0.14em]" style={{ color: '#8C8884' }}>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A] animate-pulse" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#8A939F' }}>
             {t('hud.realtime')}
           </span>
         </div>
-        <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>
+        <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
           {fmtDate(now)} · {fmtTime(now)}
         </span>
       </div>
 
       {/* Temperature */}
-      <div className="px-3.5 py-3 border-b border-[#201E1B]">
+      <div className="px-3.5 py-3 border-b border-[#171B22]">
         <div className="flex items-end gap-3">
           <div className="flex items-baseline gap-0.5">
-            <span className="font-syne text-[34px] leading-none font-light" style={{ color: '#F7F6F4' }}>
+            <span className="font-syne text-[34px] leading-none font-light" style={{ color: '#EDEFF2' }}>
               {weather?.temp != null ? Math.round(weather.temp) : '—'}
             </span>
-            <span className="font-mono text-[14px] leading-none" style={{ color: '#8C8884' }}>°C</span>
+            <span className="font-mono text-[14px] leading-none" style={{ color: '#8A939F' }}>°C</span>
           </div>
           <div className="flex-1 min-w-0 pb-0.5">
-            <p className="font-syne text-[11px] leading-snug capitalize" style={{ color: '#B0ACA7' }}>
+            <p className="font-syne text-[11px] leading-snug capitalize" style={{ color: '#A3ABB6' }}>
               {weather?.description ?? '—'}
             </p>
             {(weather?.temp_min != null || weather?.wind_speed != null) && (
-              <p className="font-mono text-[9px] mt-0.5 tracking-wide" style={{ color: '#8C8884' }}>
+              <p className="font-mono text-[11px] mt-0.5 tracking-wide" style={{ color: '#8A939F' }}>
                 {weather.temp_min != null && `${Math.round(weather.temp_min)}° `}
                 {weather.temp_max != null && `${Math.round(weather.temp_max)}° `}
                 {weather.wind_speed != null && `${Math.round(weather.wind_speed)} km/h`}
@@ -144,7 +144,7 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
       </div>
 
       {/* Data rows */}
-      <div className="px-3.5 py-3 space-y-3" style={{ borderBottom: '1px solid #201E1B' }}>
+      <div className="px-3.5 py-3 space-y-3" style={{ borderBottom: '1px solid #171B22' }}>
         <DataRow
           label={t('hud.airQuality')}
           value={aqiLabel}
@@ -170,8 +170,8 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
 
       {/* AQI pollutant detail */}
       {airQuality && (airQuality.pm25 != null || airQuality.pm10 != null || airQuality.no2 != null || airQuality.o3 != null) && (
-        <div className="px-3.5 py-3" style={{ borderBottom: '1px solid #201E1B' }}>
-          <p className="font-mono text-[9px] uppercase tracking-[0.14em] mb-2.5" style={{ color: '#8C8884' }}>
+        <div className="px-3.5 py-3" style={{ borderBottom: '1px solid #171B22' }}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2.5" style={{ color: '#8A939F' }}>
             {t('hud.pollutants')}
           </p>
           <div className="space-y-2">
@@ -186,10 +186,10 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
               return (
                 <div key={row.label}>
                   <div className="flex justify-between mb-0.5">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.1em]" style={{ color: '#8C8884' }}>{row.label}</span>
-                    <span className="font-mono text-[10px] tabular-nums" style={{ color }}>{row.value.toFixed(1)}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#8A939F' }}>{row.label}</span>
+                    <span className="font-mono text-[11px] tabular-nums" style={{ color }}>{row.value.toFixed(1)}</span>
                   </div>
-                  <div className="h-[2px] w-full rounded-full" style={{ background: '#2C2926' }}>
+                  <div className="h-[2px] w-full rounded-full" style={{ background: '#262C36' }}>
                     <div className="h-full rounded-full transition-all duration-700"
                       style={{ width: `${pct}%`, background: color }} />
                   </div>
@@ -234,7 +234,7 @@ export default function CityHud() {
       {/* Compact pill */}
       <div
         className="flex items-center gap-2 h-9 px-2.5 rounded-lg cursor-default select-none transition-colors"
-        style={{ background: open ? '#201E1B' : 'transparent' }}
+        style={{ background: open ? '#171B22' : 'transparent' }}
       >
         <span
           className="w-1.5 h-1.5 rounded-full flex-shrink-0"
@@ -243,7 +243,7 @@ export default function CityHud() {
             boxShadow: `0 0 5px ${isHistorical ? C.amber : statusColor}`,
           }}
         />
-        <span className="font-syne text-[13px] font-medium" style={{ color: '#F7F6F4' }}>
+        <span className="font-syne text-[13px] font-medium" style={{ color: '#EDEFF2' }}>
           {weather?.temp != null ? `${Math.round(weather.temp)}°` : '—'}
         </span>
         {shortLabel && (

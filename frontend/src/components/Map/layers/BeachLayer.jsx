@@ -88,10 +88,10 @@ export default function BeachLayer() {
 
       const colorExpr = [
         'match', ['get', 'occupancy_level'],
-        'low',    '#34d399',
+        'low',    '#4CC38A',
         'medium', '#fbbf24',
         'high',   '#f43f5e',
-        '#34d399' // fallback
+        '#4CC38A' // fallback
       ]
 
       if (!mapInstance.getLayer(LYR_RING)) {

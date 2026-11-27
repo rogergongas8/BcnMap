@@ -31,13 +31,13 @@ function DemoNotice({ onClose }) {
   const copy = DEMO_COPY[lang] ?? DEMO_COPY.en
   return (
     <div className="px-5 py-5">
-      <p className="font-syne text-[15px] font-semibold mb-2" style={{ color: '#EDE8DF' }}>{copy.title}</p>
+      <p className="font-syne text-[15px] font-semibold mb-2" style={{ color: '#EDEFF2' }}>{copy.title}</p>
       <p className="text-[12.5px] leading-relaxed mb-5" style={{ color: '#9A8F84' }}>{copy.body}</p>
       <button
         type="button"
         onClick={onClose}
         className="w-full py-2.5 rounded-lg font-mono text-[12px] font-semibold"
-        style={{ background: '#B8885A', color: '#1A0E06', letterSpacing: '0.04em' }}
+        style={{ background: '#F3B95F', color: '#1A1204', letterSpacing: '0.04em' }}
       >
         {copy.cta}
       </button>
@@ -53,7 +53,7 @@ function SkylineDecor() {
       fill="currentColor"
       aria-hidden="true"
       className="absolute bottom-0 left-0 w-full"
-      style={{ color: '#B8885A', opacity: 0.09, height: 44 }}
+      style={{ color: '#F3B95F', opacity: 0.09, height: 44 }}
     >
       {/* Edificis esquerra */}
       <rect x="0" y="34" width="12" height="10" />
@@ -91,8 +91,8 @@ function InputField({ id, label, type, value, onChange, required, minLength }) {
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
-        className="font-mono text-[9px] uppercase tracking-[0.18em]"
-        style={{ color: '#5C5248' }}
+        className="font-mono text-[11px] uppercase tracking-[0.18em]"
+        style={{ color: '#5D6672' }}
       >
         {label}
       </label>
@@ -107,12 +107,12 @@ function InputField({ id, label, type, value, onChange, required, minLength }) {
         onBlur={() => setFocused(false)}
         className="w-full px-3.5 py-2.5 rounded-lg font-mono text-[13px] outline-none"
         style={{
-          background: '#181410',
-          border: `1px solid ${focused ? '#B8885A66' : '#28221A'}`,
-          color: '#EDE8DF',
-          caretColor: '#B8885A',
+          background: '#10141A',
+          border: `1px solid ${focused ? '#F3B95F66' : '#1E232C'}`,
+          color: '#EDEFF2',
+          caretColor: '#F3B95F',
           boxShadow: focused
-            ? 'inset 0 1px 3px rgba(0,0,0,0.4), 0 0 0 3px rgba(184,136,90,0.07)'
+            ? 'inset 0 1px 3px rgba(0,0,0,0.4), 0 0 0 3px rgba(243,185,95,0.07)'
             : 'inset 0 1px 3px rgba(0,0,0,0.3)',
           transition: 'border-color 0.16s, box-shadow 0.16s',
         }}
@@ -195,19 +195,19 @@ export default function LoginModal({ onClose }) {
               <div className="flex items-baseline gap-2.5 mb-1">
                 <span
                   className="font-syne leading-none font-semibold"
-                  style={{ fontSize: 24, color: '#EDE8DF', letterSpacing: '-0.02em' }}
+                  style={{ fontSize: 24, color: '#EDEFF2', letterSpacing: '-0.02em' }}
                 >
                   BCN
                 </span>
                 <span
-                  className="font-mono text-[10px] font-medium uppercase"
-                  style={{ color: '#B8885A', letterSpacing: '0.22em' }}
+                  className="font-mono text-[11px] font-medium uppercase"
+                  style={{ color: '#F3B95F', letterSpacing: '0.22em' }}
                 >
                   Live
                 </span>
               </div>
               <p
-                className="font-mono text-[9px] uppercase"
+                className="font-mono text-[11px] uppercase"
                 style={{ color: '#3E3530', letterSpacing: '0.14em' }}
               >
                 barcelona · mapa en temps real
@@ -220,20 +220,20 @@ export default function LoginModal({ onClose }) {
           <div className="px-5 pt-5">
             <div
               className="relative flex rounded-lg p-[3px]"
-              style={{ background: '#181410', border: '1px solid #28221A' }}
+              style={{ background: '#10141A', border: '1px solid #1E232C' }}
             >
               {TABS.map(t => (
                 <button
                   key={t.id}
                   onClick={() => { setTab(t.id); setError('') }}
                   className="relative flex-1 py-2 z-10 font-mono text-[11px] tracking-[0.06em] transition-colors"
-                  style={{ color: tab === t.id ? '#1A0E06' : '#5C5248', fontWeight: tab === t.id ? 600 : 400 }}
+                  style={{ color: tab === t.id ? '#1A1204' : '#5D6672', fontWeight: tab === t.id ? 600 : 400 }}
                 >
                   {tab === t.id && (
                     <motion.div
                       layoutId="tab-pill"
                       className="absolute inset-0 rounded-[6px]"
-                      style={{ background: '#B8885A' }}
+                      style={{ background: '#F3B95F' }}
                       transition={{ duration: 0.2, ease: EASE }}
                     />
                   )}
@@ -305,14 +305,14 @@ export default function LoginModal({ onClose }) {
               disabled={loading}
               className="w-full py-2.5 rounded-lg font-syne font-semibold text-[13px] mt-1"
               style={{
-                background: loading ? '#7A3518' : '#B8885A',
-                color: '#1A0E06',
+                background: loading ? '#7A3518' : '#F3B95F',
+                color: '#1A1204',
                 letterSpacing: '0.04em',
                 cursor: loading ? 'not-allowed' : 'pointer',
                 transition: 'background 0.16s, transform 0.1s',
               }}
-              onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#F06D32' }}
-              onMouseLeave={e => { if (!loading) e.currentTarget.style.background = '#B8885A' }}
+              onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#F7C77A' }}
+              onMouseLeave={e => { if (!loading) e.currentTarget.style.background = '#F3B95F' }}
               onMouseDown={e => { e.currentTarget.style.transform = 'translateY(1px)' }}
               onMouseUp={e => { e.currentTarget.style.transform = 'translateY(0)' }}
             >

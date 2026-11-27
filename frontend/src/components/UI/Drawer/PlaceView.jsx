@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next'
 /* ── Skeleton ───────────────────────────────────────────────────────────── */
 
 function Sk({ w = 'w-full', h = 'h-3', rounded = 'rounded' }) {
-  return <div className={`${w} ${h} ${rounded} animate-pulse`} style={{ background: '#2C2926' }} />
+  return <div className={`${w} ${h} ${rounded} animate-pulse`} style={{ background: '#262C36' }} />
 }
 
 function PlaceSkeleton() {
@@ -32,11 +32,11 @@ function PlaceSkeleton() {
 /* ── Constants ─────────────────────────────────────────────────────────── */
 
 const C = {
-  orange: '#B8885A',
-  blue:   '#4D84D4',
-  green:  '#3CB887',
-  amber:  '#C98E2E',
-  red:    '#D45555',
+  orange: '#F3B95F',
+  blue:   '#4C9BFF',
+  green:  '#4CC38A',
+  amber:  '#FF9F43',
+  red:    '#FF5D63',
 }
 
 const FLAG_LABEL = { green: 'Bandera verda', yellow: 'Bandera groga', red: 'Bandera vermella' }
@@ -71,13 +71,13 @@ function DataRow({ label, value, color, pct }) {
   return (
     <div>
       <div className="flex items-baseline justify-between mb-1">
-        <span className="font-mono text-[9px] uppercase tracking-[0.12em]" style={{ color: '#8C8884' }}>{label}</span>
-        <span className="font-mono text-[11px] font-medium" style={{ color: color ?? '#F7F6F4' }}>{value}</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: '#8A939F' }}>{label}</span>
+        <span className="font-mono text-[11px] font-medium" style={{ color: color ?? '#EDEFF2' }}>{value}</span>
       </div>
       {pct != null && (
-        <div className="h-[2px] w-full rounded-full" style={{ background: '#2C2926' }}>
+        <div className="h-[2px] w-full rounded-full" style={{ background: '#262C36' }}>
           <div className="h-full rounded-full transition-all duration-700"
-            style={{ width: `${Math.min(100, Math.max(0, pct))}%`, background: color ?? '#B0ACA7' }} />
+            style={{ width: `${Math.min(100, Math.max(0, pct))}%`, background: color ?? '#A3ABB6' }} />
         </div>
       )}
     </div>
@@ -88,8 +88,8 @@ function MetaRow({ icon: Icon, children, href }) {
   if (!children) return null
   const content = (
     <div className="flex items-start gap-2.5 py-1.5">
-      <span className="flex-shrink-0 mt-0.5" style={{ color: '#8C8884' }}><Icon size={13} /></span>
-      <span className="font-mono text-[11px] leading-snug min-w-0 break-words" style={{ color: '#B0ACA7' }}>{children}</span>
+      <span className="flex-shrink-0 mt-0.5" style={{ color: '#8A939F' }}><Icon size={13} /></span>
+      <span className="font-mono text-[11px] leading-snug min-w-0 break-words" style={{ color: '#A3ABB6' }}>{children}</span>
     </div>
   )
   if (href) return <a href={href} target="_blank" rel="noreferrer" className="block hover:opacity-80 transition-opacity">{content}</a>
@@ -108,14 +108,14 @@ function StarRating({ rating }) {
         {half && <StarHalf />}
         {Array.from({ length: empty }).map((_, i) => <StarEmpty key={`e${i}`} />)}
       </div>
-      <span className="font-mono text-[12px] font-semibold tabular-nums" style={{ color: '#F7F6F4' }}>{rating.toFixed(1)}</span>
+      <span className="font-mono text-[12px] font-semibold tabular-nums" style={{ color: '#EDEFF2' }}>{rating.toFixed(1)}</span>
     </div>
   )
 }
 
-const StarFull  = () => <svg width="11" height="11" viewBox="0 0 12 12" fill="#C98E2E"><path d="M6 1l1.4 2.8 3.1.45-2.25 2.2.53 3.1L6 8.1 3.22 9.55l.53-3.1L1.5 4.25l3.1-.45z"/></svg>
-const StarHalf  = () => <svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8 3.1.45-2.25 2.2.53 3.1L6 8.1V1z" fill="#C98E2E"/><path d="M6 1L4.6 3.8l-3.1.45 2.25 2.2-.53 3.1L6 8.1V1z" fill="#211F1B"/></svg>
-const StarEmpty = () => <svg width="11" height="11" viewBox="0 0 12 12" fill="#2C2926"><path d="M6 1l1.4 2.8 3.1.45-2.25 2.2.53 3.1L6 8.1 3.22 9.55l.53-3.1L1.5 4.25l3.1-.45z"/></svg>
+const StarFull  = () => <svg width="11" height="11" viewBox="0 0 12 12" fill="#FF9F43"><path d="M6 1l1.4 2.8 3.1.45-2.25 2.2.53 3.1L6 8.1 3.22 9.55l.53-3.1L1.5 4.25l3.1-.45z"/></svg>
+const StarHalf  = () => <svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 1l1.4 2.8 3.1.45-2.25 2.2.53 3.1L6 8.1V1z" fill="#FF9F43"/><path d="M6 1L4.6 3.8l-3.1.45 2.25 2.2-.53 3.1L6 8.1V1z" fill="#151920"/></svg>
+const StarEmpty = () => <svg width="11" height="11" viewBox="0 0 12 12" fill="#262C36"><path d="M6 1l1.4 2.8 3.1.45-2.25 2.2.53 3.1L6 8.1 3.22 9.55l.53-3.1L1.5 4.25l3.1-.45z"/></svg>
 
 /* ── Photo / Hero ───────────────────────────────────────────────────────── */
 
@@ -132,7 +132,7 @@ function PlaceHero({ photos, category }) {
   if (!showPhoto) {
     return (
       <div className="relative w-full h-[120px] flex-shrink-0 flex items-center justify-center overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${accent}18 0%, ${accent}06 100%)`, borderBottom: '1px solid #2C2926' }}>
+        style={{ background: `linear-gradient(135deg, ${accent}18 0%, ${accent}06 100%)`, borderBottom: '1px solid #262C36' }}>
         <div className="w-14 h-14 rounded-xl flex items-center justify-center"
           style={{ background: `${accent}14`, boxShadow: `0 0 32px ${accent}28` }}>
           <span style={{ color: accent, opacity: 0.85 }}><CatIcon size={28} /></span>
@@ -142,7 +142,7 @@ function PlaceHero({ photos, category }) {
   }
 
   return (
-    <div className="relative w-full h-[150px] overflow-hidden flex-shrink-0" style={{ borderBottom: '1px solid #2C2926' }}>
+    <div className="relative w-full h-[150px] overflow-hidden flex-shrink-0" style={{ borderBottom: '1px solid #262C36' }}>
       <AnimatePresence mode="wait">
         <motion.img
           key={photos[idx]}
@@ -157,7 +157,7 @@ function PlaceHero({ photos, category }) {
           className="w-full h-full object-cover"
         />
       </AnimatePresence>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#151210]/80 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1116]/80 via-transparent to-transparent pointer-events-none" />
       {photos.length > 1 && (
         <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5">
           {photos.map((_, i) => (
@@ -226,20 +226,20 @@ const TABS = [
 
 function TabBar({ active, onChange }) {
   return (
-    <div className="flex flex-shrink-0" style={{ borderBottom: '1px solid #2C2926' }}>
+    <div className="flex flex-shrink-0" style={{ borderBottom: '1px solid #262C36' }}>
       {TABS.map(tab => (
         <button
           key={tab.id}
           onClick={() => onChange(tab.id)}
-          className="flex-1 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors relative"
-          style={{ color: active === tab.id ? '#F7F6F4' : '#8C8884' }}
+          className="flex-1 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors relative"
+          style={{ color: active === tab.id ? '#EDEFF2' : '#8A939F' }}
         >
           {tab.label}
           {active === tab.id && (
             <motion.div
               layoutId="tab-underline"
               className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full"
-              style={{ background: '#B8885A' }}
+              style={{ background: '#F3B95F' }}
               transition={{ type: 'spring', stiffness: 400, damping: 38 }}
             />
           )}
@@ -269,14 +269,14 @@ function InfoTab({ place, enrich, enrichLoading }) {
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           className="px-4 pt-3 pb-2 flex items-center gap-3 flex-wrap"
-          style={{ borderBottom: '1px solid #201E1B' }}
+          style={{ borderBottom: '1px solid #171B22' }}
         >
           {enrich.rating != null && <StarRating rating={enrich.rating} />}
           {enrich.price && (
-            <span className="font-mono text-[11px]" style={{ color: '#8C8884' }}>{enrich.price}</span>
+            <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>{enrich.price}</span>
           )}
           {enrich.is_open_now != null && (
-            <span className="font-mono text-[9px] uppercase tracking-[0.08em] px-2 py-0.5 rounded"
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] px-2 py-0.5 rounded"
               style={{
                 color:      enrich.is_open_now ? C.green : C.red,
                 background: enrich.is_open_now ? `${C.green}18` : `${C.red}18`,
@@ -294,7 +294,7 @@ function InfoTab({ place, enrich, enrichLoading }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="px-4 py-3 font-mono text-[11px] leading-relaxed"
-          style={{ color: '#B0ACA7', borderBottom: '1px solid #201E1B' }}
+          style={{ color: '#A3ABB6', borderBottom: '1px solid #171B22' }}
         >
           {enrich.description}
         </motion.p>
@@ -327,12 +327,12 @@ function InfoTab({ place, enrich, enrichLoading }) {
       </div>
 
       {enrich?.wiki_url && (
-        <div className="px-4 pb-3" style={{ borderTop: '1px solid #201E1B' }}>
+        <div className="px-4 pb-3" style={{ borderTop: '1px solid #171B22' }}>
           <a href={enrich.wiki_url} target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors"
-            style={{ color: '#8C8884' }}
-            onMouseEnter={e => { e.currentTarget.style.color = '#B0ACA7' }}
-            onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}>
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors"
+            style={{ color: '#8A939F' }}
+            onMouseEnter={e => { e.currentTarget.style.color = '#A3ABB6' }}
+            onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}>
             <Icons.external size={9} />
             Veure a Wikipedia
           </a>
@@ -358,11 +358,11 @@ function HorarisTab({ place, enrich, enrichLoading }) {
   if (!hours) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-2 px-6 text-center">
-        <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: '#211F1B', color: '#8C8884' }}>
+        <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: '#151920', color: '#8A939F' }}>
           <Icons.clock size={16} />
         </div>
-        <p className="font-syne text-[13px]" style={{ color: '#B0ACA7' }}>Horari no disponible</p>
-        <p className="font-mono text-[10px]" style={{ color: '#8C8884' }}>No tenim dades d'horari per a aquest lloc</p>
+        <p className="font-syne text-[13px]" style={{ color: '#A3ABB6' }}>Horari no disponible</p>
+        <p className="font-mono text-[11px]" style={{ color: '#8A939F' }}>No tenim dades d'horari per a aquest lloc</p>
       </div>
     )
   }
@@ -395,7 +395,7 @@ function HorarisTab({ place, enrich, enrichLoading }) {
   return (
     <div className="flex-1 overflow-y-auto min-h-0">
       <div className="px-4 pt-3 pb-4">
-        <p className="font-mono text-[9px] uppercase tracking-[0.14em] mb-3" style={{ color: '#8C8884' }}>Horari d'obertura</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-3" style={{ color: '#8A939F' }}>Horari d'obertura</p>
 
         {enrich?.is_open_now != null && (
           <div className="mb-3 flex items-center gap-2">
@@ -410,16 +410,16 @@ function HorarisTab({ place, enrich, enrichLoading }) {
         )}
 
         {lines.length > 0 ? (
-          <div className="flex flex-col" style={{ borderRadius: 6, border: '1px solid #2C2926', overflow: 'hidden' }}>
+          <div className="flex flex-col" style={{ borderRadius: 6, border: '1px solid #262C36', overflow: 'hidden' }}>
             {lines.map((line, i) => (
               <div key={i} className="px-3 py-2 font-mono text-[11px]"
-                style={{ color: '#B0ACA7', borderBottom: i < lines.length - 1 ? '1px solid #201E1B' : 'none' }}>
+                style={{ color: '#A3ABB6', borderBottom: i < lines.length - 1 ? '1px solid #171B22' : 'none' }}>
                 {line}
               </div>
             ))}
           </div>
         ) : (
-          <p className="font-mono text-[11px] leading-relaxed" style={{ color: '#B0ACA7' }}>{hours}</p>
+          <p className="font-mono text-[11px] leading-relaxed" style={{ color: '#A3ABB6' }}>{hours}</p>
         )}
       </div>
     </div>
@@ -430,10 +430,10 @@ function HorarisTab({ place, enrich, enrichLoading }) {
 
 const ROUTE_MODES = [
   { id: 'foot',   label: 'A peu',  color: '#a78bfa', icon: Icons.walking },
-  { id: 'bicing', label: 'Bicing', color: '#00ff88', icon: Icons.bike },
+  { id: 'bicing', label: 'Bicing', color: '#4CC38A', icon: Icons.bike },
   { id: 'metro',  label: 'Metro',  color: '#ff6b35', icon: Icons.metro },
   { id: 'bus',    label: 'Bus',    color: '#00b4ff', icon: Icons.bus },
-  { id: 'car',    label: 'Cotxe',  color: '#ffaa00', icon: Icons.car },
+  { id: 'car',    label: 'Cotxe',  color: '#FF9F43', icon: Icons.car },
 ]
 
 function modeSubtitle(modeId, route) {
@@ -489,11 +489,11 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
   if (!userLocation) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#211F1B', color: '#5C5A56' }}>
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#151920', color: '#5D6672' }}>
           <Icons.myLocation size={18} />
         </div>
-        <p className="font-syne text-[13px]" style={{ color: '#B0ACA7' }}>Activa la ubicació</p>
-        <p className="font-mono text-[10px]" style={{ color: '#5C5A56' }}>Necessitem la teva posició per calcular rutes</p>
+        <p className="font-syne text-[13px]" style={{ color: '#A3ABB6' }}>Activa la ubicació</p>
+        <p className="font-mono text-[11px]" style={{ color: '#5D6672' }}>Necessitem la teva posició per calcular rutes</p>
       </div>
     )
   }
@@ -503,7 +503,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
     return (
       <div className="flex-1 flex flex-col gap-2.5 px-4 pt-4">
         {ROUTE_MODES.map((_, i) => (
-          <div key={i} className="h-14 rounded-lg animate-pulse" style={{ background: '#1C1A17' }} />
+          <div key={i} className="h-14 rounded-lg animate-pulse" style={{ background: '#12161C' }} />
         ))}
       </div>
     )
@@ -513,12 +513,12 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
   if (planError || (!planLoading && !plan)) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#211F1B', color: '#5C5A56' }}>
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: '#151920', color: '#5D6672' }}>
           <Icons.alert size={18} />
         </div>
-        <p className="font-syne text-[13px]" style={{ color: '#B0ACA7' }}>No s'ha pogut calcular</p>
-        <button onClick={onRefetch} className="font-mono text-[10px] uppercase tracking-wide px-3 py-1.5 rounded"
-          style={{ background: '#211F1B', border: '1px solid #2C2926', color: '#8C8884' }}>
+        <p className="font-syne text-[13px]" style={{ color: '#A3ABB6' }}>No s'ha pogut calcular</p>
+        <button onClick={onRefetch} className="font-mono text-[11px] uppercase tracking-wide px-3 py-1.5 rounded"
+          style={{ background: '#151920', border: '1px solid #262C36', color: '#8A939F' }}>
           Reintentar
         </button>
       </div>
@@ -555,7 +555,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
 
           const isEfficient = isModeRecommended(m.id, route)
           const isDisabled  = !hasRoute || (!isEfficient && !isActive)
-          const labelColor  = isActive ? '#F7F6F4' : isEfficient ? '#8C8884' : '#3C3A36'
+          const labelColor  = isActive ? '#EDEFF2' : isEfficient ? '#8A939F' : '#3A414C'
 
           return (
             <button
@@ -565,15 +565,15 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
               className="w-full flex items-center gap-3 px-3 py-2.5 text-left transition-all active:scale-[0.99]"
               style={{
                 borderRadius: 8,
-                border: `1px solid ${isActive ? m.color + '55' : '#252320'}`,
+                border: `1px solid ${isActive ? m.color + '55' : '#1C2129'}`,
                 background: isActive ? m.color + '0d' : '#171512',
                 opacity: isDisabled ? 0.4 : 1,
               }}
             >
               {/* Icon badge */}
               <span className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0"
-                style={{ background: isActive ? m.color + '20' : '#1C1A17' }}>
-                <ModeIcon size={14} style={{ color: isActive ? m.color : isEfficient ? '#5C5A56' : '#3C3A36' }} />
+                style={{ background: isActive ? m.color + '20' : '#12161C' }}>
+                <ModeIcon size={14} style={{ color: isActive ? m.color : isEfficient ? '#5D6672' : '#3A414C' }} />
               </span>
 
               {/* Label + subtitle */}
@@ -582,12 +582,12 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                   {m.label}
                 </p>
                 {subtitle && isEfficient && (
-                  <p className="font-mono text-[9px] truncate mt-0.5" style={{ color: isActive ? m.color + 'cc' : '#5C5A56' }}>
+                  <p className="font-mono text-[11px] truncate mt-0.5" style={{ color: isActive ? m.color + 'cc' : '#5D6672' }}>
                     {subtitle}
                   </p>
                 )}
                 {!isEfficient && hasRoute && (
-                  <p className="font-mono text-[8px] mt-0.5" style={{ color: '#4C4A46' }}>
+                  <p className="font-mono text-[10px] mt-0.5" style={{ color: '#4A525E' }}>
                     No recomanat
                   </p>
                 )}
@@ -597,11 +597,11 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
               <div className="flex flex-col items-end gap-0.5 flex-shrink-0">
                 {hasRoute ? (
                   <span className="font-syne text-[14px] font-bold tabular-nums"
-                    style={{ color: isActive ? m.color : isEfficient ? '#B0ACA7' : '#4C4A46' }}>
+                    style={{ color: isActive ? m.color : isEfficient ? '#A3ABB6' : '#4A525E' }}>
                     {Math.round(route.duration / 60)} min
                   </span>
                 ) : (
-                  <span className="font-mono text-[9px]" style={{ color: '#3C3A36' }}>—</span>
+                  <span className="font-mono text-[11px]" style={{ color: '#3A414C' }}>—</span>
                 )}
                 {isRecom && isEfficient && (
                   <span className="font-mono text-[7px] uppercase tracking-wide px-1.5 py-0.5 rounded-full"
@@ -610,7 +610,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                   </span>
                 )}
                 {hasRoute && isEfficient && route.transfers != null && (
-                  <span className="font-mono text-[9px]" style={{ color: isActive ? m.color + 'aa' : '#5C5A56' }}>
+                  <span className="font-mono text-[11px]" style={{ color: isActive ? m.color + 'aa' : '#5D6672' }}>
                     {route.transfers === 0 ? 'Directe' : `${route.transfers} transbord${route.transfers > 1 ? 's' : ''}`}
                   </span>
                 )}
@@ -622,13 +622,13 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
         {/* Transit Alternatives (if any) */}
         {transitAlts.length > 1 && (
           <div className="px-3 pb-3">
-            <p className="font-mono text-[9px] uppercase tracking-[0.14em] px-1 mb-2" style={{ color: '#5C5A56' }}>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] px-1 mb-2" style={{ color: '#5D6672' }}>
               Rutes alternatives
             </p>
             <div className="flex flex-col gap-1.5">
               {transitAlts.map((alt, i) => {
                 const isAlt = selectedAlt === i
-                const mColor = activeMode?.color ?? '#B0ACA7'
+                const mColor = activeMode?.color ?? '#A3ABB6'
 
                 // Extract line colors from segments to color the badges
                 const lineToColor = {}
@@ -649,8 +649,8 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                     className="flex items-center justify-between px-3 py-2 text-left transition-all active:scale-[0.98]"
                     style={{
                       borderRadius: 6,
-                      background: isAlt ? mColor + '12' : '#1C1A17',
-                      border: `1px solid ${isAlt ? mColor + '40' : '#252320'}`,
+                      background: isAlt ? mColor + '12' : '#12161C',
+                      border: `1px solid ${isAlt ? mColor + '40' : '#1C2129'}`,
                     }}
                   >
                     <div className="flex flex-col gap-1 min-w-0">
@@ -658,8 +658,8 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                         {(alt.lines_label ?? '').split(' → ').slice(0, 3).map((line, li) => {
                           const lName = line.trim();
                           let badgeColor = mColor;
-                          let textColor = '#8C8884';
-                          let bgAlpha = '#2C2926';
+                          let textColor = '#8A939F';
+                          let bgAlpha = '#262C36';
 
                           if (lineToColor[lName]) {
                             const raw = String(lineToColor[lName]);
@@ -674,8 +674,8 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
 
                           return (
                             <span key={li} className="inline-flex items-center">
-                              {li > 0 && <span className="text-[8px] mx-0.5" style={{ color: '#5C5A56' }}>→</span>}
-                              <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded"
+                              {li > 0 && <span className="text-[10px] mx-0.5" style={{ color: '#5D6672' }}>→</span>}
+                              <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded"
                                 style={{ background: bgAlpha, color: textColor, boxShadow: lineToColor[lName] ? `0 0 6px ${badgeColor}66` : 'none' }}>
                                 {lName}
                               </span>
@@ -683,12 +683,12 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                           )
                         })}
                       </div>
-                      <p className="font-mono text-[9px] text-white/40">
+                      <p className="font-mono text-[11px] text-white/40">
                         {alt.transfers === 0 ? 'Sense transbords' : `${alt.transfers} transbord${alt.transfers > 1 ? 's' : ''}`}
                       </p>
                     </div>
                     <span className="font-syne text-[13px] font-bold tabular-nums ml-3 flex-shrink-0"
-                      style={{ color: isAlt ? mColor : '#8C8884' }}>
+                      style={{ color: isAlt ? mColor : '#8A939F' }}>
                       {Math.round(alt.duration / 60)} min
                     </span>
                   </button>
@@ -700,7 +700,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
       </div>
 
       {/* CTA */}
-      <div className="px-3 pb-4 pt-2 flex-shrink-0" style={{ borderTop: '1px solid #201E1B' }}>
+      <div className="px-3 pb-4 pt-2 flex-shrink-0" style={{ borderTop: '1px solid #171B22' }}>
         <button
           onClick={() => {
             const altRoute = transitAlts.length > 1 && selectedAlt > 0 && transitAlts[selectedAlt]
@@ -711,7 +711,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
           className="w-full h-12 flex items-center justify-center gap-2.5 font-syne text-[13px] font-bold transition-all active:scale-[0.98]"
           style={{
             borderRadius: 8,
-            background: activeMode?.color ?? '#B8885A',
+            background: activeMode?.color ?? '#F3B95F',
             color: selectedMode === 'foot' ? '#fff' : '#000',
           }}
         >
@@ -727,30 +727,30 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
 
 function BeachBody({ place }) {
   const b = place.meta ?? {}
-  const flagColor = FLAG_COLOR[b.flag] ?? '#B0ACA7'
-  const occColor  = OCC_COLOR[b.occupancy_level] ?? '#B0ACA7'
+  const flagColor = FLAG_COLOR[b.flag] ?? '#A3ABB6'
+  const occColor  = OCC_COLOR[b.occupancy_level] ?? '#A3ABB6'
 
   return (
     <div className="flex-1 overflow-y-auto min-h-0">
       {/* Stats grid */}
-      <div className="px-4 pt-3 pb-3 grid grid-cols-3 gap-2" style={{ borderBottom: '1px solid #201E1B' }}>
-        <DataRow label="Aire"  value={`${b.weather?.temp ?? '—'}°`} color="#F7F6F4" />
+      <div className="px-4 pt-3 pb-3 grid grid-cols-3 gap-2" style={{ borderBottom: '1px solid #171B22' }}>
+        <DataRow label="Aire"  value={`${b.weather?.temp ?? '—'}°`} color="#EDEFF2" />
         <DataRow label="Aigua" value={`${b.water_temp ?? '—'}°`}    color={C.blue} />
         <DataRow label="Afluència" value={`${b.occupancy_pct ?? '—'}%`} color={occColor} />
       </div>
 
       {/* Flag + occupancy */}
-      <div className="px-4 py-3" style={{ borderBottom: '1px solid #201E1B' }}>
+      <div className="px-4 py-3" style={{ borderBottom: '1px solid #171B22' }}>
         <div className="flex items-center gap-2 mb-2">
           <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: flagColor }} />
-          <span className="font-syne text-[12px] font-medium" style={{ color: '#F7F6F4' }}>
+          <span className="font-syne text-[12px] font-medium" style={{ color: '#EDEFF2' }}>
             {FLAG_LABEL[b.flag] ?? b.flag}
           </span>
-          {b.flag_reason && <span className="font-mono text-[10px]" style={{ color: '#8C8884' }}>· {b.flag_reason}</span>}
+          {b.flag_reason && <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>· {b.flag_reason}</span>}
         </div>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] w-24" style={{ color: '#B0ACA7' }}>{OCC_LABEL[b.occupancy_level]}</span>
-          <div className="flex-1 h-[2px] rounded-full" style={{ background: '#2C2926' }}>
+          <span className="font-mono text-[11px] w-24" style={{ color: '#A3ABB6' }}>{OCC_LABEL[b.occupancy_level]}</span>
+          <div className="flex-1 h-[2px] rounded-full" style={{ background: '#262C36' }}>
             <div className="h-full rounded-full" style={{ width: `${b.occupancy_pct}%`, background: occColor }} />
           </div>
         </div>
@@ -759,11 +759,11 @@ function BeachBody({ place }) {
       {/* Amenities */}
       {b.amenities?.length > 0 && (
         <div className="px-4 py-3">
-          <p className="font-mono text-[9px] uppercase tracking-[0.14em] mb-2" style={{ color: '#8C8884' }}>Serveis</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2" style={{ color: '#8A939F' }}>Serveis</p>
           <div className="flex flex-wrap gap-1.5">
             {b.amenities.map(a => (
-              <span key={a} className="font-mono text-[9px] px-2 py-1 uppercase tracking-[0.08em]"
-                style={{ borderRadius: 4, background: '#211F1B', border: '1px solid #2C2926', color: '#B0ACA7' }}>
+              <span key={a} className="font-mono text-[11px] px-2 py-1 uppercase tracking-[0.08em]"
+                style={{ borderRadius: 4, background: '#151920', border: '1px solid #262C36', color: '#A3ABB6' }}>
                 {a === 'lifeguard' ? 'socorrista' : a === 'showers' ? 'dutxes' : a === 'accessible' ? 'accessible' : a}
               </span>
             ))}
@@ -779,8 +779,8 @@ function BeachBody({ place }) {
 function PinBody({ place }) {
   return (
     <div className="flex-1 px-4 py-4">
-      <p className="font-mono text-[9px] uppercase tracking-[0.14em] mb-2" style={{ color: '#8C8884' }}>Coordenades</p>
-      <p className="font-mono text-[12px] tabular-nums" style={{ color: '#B0ACA7' }}>
+      <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2" style={{ color: '#8A939F' }}>Coordenades</p>
+      <p className="font-mono text-[12px] tabular-nums" style={{ color: '#A3ABB6' }}>
         {place.lat.toFixed(5)}, {place.lng.toFixed(5)}
       </p>
     </div>
@@ -892,35 +892,35 @@ export default function PlaceView() {
 
       {/* Title block */}
       <div className="flex items-start justify-between gap-3 px-4 pt-3 pb-2.5 flex-shrink-0"
-        style={{ borderBottom: showTabs ? 'none' : '1px solid #2C2926' }}>
+        style={{ borderBottom: showTabs ? 'none' : '1px solid #262C36' }}>
         <div className="min-w-0 flex-1">
           {place.kind === 'poi' && (
             <button onClick={back}
-              className="flex items-center gap-1 mb-1.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors"
-              style={{ color: '#8C8884' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#B0ACA7' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}>
+              className="flex items-center gap-1 mb-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors"
+              style={{ color: '#8A939F' }}
+              onMouseEnter={e => { e.currentTarget.style.color = '#A3ABB6' }}
+              onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}>
               ← Tornar
             </button>
           )}
-          <h2 className="font-syne text-[15px] font-semibold leading-tight" style={{ color: '#F7F6F4' }}>
+          <h2 className="font-syne text-[15px] font-semibold leading-tight" style={{ color: '#EDEFF2' }}>
             {place.name}
           </h2>
           {place.kind === 'poi' && place.category?.label && (
-            <span className="inline-block mt-1 font-mono text-[8px] uppercase tracking-[0.1em] px-1.5 py-0.5"
+            <span className="inline-block mt-1 font-mono text-[10px] uppercase tracking-[0.1em] px-1.5 py-0.5"
               style={{ color: accent, background: `${accent}18`, borderRadius: 3, border: `1px solid ${accent}30` }}>
               {place.category.label}
             </span>
           )}
           {subtitle && (
-            <p className="font-mono text-[10px] mt-1.5 truncate" style={{ color: '#8C8884' }}>{subtitle}</p>
+            <p className="font-mono text-[11px] mt-1.5 truncate" style={{ color: '#8A939F' }}>{subtitle}</p>
           )}
         </div>
         <button onClick={close}
           className="w-7 h-7 flex items-center justify-center rounded-md transition-colors flex-shrink-0"
-          style={{ color: '#8C8884' }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4' }}
-          onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}>
+          style={{ color: '#8A939F' }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }}
+          onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}>
           <Icons.close size={12} />
         </button>
       </div>
@@ -967,12 +967,12 @@ export default function PlaceView() {
 
       {/* Action bar — hide when ruta tab active (it has its own CTA) */}
       {!(showTabs && tab === 'ruta') && (
-        <div className="px-4 pt-3 pb-4 flex-shrink-0 flex flex-col gap-2" style={{ borderTop: '1px solid #201E1B' }}>
+        <div className="px-4 pt-3 pb-4 flex-shrink-0 flex flex-col gap-2" style={{ borderTop: '1px solid #171B22' }}>
           {/* Primary CTA — goes directly to route (foot), bypasses tab selector */}
           <button
             onClick={handleDirectRoute}
             className="w-full h-12 flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]"
-            style={{ borderRadius: 8, background: '#B8885A', border: '1px solid #B8885A' }}
+            style={{ borderRadius: 8, background: '#F3B95F', border: '1px solid #F3B95F' }}
           >
             <Icons.navigation size={14} style={{ color: '#fff' }} />
             <span className="font-syne text-[14px] font-semibold whitespace-nowrap" style={{ color: '#fff' }}>Porta'm aquí</span>
@@ -986,7 +986,7 @@ export default function PlaceView() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 h-10 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-                style={{ borderRadius: 7, background: '#1C1A17', border: '1px solid #2C2926', color: '#F7F6F4' }}
+                style={{ borderRadius: 7, background: '#12161C', border: '1px solid #262C36', color: '#EDEFF2' }}
               >
                 <Icons.external size={12} />
                 <span className="font-syne text-[12px] font-medium whitespace-nowrap">Web / Entrades</span>
@@ -999,7 +999,7 @@ export default function PlaceView() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 h-10 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-                style={{ borderRadius: 7, background: '#1C1A17', border: '1px solid #2C2926', color: '#F7F6F4' }}
+                style={{ borderRadius: 7, background: '#12161C', border: '1px solid #262C36', color: '#EDEFF2' }}
               >
                 <Icons.search size={12} />
                 <span className="font-syne text-[12px] font-medium whitespace-nowrap">Cercar a Web</span>
@@ -1010,10 +1010,10 @@ export default function PlaceView() {
               <button
                 onClick={handleShare}
                 className="flex-1 h-10 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-                style={{ borderRadius: 7, background: '#1C1A17', border: `1px solid ${shared ? '#4D84D455' : '#2C2926'}`, color: shared ? '#4D84D4' : '#8C8884' }}
+                style={{ borderRadius: 7, background: '#12161C', border: `1px solid ${shared ? '#4C9BFF55' : '#262C36'}`, color: shared ? '#4C9BFF' : '#8A939F' }}
               >
                 <Icons.external size={12} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em]">{shared ? 'Copiat!' : 'Compartir'}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em]">{shared ? 'Copiat!' : 'Compartir'}</span>
               </button>
             )}
 
@@ -1021,7 +1021,7 @@ export default function PlaceView() {
               onClick={handleSave}
               disabled={isSaving || isSaved}
               className="flex-1 h-10 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
-              style={{ borderRadius: 7, background: '#1C1A17', border: `1px solid ${isSaved ? '#3CB88755' : '#2C2926'}`, color: isSaved ? '#3CB887' : '#8C8884' }}
+              style={{ borderRadius: 7, background: '#12161C', border: `1px solid ${isSaved ? '#4CC38A55' : '#262C36'}`, color: isSaved ? '#4CC38A' : '#8A939F' }}
             >
               {isSaved ? <Icons.check size={12} /> : <Icons.pin size={12} />}
               <span className="font-syne text-[12px] font-medium whitespace-nowrap">{isSaved ? 'Guardat' : 'Guardar'}</span>

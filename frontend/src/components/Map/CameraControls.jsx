@@ -31,8 +31,8 @@ export default function CameraControls() {
           transition={{ duration: 0.15 }}
           onClick={() => rotateBearing(-22.5)}
           className="w-7 h-7 flex items-center justify-center rounded-lg font-mono text-[13px] transition-colors"
-          style={{ background: '#141414', border: '1px solid #262626', color: '#555' }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#EBEBEB' }}
+          style={{ background: '#0E1116', border: '1px solid #262C36', color: '#555' }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }}
           onMouseLeave={e => { e.currentTarget.style.color = '#555' }}
           title="Girar esquerra"
         >⟲</motion.button>
@@ -43,9 +43,9 @@ export default function CameraControls() {
           title={bearingDeg !== 0 ? `Restablir nord (${bearingDeg}°)` : 'Nord'}
           className="w-9 h-9 flex items-center justify-center rounded-full transition-all"
           style={{
-            background: '#141414',
-            border: `1px solid ${bearingDeg !== 0 ? '#B8885A55' : '#262626'}`,
-            boxShadow: bearingDeg !== 0 ? '0 0 8px rgba(184,136,90,0.2)' : 'none',
+            background: '#0E1116',
+            border: `1px solid ${bearingDeg !== 0 ? '#F3B95F55' : '#262C36'}`,
+            boxShadow: bearingDeg !== 0 ? '0 0 8px rgba(243,185,95,0.2)' : 'none',
           }}
         >
           <svg
@@ -66,8 +66,8 @@ export default function CameraControls() {
           transition={{ duration: 0.15 }}
           onClick={() => rotateBearing(22.5)}
           className="w-7 h-7 flex items-center justify-center rounded-lg font-mono text-[13px] transition-colors"
-          style={{ background: '#141414', border: '1px solid #262626', color: '#555' }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#EBEBEB' }}
+          style={{ background: '#0E1116', border: '1px solid #262C36', color: '#555' }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }}
           onMouseLeave={e => { e.currentTarget.style.color = '#555' }}
           title="Girar dreta"
         >⟳</motion.button>

@@ -5,10 +5,10 @@ import { geocodeSearch } from '../../../utils/geocode'
 
 const MODES = [
   { id: 'foot',   Icon: Icons.walking, color: '#a78bfa' },
-  { id: 'bicing', Icon: Icons.bike,    color: '#00ff88' },
+  { id: 'bicing', Icon: Icons.bike,    color: '#4CC38A' },
   { id: 'bus',    Icon: Icons.bus,     color: '#00b4ff' },
   { id: 'metro',  Icon: Icons.metro,   color: '#ff6b35' },
-  { id: 'car',    Icon: Icons.car,     color: '#ffaa00' },
+  { id: 'car',    Icon: Icons.car,     color: '#FF9F43' },
 ]
 
 function LocationInput({ label, value, onChange, placeholder }) {
@@ -40,33 +40,33 @@ function LocationInput({ label, value, onChange, placeholder }) {
 
   return (
     <div className="relative">
-      <label className="block font-mono text-[10px] mb-1" style={{ color: '#8C8884' }}>{label}</label>
+      <label className="block font-mono text-[11px] mb-1" style={{ color: '#8A939F' }}>{label}</label>
       <div className="relative">
         <input
           value={query}
           onChange={handleInput}
           placeholder={placeholder}
           className="w-full px-3 py-2 font-mono text-[11px] rounded outline-none"
-          style={{ background: '#1C1A17', border: '1px solid #2C2926', color: '#F7F6F4' }}
-          onFocus={e => { e.currentTarget.style.borderColor = '#B8885A' }}
-          onBlur={e => { e.currentTarget.style.borderColor = '#2C2926' }}
+          style={{ background: '#12161C', border: '1px solid #262C36', color: '#EDEFF2' }}
+          onFocus={e => { e.currentTarget.style.borderColor = '#F3B95F' }}
+          onBlur={e => { e.currentTarget.style.borderColor = '#262C36' }}
         />
         {searching && (
-          <span className="absolute right-2.5 top-2.5 w-3 h-3 rounded-full border border-[#B8885A] border-t-transparent animate-spin" />
+          <span className="absolute right-2.5 top-2.5 w-3 h-3 rounded-full border border-[#F3B95F] border-t-transparent animate-spin" />
         )}
       </div>
       {suggestions.length > 0 && (
         <ul
           className="absolute z-50 left-0 right-0 mt-1 rounded overflow-hidden"
-          style={{ background: '#1C1A17', border: '1px solid #2C2926' }}
+          style={{ background: '#12161C', border: '1px solid #262C36' }}
         >
           {suggestions.map((s, i) => (
             <li
               key={i}
               onMouseDown={() => select(s)}
               className="px-3 py-2 font-mono text-[11px] cursor-pointer transition-colors"
-              style={{ color: '#F7F6F4', borderBottom: i < suggestions.length - 1 ? '1px solid #2C2926' : 'none' }}
-              onMouseEnter={e => { e.currentTarget.style.background = '#252320' }}
+              style={{ color: '#EDEFF2', borderBottom: i < suggestions.length - 1 ? '1px solid #262C36' : 'none' }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#1C2129' }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
             >
               {s.label}
@@ -136,15 +136,15 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
 
         {/* Name */}
         <div>
-          <label className="block font-mono text-[10px] mb-1" style={{ color: '#8C8884' }}>{t('drawer.commuteForm.name')}</label>
+          <label className="block font-mono text-[11px] mb-1" style={{ color: '#8A939F' }}>{t('drawer.commuteForm.name')}</label>
           <input
             value={name}
             onChange={e => setName(e.target.value)}
             placeholder={t('drawer.commuteForm.namePlaceholder')}
             className="w-full px-3 py-2 font-mono text-[11px] rounded outline-none"
-            style={{ background: '#1C1A17', border: '1px solid #2C2926', color: '#F7F6F4' }}
-            onFocus={e => { e.currentTarget.style.borderColor = '#B8885A' }}
-            onBlur={e => { e.currentTarget.style.borderColor = '#2C2926' }}
+            style={{ background: '#12161C', border: '1px solid #262C36', color: '#EDEFF2' }}
+            onFocus={e => { e.currentTarget.style.borderColor = '#F3B95F' }}
+            onBlur={e => { e.currentTarget.style.borderColor = '#262C36' }}
           />
         </div>
 
@@ -154,7 +154,7 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
 
         {/* Mode */}
         <div>
-          <label className="block font-mono text-[10px] mb-1.5" style={{ color: '#8C8884' }}>{t('drawer.commuteForm.transport')}</label>
+          <label className="block font-mono text-[11px] mb-1.5" style={{ color: '#8A939F' }}>{t('drawer.commuteForm.transport')}</label>
           <div className="flex gap-1.5">
             {MODES.map(m => (
               <button
@@ -162,13 +162,13 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
                 onClick={() => setMode(m.id)}
                 className="flex-1 flex flex-col items-center gap-1 py-2 rounded transition-colors"
                 style={{
-                  background: mode === m.id ? m.color + '18' : '#1C1A17',
-                  border: `1px solid ${mode === m.id ? m.color + '55' : '#2C2926'}`,
-                  color: mode === m.id ? m.color : '#8C8884',
+                  background: mode === m.id ? m.color + '18' : '#12161C',
+                  border: `1px solid ${mode === m.id ? m.color + '55' : '#262C36'}`,
+                  color: mode === m.id ? m.color : '#8A939F',
                 }}
               >
                 <m.Icon size={12} />
-                <span className="font-mono text-[8px]">{t(`modes.${m.id}`)}</span>
+                <span className="font-mono text-[10px]">{t(`modes.${m.id}`)}</span>
               </button>
             ))}
           </div>
@@ -176,7 +176,7 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
 
         {/* Days */}
         <div>
-          <label className="block font-mono text-[10px] mb-1.5" style={{ color: '#8C8884' }}>{t('drawer.commuteForm.days')}</label>
+          <label className="block font-mono text-[11px] mb-1.5" style={{ color: '#8A939F' }}>{t('drawer.commuteForm.days')}</label>
           <div className="flex gap-1">
             {daysShort.map((dayLabel, i) => {
               const n = i + 1
@@ -184,11 +184,11 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
                 <button
                   key={n}
                   onClick={() => toggleDay(n)}
-                  className="flex-1 py-1.5 rounded font-mono text-[9px] font-medium transition-colors"
+                  className="flex-1 py-1.5 rounded font-mono text-[11px] font-medium transition-colors"
                   style={{
-                    background: days.includes(n) ? selectedMode.color + '18' : '#1C1A17',
-                    border: `1px solid ${days.includes(n) ? selectedMode.color + '55' : '#2C2926'}`,
-                    color: days.includes(n) ? selectedMode.color : '#8C8884',
+                    background: days.includes(n) ? selectedMode.color + '18' : '#12161C',
+                    border: `1px solid ${days.includes(n) ? selectedMode.color + '55' : '#262C36'}`,
+                    color: days.includes(n) ? selectedMode.color : '#8A939F',
                   }}
                 >
                   {dayLabel}
@@ -200,21 +200,21 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
 
         {/* Arrival time */}
         <div>
-          <label className="block font-mono text-[10px] mb-1" style={{ color: '#8C8884' }}>{t('drawer.commuteForm.arrivalTime')}</label>
+          <label className="block font-mono text-[11px] mb-1" style={{ color: '#8A939F' }}>{t('drawer.commuteForm.arrivalTime')}</label>
           <input
             type="time"
             value={arrivalTime}
             onChange={e => setArrivalTime(e.target.value)}
             className="w-full px-3 py-2 font-mono text-[11px] rounded outline-none"
-            style={{ background: '#1C1A17', border: '1px solid #2C2926', color: '#F7F6F4' }}
-            onFocus={e => { e.currentTarget.style.borderColor = '#B8885A' }}
-            onBlur={e => { e.currentTarget.style.borderColor = '#2C2926' }}
+            style={{ background: '#12161C', border: '1px solid #262C36', color: '#EDEFF2' }}
+            onFocus={e => { e.currentTarget.style.borderColor = '#F3B95F' }}
+            onBlur={e => { e.currentTarget.style.borderColor = '#262C36' }}
           />
         </div>
 
         {/* Alert */}
         <div>
-          <label className="block font-mono text-[10px] mb-1" style={{ color: '#8C8884' }}>
+          <label className="block font-mono text-[11px] mb-1" style={{ color: '#8A939F' }}>
             {t('drawer.commuteForm.alertBefore', { n: alertMins })}
           </label>
           <input
@@ -227,13 +227,13 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
             className="w-full"
             style={{ accentColor: selectedMode.color }}
           />
-          <div className="flex justify-between font-mono text-[9px] mt-0.5" style={{ color: '#5C5A56' }}>
+          <div className="flex justify-between font-mono text-[11px] mt-0.5" style={{ color: '#5D6672' }}>
             <span>5 min</span><span>60 min</span>
           </div>
         </div>
 
         {error && (
-          <p className="font-mono text-[10px] px-3 py-2 rounded" style={{ background: '#D4555522', color: '#D45555', border: '1px solid #D4555544' }}>
+          <p className="font-mono text-[11px] px-3 py-2 rounded" style={{ background: '#FF5D6322', color: '#FF5D63', border: '1px solid #FF5D6344' }}>
             {error}
           </p>
         )}
@@ -244,9 +244,9 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
         <button
           onClick={onCancel}
           className="flex-1 py-2 rounded font-syne text-[12px] transition-colors"
-          style={{ background: '#1C1A17', color: '#8C8884', border: '1px solid #2C2926' }}
-          onMouseEnter={e => { e.currentTarget.style.background = '#252320' }}
-          onMouseLeave={e => { e.currentTarget.style.background = '#1C1A17' }}
+          style={{ background: '#12161C', color: '#8A939F', border: '1px solid #262C36' }}
+          onMouseEnter={e => { e.currentTarget.style.background = '#1C2129' }}
+          onMouseLeave={e => { e.currentTarget.style.background = '#12161C' }}
         >
           {t('misc.cancel')}
         </button>
@@ -254,9 +254,9 @@ export default function CommuteForm({ initial, onSubmit, onCancel }) {
           onClick={handleSubmit}
           disabled={saving}
           className="flex-1 py-2 rounded font-syne text-[12px] font-medium transition-colors"
-          style={{ background: saving ? '#B8885A44' : '#B8885A22', color: '#B8885A', border: '1px solid #B8885A44' }}
-          onMouseEnter={e => { if (!saving) e.currentTarget.style.background = '#B8885A33' }}
-          onMouseLeave={e => { if (!saving) e.currentTarget.style.background = '#B8885A22' }}
+          style={{ background: saving ? '#F3B95F44' : '#F3B95F22', color: '#F3B95F', border: '1px solid #F3B95F44' }}
+          onMouseEnter={e => { if (!saving) e.currentTarget.style.background = '#F3B95F33' }}
+          onMouseLeave={e => { if (!saving) e.currentTarget.style.background = '#F3B95F22' }}
         >
           {saving ? t('drawer.commuteForm.saving') : initial ? t('drawer.commuteForm.saveChanges') : t('drawer.commuteForm.create')}
         </button>

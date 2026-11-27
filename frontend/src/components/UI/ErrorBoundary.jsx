@@ -37,7 +37,7 @@ export default class ErrorBoundary extends React.Component {
           </p>
 
           {import.meta.env.DEV && (
-            <pre className="text-red-300/60 text-[10px] font-mono bg-red-950/20 border border-red-500/10 rounded-lg p-3 mb-6 overflow-auto max-h-32">
+            <pre className="text-red-300/60 text-[11px] font-mono bg-red-950/20 border border-red-500/10 rounded-lg p-3 mb-6 overflow-auto max-h-32">
               {String(this.state.error?.stack ?? this.state.error)}
             </pre>
           )}

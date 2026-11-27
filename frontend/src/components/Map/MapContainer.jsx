@@ -15,7 +15,7 @@ export const MAP_THEMES = {
   dark: {
     url:             'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
     buildings:       true,
-    buildingColor:   ['#545458', '#424246', '#303034', '#1e1e22'],
+    buildingColor:   ['#3A424E', '#2F3640', '#252B34', '#1B2027'],
     buildingOpacity: 1.0,
   },
   minimal: {
@@ -156,8 +156,8 @@ export default function MapContainer() {
     const theme = MAP_THEMES[mapTheme] ?? MAP_THEMES.voyager
 
     if (!theme.buildings) {
-      try { map.removeLayer('buildings-3d') } catch (_) {}
-      try { map.removeSource('ofm-buildings') } catch (_) {}
+      if (map.getLayer('buildings-3d')) map.removeLayer('buildings-3d')
+      if (map.getSource('ofm-buildings')) map.removeSource('ofm-buildings')
       return
     }
 
@@ -172,8 +172,8 @@ export default function MapContainer() {
 }
 
 function add3DBuildings(map, theme, visible = true) {
-  try { map.removeLayer('buildings-3d') } catch (_) {}
-  try { map.removeSource('ofm-buildings') } catch (_) {}
+  if (map.getLayer('buildings-3d')) map.removeLayer('buildings-3d')
+  if (map.getSource('ofm-buildings')) map.removeSource('ofm-buildings')
 
   try {
     map.addSource('ofm-buildings', {
@@ -230,16 +230,21 @@ function enhanceLabels(map, theme) {
   } catch (_) {}
 }
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function animateIntro(map) {
   map.jumpTo({ center: BCN.center, zoom: 11, pitch: 0, bearing: 0 })
   setTimeout(() => {
-    map.flyTo({
-      center:   BCN.center,
-      zoom:     BCN.zoom,
-      pitch:    BCN.pitch,
-      bearing:  BCN.bearing,
-      duration: 3000,
-      easing:   t => t * (2 - t),
-    })
+    // Land on the visitor if we already know where they are in Barcelona.
+    const me = useMapStore.getState().userLocation
+    const target = {
+      center:  me ? [me.lng, me.lat] : BCN.center,
+      zoom:    me ? 15 : BCN.zoom,
+      pitch:   45,
+      bearing: -12,
+    }
+    if (prefersReducedMotion()) { map.jumpTo(target); return }
+    map.flyTo({ ...target, duration: 2600, easing: t => 1 - Math.pow(1 - t, 3) })
   }, 300)
 }

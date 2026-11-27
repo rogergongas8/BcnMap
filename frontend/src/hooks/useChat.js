@@ -5,6 +5,7 @@ import { useRouteStore } from '../store/routeStore'
 import { useDrawerStore } from '../store/drawerStore'
 import { sendChat, fetchRoute, fetchRoutePlan } from '../services/api'
 import { geocodeLabel } from '../utils/geocode'
+import i18n from '../i18n'
 
 const BCN_HOME = { lat: 41.3851, lng: 2.1734, zoom: 13 }
 
@@ -180,10 +181,10 @@ export function useChat() {
       const status = err?.response?.status
       const isTimeout = err?.code === 'ECONNABORTED' || err?.message?.includes('timeout')
       const msg = status === 429
-        ? 'Has enviat massa missatges seguits. Espera uns segons i torna-ho a intentar.'
+        ? i18n.t('live.errRate')
         : isTimeout
-          ? 'La consulta ha tardat massa. Torna-ho a intentar.'
-          : 'Error connectant amb el servidor. Comprova que el backend està actiu.'
+          ? i18n.t('live.errTimeout')
+          : i18n.t('live.errServer')
       addMessage('assistant', msg)
     } finally {
       setLoading(false)

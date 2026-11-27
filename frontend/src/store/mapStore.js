@@ -4,16 +4,17 @@ export const useMapStore = create((set) => ({
   mapInstance:     null,
   isLoaded:        false,
   styleKey:        0,
-  mapTheme:        'voyager',
+  mapTheme:        'dark',
   showBuildings3D: false,
   center:          [2.1734, 41.3851],
   zoom:            13,
   pitch:           0,
   bearing:         0,
 
-  activeLayers:  [],
+  activeLayers:  ['metro'],
   trafficMode:   'flux',
   userLocation:  null,
+  locationStatus: 'pending',
 
   setMapInstance:  (map)     => set({ mapInstance: map }),
   setLoaded:       (val)     => set({ isLoaded: val }),
@@ -26,6 +27,7 @@ export const useMapStore = create((set) => ({
   })),
   setTrafficMode:  (mode)    => set({ trafficMode: mode }),
   setUserLocation: (pos)     => set({ userLocation: pos }),
+  setLocationStatus: (status) => set({ locationStatus: status }),
 
   // Sincroniza el store desde eventos reales del mapa (moveend, zoomend, pitchend)
   setCamera: ({ zoom, pitch, bearing, center } = {}) =>

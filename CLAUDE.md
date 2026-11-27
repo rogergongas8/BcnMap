@@ -6,7 +6,7 @@
 
 **Visión a largo plazo:** Alternativa a Google Maps específica para Barcelona. El usuario dice "Quiero ir al Parc Güell en 20 minutos, tengo prisa pero odio el calor" → la IA decide el modo óptimo en tiempo real y muestra la ruta en el mapa.
 
-**Estética:** Cyberpunk / futurista oscuro. Sin colores planos ni Material Design. Todo glow, blur, neón.
+**Estética:** «Ciutat de nit» (ver `DESIGN.md`): noche sobria y premium, un único acento ámbar (farola de sodio), colores oficiales del metro como única nota viva. Sin neón ni glow decorativo. Contexto de producto en `PRODUCT.md`.
 
 ---
 

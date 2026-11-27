@@ -16,10 +16,10 @@ import { geocodeSearch } from '../../utils/geocode'
 
 const MODES = [
   { id: 'foot',   color: '#ffffff' },
-  { id: 'bicing', color: '#00ff88' },
+  { id: 'bicing', color: '#4CC38A' },
   { id: 'metro',  color: '#ff6b35' },
   { id: 'bus',    color: '#00b4ff' },
-  { id: 'car',    color: '#ffaa00' },
+  { id: 'car',    color: '#FF9F43' },
 ]
 
 const MODE_BY_ID = Object.fromEntries(MODES.map(m => [m.id, m]))
@@ -214,9 +214,9 @@ function SuggestionList({ items, loading, query, onPick }) {
         {loading && items.length === 0 && (
           <div className="px-3 py-3 flex items-center gap-2">
             {[0, 150, 300].map(d => (
-              <span key={d} className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />
+              <span key={d} className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: `${d}ms` }} />
             ))}
-            <span className="text-[10px] text-white/30 font-mono ml-1">Buscando...</span>
+            <span className="text-[11px] text-white/30 font-mono ml-1">Buscando...</span>
           </div>
         )}
         {!loading && items.length === 0 && (
@@ -235,10 +235,10 @@ function SuggestionList({ items, loading, query, onPick }) {
             <span className="text-white/40 flex-shrink-0 mt-0.5"><Icon.pin /></span>
             <span className="flex-1 min-w-0">
               <span className="block text-white/85 text-xs font-mono leading-snug">{s.main ?? s.label}</span>
-              {s.sub && <span className="block text-white/35 text-[10px] font-mono leading-snug truncate">{s.sub}</span>}
+              {s.sub && <span className="block text-white/35 text-[11px] font-mono leading-snug truncate">{s.sub}</span>}
             </span>
             {s.category && s.category !== 'address' && (
-              <span className="text-[9px] font-mono text-white/30 bg-white/[0.05] px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5">
+              <span className="text-[11px] font-mono text-white/30 bg-white/[0.05] px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5">
                 {CATEGORY_LABELS[s.category] ?? s.category}
               </span>
             )}
@@ -257,7 +257,7 @@ function MetroLineBadge({ name, color }) {
   const bg = color ? (color.startsWith('#') ? color : '#' + color) : '#A855F7'
   return (
     <span
-      className="inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[9px] font-mono font-bold text-white"
+      className="inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-mono font-bold text-white"
       style={{ background: bg, boxShadow: `0 0 6px ${bg}55` }}
     >
       {name}
@@ -283,8 +283,8 @@ function SegmentSequence({ segments, metroLines }) {
 
         return (
           <React.Fragment key={i}>
-            {i > 0 && <span className="text-white/15 text-[10px]">·</span>}
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono" style={{ color: seg.color }}>
+            {i > 0 && <span className="text-white/15 text-[11px]">·</span>}
+            <span className="inline-flex items-center gap-1 text-[11px] font-mono" style={{ color: seg.color }}>
               {SegIcon && <SegIcon />}
               {isTransit && lineNames.length > 0 && lineNames.slice(0, 2).map((ln, k) => {
                 const isBus = seg.type === 'bus'
@@ -360,11 +360,11 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
 
   const trafficNote  = mode.id === 'car' ? (data?.traffic?.note ?? data?.segments?.[0]?.meta?.traffic_note) : null
   const congestion   = mode.id === 'car' ? (data?.traffic?.congestion ?? data?.segments?.[0]?.meta?.congestion) : null
-  const trafficColor = congestion >= 80 ? '#ff3333' : congestion >= 60 ? '#ffcc00' : '#00ff88'
+  const trafficColor = congestion >= 80 ? '#FF5D63' : congestion >= 60 ? '#FF9F43' : '#4CC38A'
   const inefficient  = (altInefficient ?? data?.inefficient) === true
   const inefficientReason = data?.inefficient_reason
 
-  const accentColor = isActive && !inefficient ? color : inefficient ? '#6B6865' : '#2C2926'
+  const accentColor = isActive && !inefficient ? color : inefficient ? '#6B7480' : '#262C36'
 
   const handleAltClick = (e, idx) => {
     e.stopPropagation()
@@ -373,14 +373,17 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
   }
 
   return (
-    <motion.button
+    <motion.div
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(e) } }}
       whileTap={{ scale: 0.99 }}
       className="w-full text-left overflow-hidden flex transition-all"
       style={{
         borderRadius: 6,
-        border: `1px solid ${isActive && !inefficient ? color + '55' : '#2C2926'}`,
-        background: isActive && !inefficient ? '#211F1B' : inefficient ? '#111' : '#201E1B',
+        border: `1px solid ${isActive && !inefficient ? color + '55' : '#262C36'}`,
+        background: isActive && !inefficient ? '#151920' : inefficient ? '#111' : '#171B22',
         opacity: inefficient ? 0.55 : 1,
       }}
     >
@@ -391,8 +394,8 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
         <span
           className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0"
           style={{
-            color:      inefficient ? '#7D7975' : color,
-            background: '#2C2926',
+            color:      inefficient ? '#7B8491' : color,
+            background: '#262C36',
           }}
         >
           <ModeIcon size={18} />
@@ -400,25 +403,25 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em]"
-                  style={{ color: inefficient ? '#7D7975' : isActive ? color : '#B0ACA7' }}>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em]"
+                  style={{ color: inefficient ? '#7B8491' : isActive ? color : '#A3ABB6' }}>
               {t(`modes.${mode.id}`)}
             </span>
 
             <div className="flex items-center gap-2">
               {mode.isRecommended && (
-                <span className="font-mono text-[8px] uppercase tracking-[0.08em] px-1.5 py-0.5"
-                  style={{ background: '#B8885A', color: '#fff', borderRadius: 3 }}>
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] px-1.5 py-0.5"
+                  style={{ background: '#F3B95F', color: '#1A1204', borderRadius: 3 }}>
                   IA
                 </span>
               )}
               {data && !inefficient && (
-                <span className="font-syne text-[13px] font-semibold" style={{ color: isActive ? color : '#F7F6F4' }}>
+                <span className="font-syne text-[13px] font-semibold" style={{ color: isActive ? color : '#EDEFF2' }}>
                   {fmtTime(altDuration ?? data.duration)}
                 </span>
               )}
               {data && inefficient && (
-                <span className="font-mono text-[9px] uppercase tracking-[0.08em] flex items-center gap-1" style={{ color: '#C98E2E' }}>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] flex items-center gap-1" style={{ color: '#FF9F43' }}>
                   <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M5 1L9.3 8.5H0.7L5 1Z" stroke="currentColor" strokeWidth="1" fill="none"/><line x1="5" y1="4" x2="5" y2="6.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/><circle cx="5" cy="7.5" r="0.5" fill="currentColor"/></svg>
                   No eficient
                 </span>
@@ -426,8 +429,8 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
               {loading && (
                 <span className="w-3 h-3 rounded-full border border-t-transparent animate-spin flex-shrink-0" style={{ borderColor: color + '44', borderTopColor: 'transparent' }} />
               )}
-              {failed && !warming && <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>No disponible</span>}
-              {failed && warming && <span className="font-mono text-[9px]" style={{ color: '#B8885A' }}>Carregant xarxa...</span>}
+              {failed && !warming && <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>No disponible</span>}
+              {failed && warming && <span className="font-mono text-[11px]" style={{ color: '#F3B95F' }}>Carregant xarxa...</span>}
             </div>
           </div>
 
@@ -435,7 +438,7 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
           {loading && (
             <div className="mt-1.5 flex flex-col gap-1.5">
               <div className="h-3 rounded animate-pulse" style={{ background: color + '18', width: '55%' }} />
-              <div className="h-2.5 rounded animate-pulse" style={{ background: '#2C2926', width: '35%' }} />
+              <div className="h-2.5 rounded animate-pulse" style={{ background: '#262C36', width: '35%' }} />
             </div>
           )}
 
@@ -445,13 +448,13 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
             </div>
           )}
           {data && inefficient && inefficientReason && (
-            <p className="mt-0.5 font-mono text-[10px]" style={{ color: '#8C8884' }}>{inefficientReason}</p>
+            <p className="mt-0.5 font-mono text-[11px]" style={{ color: '#8A939F' }}>{inefficientReason}</p>
           )}
           {data && !inefficient && (
-            <div className="mt-1 flex items-center gap-2 font-mono text-[10px]" style={{ color: '#8C8884' }}>
+            <div className="mt-1 flex items-center gap-2 font-mono text-[11px]" style={{ color: '#8A939F' }}>
               {altDistance != null && <span>{fmtDist(altDistance)}</span>}
               {trafficNote && (
-                <span className="font-mono text-[9px] px-1.5 py-0.5" style={{ color: trafficColor, background: trafficColor + '18', borderRadius: 3 }}>
+                <span className="font-mono text-[11px] px-1.5 py-0.5" style={{ color: trafficColor, background: trafficColor + '18', borderRadius: 3 }}>
                   {trafficNote}
                 </span>
               )}
@@ -466,19 +469,19 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
                 <button
                   key={idx}
                   onClick={(e) => handleAltClick(e, idx)}
-                  className="flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[9px] transition-colors"
+                  className="flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[11px] transition-colors"
                   style={{
-                    background: selectedAlt === idx ? color + '22' : '#1C1A17',
-                    border: `1px solid ${selectedAlt === idx ? color + '55' : '#2C2926'}`,
-                    color: selectedAlt === idx ? color : '#8C8884',
+                    background: selectedAlt === idx ? color + '22' : '#12161C',
+                    border: `1px solid ${selectedAlt === idx ? color + '55' : '#262C36'}`,
+                    color: selectedAlt === idx ? color : '#8A939F',
                   }}
                 >
                   <span>{alt.lines_label}</span>
-                  <span style={{ color: selectedAlt === idx ? color + 'aa' : '#5C5A56' }}>
+                  <span style={{ color: selectedAlt === idx ? color + 'aa' : '#5D6672' }}>
                     {fmtTime(alt.duration)}
                   </span>
                   {alt.transfers > 0 && (
-                    <span style={{ color: '#6B6865' }}>{alt.transfers}t</span>
+                    <span style={{ color: '#6B7480' }}>{alt.transfers}t</span>
                   )}
                 </button>
               ))}
@@ -486,7 +489,7 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
           )}
         </div>
       </div>
-    </motion.button>
+    </motion.div>
   )
 }
 
@@ -563,7 +566,7 @@ function MetroArrivalsLine({ stationId, lines }) {
         {[0, 150, 300].map(d => (
           <span
             key={d}
-            className="w-1 h-1 rounded-full bg-cyan-400/60 animate-bounce"
+            className="w-1 h-1 rounded-full bg-cyan-400/60 animate-pulse"
             style={{ animationDelay: `${d}ms` }}
           />
         ))}
@@ -590,7 +593,7 @@ function MetroArrivalsLine({ stationId, lines }) {
     .join(' · ')
 
   return (
-    <span className="text-cyan-400/70 text-[10px] font-mono">
+    <span className="text-cyan-400/70 text-[11px] font-mono">
       {label}
     </span>
   )
@@ -608,7 +611,7 @@ function BusArrivalsChips({ stopId, lineFilter }) {
   if (loading && !buses) return (
     <span className="inline-flex items-center gap-1 h-4">
       {[0,120,240].map(d => (
-        <span key={d} className="w-1 h-1 rounded-full animate-bounce"
+        <span key={d} className="w-1 h-1 rounded-full animate-pulse"
           style={{ background: '#00b4ff66', animationDelay: `${d}ms` }} />
       ))}
     </span>
@@ -626,7 +629,7 @@ function BusArrivalsChips({ stopId, lineFilter }) {
   if (!allTimes.length) return null
 
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-[10px]">
+    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
       <span style={{ color: '#ffffff35' }}>Próx.</span>
       {allTimes.map((m, i) => (
         <React.Fragment key={i}>
@@ -648,7 +651,7 @@ function MetroArrivalsChips({ stationId, lines }) {
   if (loading && !trains) return (
     <span className="inline-flex items-center gap-1 h-4">
       {[0,120,240].map(d => (
-        <span key={d} className="w-1 h-1 rounded-full animate-bounce"
+        <span key={d} className="w-1 h-1 rounded-full animate-pulse"
           style={{ background: '#ffffff44', animationDelay: `${d}ms` }} />
       ))}
     </span>
@@ -666,7 +669,7 @@ function MetroArrivalsChips({ stationId, lines }) {
   if (!allTimes.length) return null
 
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-[10px]">
+    <span className="inline-flex items-center gap-1 font-mono text-[11px]">
       <span style={{ color: '#ffffff35' }}>Próx.</span>
       {allTimes.map((m, i) => (
         <React.Fragment key={i}>
@@ -713,7 +716,7 @@ function StepNodeBicing({ name, bikes, ebikes, docks }) {
     <div className="flex items-start gap-3">
       <span className="w-8 flex justify-center flex-shrink-0 pt-0.5">
         <span
-          className="w-6 h-6 rounded-full flex items-center justify-center text-[#00ff88] flex-shrink-0"
+          className="w-6 h-6 rounded-full flex items-center justify-center text-[#4CC38A] flex-shrink-0"
           style={{ background: 'rgba(0,255,136,0.10)', boxShadow: '0 0 6px rgba(0,255,136,0.4), inset 0 0 0 1px rgba(0,255,136,0.5)' }}
         >
           <Icon.segBike size={11} />
@@ -721,7 +724,7 @@ function StepNodeBicing({ name, bikes, ebikes, docks }) {
       </span>
       <div className="flex-1 min-w-0 py-0.5">
         <p className="font-syne text-[12px] font-semibold text-white/85 truncate">{name}</p>
-        <p className="font-mono text-[10px] text-white/40 mt-0.5">
+        <p className="font-mono text-[11px] text-white/40 mt-0.5">
           {bikes != null && `${bikes} ${bikes === 1 ? 'bici' : 'bicis'}`}
           {ebikes != null && bikes != null && ' · '}
           {ebikes != null && `${ebikes} e-bicis`}
@@ -740,7 +743,7 @@ function TransitStopNode({ badge, badgeColor, badgeGlow, name, direction, dirCol
       {/* Left: line badge */}
       <span className="w-8 flex justify-center flex-shrink-0 pt-0.5">
         <span
-          className="inline-flex items-center justify-center h-6 px-1.5 rounded-[5px] font-mono font-bold text-white text-[10px] min-w-[24px]"
+          className="inline-flex items-center justify-center h-6 px-1.5 rounded-[5px] font-mono font-bold text-white text-[11px] min-w-[24px]"
           style={{ background: badgeColor, boxShadow: `0 0 10px ${badgeGlow}` }}
         >
           {badge}
@@ -751,7 +754,7 @@ function TransitStopNode({ badge, badgeColor, badgeGlow, name, direction, dirCol
         <p className="font-syne text-[13px] font-semibold text-white/90 truncate leading-tight">{name}</p>
         <div className="flex items-center gap-2 mt-1 flex-wrap">
           {direction && (
-            <span className="font-mono text-[9px] truncate" style={{ color: dirColor }}>
+            <span className="font-mono text-[11px] truncate" style={{ color: dirColor }}>
               dir. {direction}
             </span>
           )}
@@ -802,8 +805,8 @@ function StepNodeBus({ name, lineNames, stopId, direction }) {
 
 function StepNodeTransfer({ name, fromLine, fromColor, toLine, toColor, toDirection, stationId }) {
   const { t } = useTranslation()
-  const fromClr = fromColor ?? '#8C8884'
-  const toClr   = toColor   ?? '#8C8884'
+  const fromClr = fromColor ?? '#8A939F'
+  const toClr   = toColor   ?? '#8A939F'
 
   return (
     <div className="flex items-start gap-3">
@@ -811,7 +814,7 @@ function StepNodeTransfer({ name, fromLine, fromColor, toLine, toColor, toDirect
       <span className="w-8 flex justify-center flex-shrink-0 pt-0.5">
         <span className="flex items-center gap-0.5">
           <span
-            className="inline-flex items-center justify-center h-5 px-1 rounded-[4px] font-mono font-bold text-white text-[9px] min-w-[18px]"
+            className="inline-flex items-center justify-center h-5 px-1 rounded-[4px] font-mono font-bold text-white text-[11px] min-w-[18px]"
             style={{ background: fromClr, boxShadow: `0 0 6px ${fromClr}55` }}
           >
             {fromLine ?? '?'}
@@ -820,7 +823,7 @@ function StepNodeTransfer({ name, fromLine, fromColor, toLine, toColor, toDirect
             <path d="M1 4h6M4 1l3 3-3 3" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
           </svg>
           <span
-            className="inline-flex items-center justify-center h-5 px-1 rounded-[4px] font-mono font-bold text-white text-[9px] min-w-[18px]"
+            className="inline-flex items-center justify-center h-5 px-1 rounded-[4px] font-mono font-bold text-white text-[11px] min-w-[18px]"
             style={{ background: toClr, boxShadow: `0 0 6px ${toClr}55` }}
           >
             {toLine ?? '?'}
@@ -830,7 +833,7 @@ function StepNodeTransfer({ name, fromLine, fromColor, toLine, toColor, toDirect
       {/* Right */}
       <div className="flex-1 min-w-0 py-0.5">
         <p className="font-syne text-[12px] font-semibold text-white/80 truncate leading-tight">{name}</p>
-        <span className="font-mono text-[9px] uppercase tracking-wide" style={{ color: '#ffffff30' }}>
+        <span className="font-mono text-[11px] uppercase tracking-wide" style={{ color: '#ffffff30' }}>
           {t('search.transfer')}
           {toDirection && <span style={{ color: toClr + 'bb' }}> · dir. {toDirection}</span>}
         </span>
@@ -867,7 +870,7 @@ function StepSegment({ seg }) {
       </span>
       {/* Info pill */}
       <span
-        className="inline-flex items-center gap-1.5 font-mono text-[10px] px-2 py-[3px] rounded-full"
+        className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2 py-[3px] rounded-full"
         style={{ color, background: color + '12', border: `1px solid ${color}25` }}
       >
         {SegIcon && <SegIcon size={9} />}
@@ -892,25 +895,25 @@ function NumberedSteps({ steps, currentStep }) {
         const isCurrent = i === currentStep
         return (
           <div key={i} className="flex items-start gap-2.5 py-1.5"
-            style={{ borderBottom: i < steps.length - 1 ? '1px solid #201E1B' : 'none' }}>
+            style={{ borderBottom: i < steps.length - 1 ? '1px solid #171B22' : 'none' }}>
             {/* Step number badge */}
             <span
-              className="w-5 h-5 rounded flex items-center justify-center font-mono text-[9px] font-semibold flex-shrink-0 mt-0.5"
+              className="w-5 h-5 rounded flex items-center justify-center font-mono text-[11px] font-semibold flex-shrink-0 mt-0.5"
               style={{
-                background: isCurrent ? '#B8885A' : '#211F1B',
-                border: `1px solid ${isCurrent ? '#B8885A' : '#2C2926'}`,
-                color: isCurrent ? '#fff' : '#8C8884',
+                background: isCurrent ? '#F3B95F' : '#151920',
+                border: `1px solid ${isCurrent ? '#F3B95F' : '#262C36'}`,
+                color: isCurrent ? '#fff' : '#8A939F',
               }}
             >
               {i + 1}
             </span>
             <div className="flex-1 min-w-0">
               <p className="font-mono text-[11px] leading-snug"
-                style={{ color: isCurrent ? '#F7F6F4' : '#B0ACA7' }}>
+                style={{ color: isCurrent ? '#EDEFF2' : '#A3ABB6' }}>
                 {step.instruction}
               </p>
               {step.distance > 0 && (
-                <p className="font-mono text-[9px] mt-0.5" style={{ color: '#8C8884' }}>
+                <p className="font-mono text-[11px] mt-0.5" style={{ color: '#8A939F' }}>
                   {fmtDist(step.distance)}
                 </p>
               )}
@@ -1000,17 +1003,17 @@ function RouteStepPanel({ segments, origin, destination, mode }) {
 
   return (
     <div className="mx-3 mb-3 mt-1 overflow-hidden"
-      style={{ borderRadius: 6, border: '1px solid #2C2926', background: '#201E1B' }}>
+      style={{ borderRadius: 6, border: '1px solid #262C36', background: '#171B22' }}>
 
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-2"
-        style={{ borderBottom: '1px solid #2C2926' }}>
+        style={{ borderBottom: '1px solid #262C36' }}>
         <div className="flex items-center gap-2">
-          <p className="font-mono text-[9px] uppercase tracking-[0.14em]" style={{ color: '#8C8884' }}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#8A939F' }}>
             {isSimpleRoute && allSteps.length > 0 ? t('search.steps') : t('search.stepByStep')}
           </p>
           {isSimpleRoute && totalSteps > 0 && (
-            <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>
+            <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
               {isNavigating
                 ? t('search.stepOf', { current: currentStepIndex + 1, total: totalSteps })
                 : t('search.steps_count', { count: totalSteps })}
@@ -1020,12 +1023,12 @@ function RouteStepPanel({ segments, origin, destination, mode }) {
         {canNavigate && (
           <button
             onClick={isNavigating ? stopNavigation : startNavigation}
-            className="flex items-center gap-1.5 px-2.5 py-1 font-syne text-[10px] font-semibold transition-all"
+            className="flex items-center gap-1.5 px-2.5 py-1 font-syne text-[11px] font-semibold transition-all"
             style={{
               borderRadius: 5,
-              background: isNavigating ? '#D4555518' : '#B8885A',
-              border: `1px solid ${isNavigating ? '#D4555544' : '#B8885A'}`,
-              color: isNavigating ? '#D45555' : '#fff',
+              background: isNavigating ? '#FF5D6318' : '#F3B95F',
+              border: `1px solid ${isNavigating ? '#FF5D6344' : '#F3B95F'}`,
+              color: isNavigating ? '#FF5D63' : '#fff',
             }}
           >
             {isNavigating ? t('search.stopNav') : t('search.navigate')}
@@ -1037,8 +1040,8 @@ function RouteStepPanel({ segments, origin, destination, mode }) {
       {showBicingHint && (
         <div className="mx-3 mt-2 px-3 py-2 rounded-lg flex items-start gap-2.5"
           style={{ background: 'rgba(0,255,136,0.06)', border: '1px solid rgba(0,255,136,0.2)' }}>
-          <span className="w-1.5 h-1.5 rounded-full mt-1 flex-shrink-0" style={{ background: '#00ff88' }} />
-          <p className="font-mono text-[10px] leading-snug" style={{ color: '#00ff88aa' }}>
+          <span className="w-1.5 h-1.5 rounded-full mt-1 flex-shrink-0" style={{ background: '#4CC38A' }} />
+          <p className="font-mono text-[11px] leading-snug" style={{ color: '#00ff88aa' }}>
             Amb Bicing cobriries els primers {Math.round(firstSeg.duration / 60)} min a peu en ~{Math.round(firstSeg.duration / 60 / 3.5)} min. Considera la ruta Bicing.
           </p>
         </div>
@@ -1159,9 +1162,9 @@ function SaveRouteButton({ originPoint, destPoint, mode }) {
       className="w-10 flex items-center justify-center transition-all flex-shrink-0"
       style={{
         borderRadius: 6,
-        background: saved ? '#B8885A1A' : '#211F1B',
-        border: `1px solid ${saved ? '#B8885A' : '#2C2926'}`,
-        color: saved ? '#B8885A' : '#8C8884',
+        background: saved ? '#F3B95F1A' : '#151920',
+        border: `1px solid ${saved ? '#F3B95F' : '#262C36'}`,
+        color: saved ? '#F3B95F' : '#8A939F',
       }}
     >
       {saved ? (
@@ -1488,11 +1491,18 @@ export default function SearchBar({ embedded = false }) {
       tl:   destPoint.label ?? '',
     })
     const url = `${window.location.origin}${window.location.pathname}?${params}`
-    navigator.clipboard.writeText(url).then(() => {
+    const copied = () => {
       setShareToast(true)
       setTimeout(() => setShareToast(false), 2200)
-    })
-  }, [originPoint, destPoint, mode])
+    }
+    // Phones get the native share sheet; desktops copy the link.
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: 'BCN Live', text: `${originPoint.label ?? ''} → ${destPoint.label ?? ''}`.trim(), url })
+        .catch(() => {})
+      return
+    }
+    navigator.clipboard?.writeText(url).then(copied).catch(() => window.prompt(t('live.share'), url))
+  }, [originPoint, destPoint, mode, t])
 
   const centeredLeft = '50%'
 
@@ -1520,25 +1530,25 @@ export default function SearchBar({ embedded = false }) {
     // Uses flex-column layout: fixed PointFields header + scrollable body + sticky CTA footer.
     const optionsDropdownJSX = (
       <div className="shadow-[0_8px_40px_rgba(0,0,0,0.7)]"
-        style={{ background: '#151210', border: '1px solid #2C2926', borderRadius: 8,
+        style={{ background: '#0E1116', border: '1px solid #262C36', borderRadius: 8,
                  maxHeight: 'calc(100dvh - 80px)', display: 'flex', flexDirection: 'column' }}
       >
         {/* ── HEADER: PointFields — always visible, suggestions can overflow below ── */}
         <div className="px-3 pt-3 pb-2 flex flex-col gap-2"
-          style={{ borderBottom: '1px solid #201E1B', flexShrink: 0,
-                   position: 'relative', zIndex: 5, background: '#151210' }}
+          style={{ borderBottom: '1px solid #171B22', flexShrink: 0,
+                   position: 'relative', zIndex: 5, background: '#0E1116' }}
         >
           <PointField value={originQuery} onChange={v => { setOriginQuery(v); if (!v) setOriginPoint(null) }}
             onPickSuggestion={handlePickOriginSuggestion} onMyLocation={handleMyLocationOrigin}
             placeholder={t('search.origin')} dot="#00b4ff" onFocus={() => useRouteStore.getState().setPicking('origin')}
           />
           <div className="flex items-center gap-2 px-1">
-            <div className="flex-1 h-px" style={{ background: '#2C2926' }} />
-            <button onClick={handleSwap} title={t('search.swap')} className="transition-colors" style={{ color: '#8C8884' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}
+            <div className="flex-1 h-px" style={{ background: '#262C36' }} />
+            <button onClick={handleSwap} title={t('search.swap')} className="transition-colors" style={{ color: '#8A939F' }}
+              onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }}
+              onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}
             ><Icon.swap size={14} /></button>
-            <div className="flex-1 h-px" style={{ background: '#2C2926' }} />
+            <div className="flex-1 h-px" style={{ background: '#262C36' }} />
           </div>
           <PointField value={destQuery} onChange={v => { setDestQuery(v); if (!v) setDestPoint(null) }}
             onPickSuggestion={handlePickDestSuggestionInOptions}
@@ -1563,10 +1573,10 @@ export default function SearchBar({ embedded = false }) {
             {allFailed && originPoint && destPoint && (
               <button
                 onClick={() => computePreviews(originPoint, destPoint)}
-                className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors"
-                style={{ borderRadius: 6, border: '1px solid #2C2926', color: '#B0ACA7', background: 'transparent' }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4'; e.currentTarget.style.borderColor = '#8C8884' }}
-                onMouseLeave={e => { e.currentTarget.style.color = '#B0ACA7'; e.currentTarget.style.borderColor = '#6B6865' }}
+                className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
+                style={{ borderRadius: 6, border: '1px solid #262C36', color: '#A3ABB6', background: 'transparent' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2'; e.currentTarget.style.borderColor = '#8A939F' }}
+                onMouseLeave={e => { e.currentTarget.style.color = '#A3ABB6'; e.currentTarget.style.borderColor = '#6B7480' }}
               >
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                   <path d="M13.5 8A5.5 5.5 0 1 1 8 2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
@@ -1583,9 +1593,9 @@ export default function SearchBar({ embedded = false }) {
           {/* Loading */}
           {isLoading && (
             <div className="px-3 pb-3">
-              <div className="flex items-center gap-2 px-3 py-2" style={{ borderRadius: 6, background: '#211F1B' }}>
-                {[0, 150, 300].map(d => <span key={d} className="w-1.5 h-1.5 rounded-full animate-bounce" style={{ background: '#B8885A', animationDelay: `${d}ms` }} />)}
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] ml-1" style={{ color: '#8C8884' }}>{t('search.calculating')}</span>
+              <div className="flex items-center gap-2 px-3 py-2" style={{ borderRadius: 6, background: '#151920' }}>
+                {[0, 150, 300].map(d => <span key={d} className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#F3B95F', animationDelay: `${d}ms` }} />)}
+                <span className="font-mono text-[11px] uppercase tracking-[0.1em] ml-1" style={{ color: '#8A939F' }}>{t('search.calculating')}</span>
               </div>
             </div>
           )}
@@ -1594,11 +1604,11 @@ export default function SearchBar({ embedded = false }) {
         {/* ── FOOTER: CTA — always visible at bottom ── */}
         {route?.segments?.length > 0 && !isLoading && (
           <div className="px-3 py-2.5 flex gap-2 md:hidden"
-            style={{ flexShrink: 0, borderTop: '1px solid #201E1B' }}
+            style={{ flexShrink: 0, borderTop: '1px solid #171B22' }}
           >
             <button onClick={() => setPhase('pill')}
               className="flex-1 px-3 py-2.5 font-syne text-[12px] font-semibold"
-              style={{ borderRadius: 6, color: '#fff', background: '#B8885A', border: '1px solid #B8885A' }}
+              style={{ borderRadius: 6, color: '#1A1204', background: '#F3B95F', border: '1px solid #F3B95F' }}
             >Veure al mapa →</button>
             <SaveRouteButton originPoint={originPoint} destPoint={destPoint} mode={mode} />
           </div>
@@ -1607,8 +1617,8 @@ export default function SearchBar({ embedded = false }) {
     )
 
     const pillCard = {
-      background:   '#151210',
-      border:       '1px solid #2C2926',
+      background:   '#0E1116',
+      border:       '1px solid #262C36',
       borderRadius: 8,
       boxShadow:    '0 2px 16px rgba(0,0,0,0.55)',
     }
@@ -1617,7 +1627,7 @@ export default function SearchBar({ embedded = false }) {
     const barWidth = phase === 'pill' ? 300 : 380
     const barBorderColor = phase === 'options' && showActiveInPill
       ? activeModeMeta.color + '55'
-      : '#2C2926'
+      : '#262C36'
 
     return (
       <>
@@ -1627,6 +1637,7 @@ export default function SearchBar({ embedded = false }) {
           style={{
             ...pillCard,
             width: barWidth,
+            maxWidth: 'calc(100vw - 72px)',
             borderColor: barBorderColor,
             transition: 'width 180ms cubic-bezier(0.4,0,0.2,1), border-color 180ms',
           }}
@@ -1641,7 +1652,7 @@ export default function SearchBar({ embedded = false }) {
                 {showActiveInPill ? (
                   <>
                     <span className="w-2 h-2 rounded-full animate-pulse flex-shrink-0" style={{ background: activeModeMeta.color }} />
-                    <span className="font-syne text-[13px] font-medium truncate flex-1 text-left" style={{ color: '#F7F6F4' }}>
+                    <span className="font-syne text-[13px] font-medium truncate flex-1 text-left" style={{ color: '#EDEFF2' }}>
                       {destPoint?.label ?? destination?.label ?? 'Destí'}
                     </span>
                     <span className="font-syne text-[13px] font-semibold flex-shrink-0" style={{ color: activeModeMeta.color }}>
@@ -1650,19 +1661,21 @@ export default function SearchBar({ embedded = false }) {
                   </>
                 ) : (
                   <>
-                    <Icon.search size={14} style={{ color: '#7D7975', flexShrink: 0 }} />
-                    <span className="font-syne text-[13px]" style={{ color: '#8C8884' }}>{t('search.placeholder')}</span>
+                    <Icon.search size={14} style={{ color: '#7B8491', flexShrink: 0 }} />
+                    <span className="font-syne text-[13px]" style={{ color: '#8A939F' }}>{t('search.placeholder')}</span>
                   </>
                 )}
               </button>
               {showActiveInPill && (
                 <>
-                  <div className="w-px h-5 flex-shrink-0" style={{ background: '#2C2926' }} />
-                  <button onClick={shareRoute} title="Copiar enllaç"
-                    className="w-8 h-8 flex items-center justify-center rounded-md transition-all flex-shrink-0"
-                    style={{ color: shareToast ? '#B8885A' : '#8C8884', background: shareToast ? '#B8885A1A' : 'transparent' }}
+                  <div className="w-px h-5 flex-shrink-0" style={{ background: '#262C36' }} />
+                  <button type="button" onClick={shareRoute} title={shareToast ? t('live.copied') : t('live.share')}
+                    aria-label={shareToast ? t('live.copied') : t('live.share')}
+                    className="h-8 px-2 flex items-center gap-1.5 rounded-md transition-colors flex-shrink-0 text-[12px] font-semibold"
+                    style={{ color: shareToast ? 'var(--sodium)' : 'var(--ink-2)', background: shareToast ? 'rgba(243,185,95,0.12)' : 'transparent' }}
                   >
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">{shareIconContent}</svg>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">{shareIconContent}</svg>
+                    <span className="hidden sm:inline">{shareToast ? t('live.copied') : t('live.share')}</span>
                   </button>
                 </>
               )}
@@ -1672,15 +1685,15 @@ export default function SearchBar({ embedded = false }) {
           {phase === 'search' && (
             <motion.div className="flex items-center gap-2.5 w-full min-w-0"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.1, delay: 0.08 }}>
-              <button onClick={exitToPill} className="flex items-center justify-center flex-shrink-0 transition-colors" style={{ color: '#8C8884' }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4' }} onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}
+              <button onClick={exitToPill} className="flex items-center justify-center flex-shrink-0 transition-colors" style={{ color: '#8A939F' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }} onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}
               ><Icon.back size={14} /></button>
-              <div className="w-px h-5 flex-shrink-0" style={{ background: '#2C2926' }} />
-              <Icon.search size={13} style={{ color: '#7D7975', flexShrink: 0 }} />
+              <div className="w-px h-5 flex-shrink-0" style={{ background: '#262C36' }} />
+              <Icon.search size={13} style={{ color: '#7B8491', flexShrink: 0 }} />
               <input
                 ref={destInputRef}
                 className="flex-1 bg-transparent outline-none font-syne text-[13px] min-w-0"
-                style={{ color: '#F7F6F4' }}
+                style={{ color: '#EDEFF2' }}
                 placeholder={t('search.placeholder')}
                 value={destQuery}
                 onChange={e => setDestQuery(e.target.value)}
@@ -1690,7 +1703,7 @@ export default function SearchBar({ embedded = false }) {
                 }}
               />
               {destQuery && (
-                <button onMouseDown={e => { e.preventDefault(); setDestQuery('') }} style={{ color: '#8C8884', flexShrink: 0 }}>
+                <button onMouseDown={e => { e.preventDefault(); setDestQuery('') }} style={{ color: '#8A939F', flexShrink: 0 }}>
                   <Icon.close size={11} />
                 </button>
               )}
@@ -1700,26 +1713,26 @@ export default function SearchBar({ embedded = false }) {
           {phase === 'options' && (
             <motion.div className="flex items-center gap-2 w-full min-w-0"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.1, delay: 0.08 }}>
-              <button onClick={() => setPhase('search')} className="flex items-center justify-center flex-shrink-0 transition-colors" style={{ color: '#8C8884' }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4' }} onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}
+              <button onClick={() => setPhase('search')} className="flex items-center justify-center flex-shrink-0 transition-colors" style={{ color: '#8A939F' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }} onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}
               ><Icon.back size={14} /></button>
-              <div className="w-px h-5 flex-shrink-0" style={{ background: '#2C2926' }} />
+              <div className="w-px h-5 flex-shrink-0" style={{ background: '#262C36' }} />
               <div className="flex-1 min-w-0">
-                <p className="font-syne text-[13px] font-medium truncate" style={{ color: '#F7F6F4' }}>{destPoint?.label ?? '—'}</p>
+                <p className="font-syne text-[13px] font-medium truncate" style={{ color: '#EDEFF2' }}>{destPoint?.label ?? '—'}</p>
                 {showActiveInPill && (
-                  <p className="font-mono text-[9px] leading-none mt-0.5" style={{ color: activeModeMeta.color }}>
+                  <p className="font-mono text-[11px] leading-none mt-0.5" style={{ color: activeModeMeta.color }}>
                     {activeModeMeta.label} · {fmtTime(route.duration)}
                   </p>
                 )}
               </div>
               <button onClick={shareRoute} title="Copiar enllaç"
                 className="w-8 h-8 flex items-center justify-center flex-shrink-0 rounded-md transition-colors"
-                style={{ color: shareToast ? '#B8885A' : '#8C8884', background: shareToast ? '#B8885A1A' : 'transparent' }}
+                style={{ color: shareToast ? '#F3B95F' : '#8A939F', background: shareToast ? '#F3B95F1A' : 'transparent' }}
               >
                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none">{shareIconContent}</svg>
               </button>
-              <button onClick={exitToPill} className="w-8 h-8 flex items-center justify-center flex-shrink-0 transition-colors rounded-md" style={{ color: '#8C8884' }}
-                onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4' }} onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}
+              <button onClick={exitToPill} className="w-8 h-8 flex items-center justify-center flex-shrink-0 transition-colors rounded-md" style={{ color: '#8A939F' }}
+                onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2' }} onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}
               ><Icon.close size={11} /></button>
             </motion.div>
           )}
@@ -1734,7 +1747,7 @@ export default function SearchBar({ embedded = false }) {
               initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
             >
-              <div style={{ background: '#151210', border: '1px solid #2C2926', borderRadius: 8, overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.7)' }}>
+              <div style={{ background: '#0E1116', border: '1px solid #262C36', borderRadius: 8, overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.7)' }}>
                 <SuggestionList items={destSugg} loading={destLoading} query={destQuery} onPick={handlePickDestination} />
               </div>
             </motion.div>
@@ -1774,8 +1787,8 @@ export default function SearchBar({ embedded = false }) {
               onClick={showActiveInPill ? () => setPhase('options') : enterSearch}
               className="flex items-center gap-2.5 px-4 py-2.5 transition-all"
               style={{
-                background: '#151210',
-                border: `1px solid ${showActiveInPill ? activeModeMeta.color + '66' : '#2C2926'}`,
+                background: '#0E1116',
+                border: `1px solid ${showActiveInPill ? activeModeMeta.color + '66' : '#262C36'}`,
                 borderRadius: 8,
                 boxShadow: '0 2px 16px rgba(0,0,0,0.4)',
               }}
@@ -1783,18 +1796,18 @@ export default function SearchBar({ embedded = false }) {
               {showActiveInPill ? (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: activeModeMeta.color }} />
-                  <span className="font-syne text-[12px] font-medium truncate max-w-[180px]" style={{ color: '#F7F6F4' }}>
+                  <span className="font-syne text-[12px] font-medium truncate max-w-[180px]" style={{ color: '#EDEFF2' }}>
                     {destPoint?.label ?? destination?.label ?? 'Destí'}
                   </span>
-                  <span className="font-mono text-[10px]" style={{ color: '#6B6865' }}>·</span>
+                  <span className="font-mono text-[11px]" style={{ color: '#6B7480' }}>·</span>
                   <span className="font-syne text-[13px] font-semibold" style={{ color: activeModeMeta.color }}>
                     {fmtTime(route.duration)}
                   </span>
                 </>
               ) : (
                 <>
-                  <span style={{ color: '#8C8884' }}><Icon.search /></span>
-                  <span className="font-syne text-[12px]" style={{ color: '#B0ACA7' }}>{t('search.placeholder')}</span>
+                  <span style={{ color: '#8A939F' }}><Icon.search /></span>
+                  <span className="font-syne text-[12px]" style={{ color: '#A3ABB6' }}>{t('search.placeholder')}</span>
                 </>
               )}
             </button>
@@ -1806,10 +1819,10 @@ export default function SearchBar({ embedded = false }) {
                 title="Copiar enlace"
                 className="w-9 h-9 flex items-center justify-center transition-all"
                 style={{
-                  background: shareToast ? '#B8885A1A' : '#151210',
-                  border: `1px solid ${shareToast ? '#B8885A' : '#2C2926'}`,
+                  background: shareToast ? '#F3B95F1A' : '#0E1116',
+                  border: `1px solid ${shareToast ? '#F3B95F' : '#262C36'}`,
                   borderRadius: 8,
-                  color: shareToast ? '#B8885A' : '#8C8884',
+                  color: shareToast ? '#F3B95F' : '#8A939F',
                 }}
               >
                 {shareToast ? (
@@ -1843,24 +1856,24 @@ export default function SearchBar({ embedded = false }) {
             className="absolute top-4 -translate-x-1/2 z-40 w-[420px] max-w-[92vw]"
             style={{ left: centeredLeft }}
           >
-            <div className="p-3" style={{ background: '#151210', border: '1px solid #2C2926', borderRadius: 8, boxShadow: '0 4px 24px rgba(0,0,0,0.5)' }}>
+            <div className="p-3" style={{ background: '#0E1116', border: '1px solid #262C36', borderRadius: 8, boxShadow: '0 4px 24px rgba(0,0,0,0.5)' }}>
               <div className="flex items-center gap-2">
                 <button
                   onClick={exitToPill}
                   title="Cerrar"
                   className="w-8 h-8 flex items-center justify-center transition-colors flex-shrink-0"
-                  style={{ borderRadius: 6, background: '#211F1B', border: '1px solid #2C2926', color: '#8C8884' }}
+                  style={{ borderRadius: 6, background: '#151920', border: '1px solid #262C36', color: '#8A939F' }}
                 >
                   <Icon.close />
                 </button>
                 <div className="flex items-center gap-2 flex-1 px-3 py-2 transition-colors"
-                  style={{ borderRadius: 6, background: '#211F1B', border: '1px solid #2C2926' }}
+                  style={{ borderRadius: 6, background: '#151920', border: '1px solid #262C36' }}
                 >
-                  <span style={{ color: '#8C8884' }}><Icon.search /></span>
+                  <span style={{ color: '#8A939F' }}><Icon.search /></span>
                   <input
                     ref={destInputRef}
                     className="flex-1 bg-transparent outline-none min-w-0 font-mono text-[13px]"
-                    style={{ color: '#F7F6F4' }}
+                    style={{ color: '#EDEFF2' }}
                     placeholder={t('search.placeholder')}
                     value={destQuery}
                     onChange={e => setDestQuery(e.target.value)}
@@ -1889,7 +1902,7 @@ export default function SearchBar({ embedded = false }) {
               />
 
               {!destQuery && (
-                <div className="mt-3 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em]" style={{ color: '#8C8884' }}>
+                <div className="mt-3 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#8A939F' }}>
                   Escriu una adreça, restaurant o lloc de Barcelona
                 </div>
               )}
@@ -1911,37 +1924,37 @@ export default function SearchBar({ embedded = false }) {
             style={{ left: centeredLeft }}
           >
             <div className="shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
-              style={{ background: '#151210', border: '1px solid #2C2926', borderRadius: 8,
+              style={{ background: '#0E1116', border: '1px solid #262C36', borderRadius: 8,
                        maxHeight: 'calc(100dvh - 80px)', display: 'flex', flexDirection: 'column' }}
             >
               {/* ── HEADER: fixed — back/close + PointFields, suggestions overflow below ── */}
-              <div style={{ flexShrink: 0, position: 'relative', zIndex: 5, background: '#151210' }}>
+              <div style={{ flexShrink: 0, position: 'relative', zIndex: 5, background: '#0E1116' }}>
                 {/* Destination label row */}
-                <div className="flex items-center gap-2 px-3 py-2.5" style={{ borderBottom: '1px solid #2C2926' }}>
+                <div className="flex items-center gap-2 px-3 py-2.5" style={{ borderBottom: '1px solid #262C36' }}>
                   <button
                     onClick={() => setPhase('search')}
                     title="Volver a la búsqueda"
                     className="w-7 h-7 flex items-center justify-center transition-colors flex-shrink-0"
-                    style={{ borderRadius: 6, color: '#8C8884' }}
+                    style={{ borderRadius: 6, color: '#8A939F' }}
                   >
                     <Icon.back />
                   </button>
                   <div className="flex-1 min-w-0">
-                    <p className="font-mono text-[8px] uppercase tracking-[0.14em]" style={{ color: '#8C8884' }}>Destí</p>
-                    <p className="font-syne text-[13px] font-medium truncate" style={{ color: '#F7F6F4' }}>{destPoint?.label ?? '—'}</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: '#8A939F' }}>Destí</p>
+                    <p className="font-syne text-[13px] font-medium truncate" style={{ color: '#EDEFF2' }}>{destPoint?.label ?? '—'}</p>
                   </div>
                   <button
                     onClick={exitToPill}
                     title="Cerrar"
                     className="w-7 h-7 flex items-center justify-center transition-colors flex-shrink-0"
-                    style={{ borderRadius: 6, color: '#8C8884' }}
+                    style={{ borderRadius: 6, color: '#8A939F' }}
                   >
                     <Icon.close />
                   </button>
                 </div>
 
                 {/* Inputs origen / destino editables + swap */}
-                <div className="px-3 pt-3 pb-2 flex flex-col gap-2" style={{ borderBottom: '1px solid #201E1B' }}>
+                <div className="px-3 pt-3 pb-2 flex flex-col gap-2" style={{ borderBottom: '1px solid #171B22' }}>
                   <PointField
                     value={originQuery}
                     onChange={(v) => {
@@ -1997,10 +2010,10 @@ export default function SearchBar({ embedded = false }) {
                   {allFailed && originPoint && destPoint && (
                     <button
                       onClick={() => computePreviews(originPoint, destPoint)}
-                      className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors"
-                      style={{ borderRadius: 6, border: '1px solid #2C2926', color: '#B0ACA7', background: 'transparent' }}
-                      onMouseEnter={e => { e.currentTarget.style.color = '#F7F6F4'; e.currentTarget.style.borderColor = '#8C8884' }}
-                      onMouseLeave={e => { e.currentTarget.style.color = '#B0ACA7'; e.currentTarget.style.borderColor = '#6B6865' }}
+                      className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
+                      style={{ borderRadius: 6, border: '1px solid #262C36', color: '#A3ABB6', background: 'transparent' }}
+                      onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2'; e.currentTarget.style.borderColor = '#8A939F' }}
+                      onMouseLeave={e => { e.currentTarget.style.color = '#A3ABB6'; e.currentTarget.style.borderColor = '#6B7480' }}
                     >
                       <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
                         <path d="M13.5 8A5.5 5.5 0 1 1 8 2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
@@ -2024,11 +2037,11 @@ export default function SearchBar({ embedded = false }) {
                 {/* Estado calculando */}
                 {isLoading && (
                   <div className="px-3 pb-3">
-                    <div className="flex items-center gap-2 px-3 py-2" style={{ borderRadius: 6, background: '#211F1B' }}>
+                    <div className="flex items-center gap-2 px-3 py-2" style={{ borderRadius: 6, background: '#151920' }}>
                       {[0, 150, 300].map(d => (
-                        <span key={d} className="w-1.5 h-1.5 rounded-full animate-bounce" style={{ background: '#B8885A', animationDelay: `${d}ms` }} />
+                        <span key={d} className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#F3B95F', animationDelay: `${d}ms` }} />
                       ))}
-                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] ml-1" style={{ color: '#8C8884' }}>{t('search.calculating')}</span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] ml-1" style={{ color: '#8A939F' }}>{t('search.calculating')}</span>
                     </div>
                   </div>
                 )}
@@ -2037,7 +2050,7 @@ export default function SearchBar({ embedded = false }) {
               {/* ── FOOTER: CTA — always visible at bottom ── */}
               {route?.segments?.length > 0 && !isLoading && (
                 <div className="px-3 py-2.5 flex gap-2 md:hidden"
-                  style={{ flexShrink: 0, borderTop: '1px solid #201E1B' }}
+                  style={{ flexShrink: 0, borderTop: '1px solid #171B22' }}
                 >
                   <button
                     onClick={() => { setPhase('pill') }}
@@ -2045,8 +2058,8 @@ export default function SearchBar({ embedded = false }) {
                     style={{
                       borderRadius: 6,
                       color: '#fff',
-                      background: '#B8885A',
-                      border: '1px solid #B8885A',
+                      background: '#F3B95F',
+                      border: '1px solid #F3B95F',
                     }}
                   >
                     Veure al mapa →

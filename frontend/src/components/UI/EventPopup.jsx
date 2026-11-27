@@ -5,12 +5,12 @@ import { useRouteStore } from '../../store/routeStore'
 import { useChatStore } from '../../store/chatStore'
 
 const CAT_COLOR = {
-  musica:      '#C98E2E',
-  esport:      '#3CB887',
+  musica:      '#FF9F43',
+  esport:      '#4CC38A',
   cultura:     '#8B6AD4',
-  gastronomia: '#B8885A',
-  familia:     '#4D84D4',
-  altres:      '#5A5248',
+  gastronomia: '#F3B95F',
+  familia:     '#4C9BFF',
+  altres:      '#5D6672',
 }
 
 const CAT_LABELS = {
@@ -83,8 +83,8 @@ export default function EventPopup({ popup, onClose }) {
               left,
               top,
               width: popupW,
-              background: '#151210',
-              border: '1px solid #2A2A2A',
+              background: '#0E1116',
+              border: '1px solid #262C36',
               borderRadius: 10,
               boxShadow: '0 8px 32px rgba(0,0,0,0.7)',
             }}
@@ -95,15 +95,15 @@ export default function EventPopup({ popup, onClose }) {
             <div className="px-3.5 pt-3 pb-3.5 flex flex-col gap-2">
               {/* Header */}
               <div className="flex items-start justify-between gap-2">
-                <p className="font-syne text-[13px] font-semibold leading-snug flex-1" style={{ color: '#F7F6F4' }}>
+                <p className="font-syne text-[13px] font-semibold leading-snug flex-1" style={{ color: '#EDEFF2' }}>
                   {event.title}
                 </p>
                 <button
                   onClick={onClose}
                   className="flex-shrink-0 w-5 h-5 flex items-center justify-center rounded"
-                  style={{ color: '#8C8884', background: 'transparent' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#B0ACA7'}
-                  onMouseLeave={e => e.currentTarget.style.color = '#8C8884'}
+                  style={{ color: '#8A939F', background: 'transparent' }}
+                  onMouseEnter={e => e.currentTarget.style.color = '#A3ABB6'}
+                  onMouseLeave={e => e.currentTarget.style.color = '#8A939F'}
                 >
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                     <line x1="1.5" y1="1.5" x2="8.5" y2="8.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
@@ -115,26 +115,26 @@ export default function EventPopup({ popup, onClose }) {
               {/* Meta */}
               <div className="flex flex-col gap-1">
                 {event.place && (
-                  <p className="font-mono text-[10px] truncate" style={{ color: '#9A9692' }}>
+                  <p className="font-mono text-[11px] truncate" style={{ color: '#9AA2AD' }}>
                     {event.place}{event.district ? ` · ${event.district}` : ''}
                   </p>
                 )}
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className="font-mono text-[8px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
+                    className="font-mono text-[10px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
                     style={{ background: color + '18', color, border: `1px solid ${color}33` }}
                   >
                     {CAT_LABELS[event.category] ?? event.category}
                   </span>
                   {event.start && (
-                    <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>
+                    <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
                       {formatDate(event.start, event.end)}
                       {event.time && ` · ${event.time}h`}
                     </span>
                   )}
                 </div>
                 {event.timetable && (
-                  <p className="font-mono text-[9px] leading-relaxed" style={{ color: '#8C8884' }}>
+                  <p className="font-mono text-[11px] leading-relaxed" style={{ color: '#8A939F' }}>
                     {event.timetable}
                   </p>
                 )}
@@ -148,7 +148,7 @@ export default function EventPopup({ popup, onClose }) {
                     return dt.toLocaleDateString('ca', { day: 'numeric', month: 'short' })
                   })
                   return (
-                    <p className="font-mono text-[9px]" style={{ color: '#8C8884' }}>
+                    <p className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
                       Tb: {labels.join(', ')}{extras.length > 3 ? '…' : ''}
                     </p>
                   )
@@ -161,9 +161,9 @@ export default function EventPopup({ popup, onClose }) {
                   <button
                     onClick={handleNavigate}
                     className="w-full py-2 font-syne text-[12px] font-semibold transition-colors"
-                    style={{ borderRadius: 6, background: '#B8885A', color: '#fff' }}
+                    style={{ borderRadius: 6, background: '#F3B95F', color: '#1A1204' }}
                     onMouseEnter={e => e.currentTarget.style.background = '#d4541f'}
-                    onMouseLeave={e => e.currentTarget.style.background = '#B8885A'}
+                    onMouseLeave={e => e.currentTarget.style.background = '#F3B95F'}
                   >
                     Porta'm aquí
                   </button>
@@ -174,7 +174,7 @@ export default function EventPopup({ popup, onClose }) {
                       href={event.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center py-1.5 font-syne text-[10px] font-medium transition-colors"
+                      className="flex-1 flex items-center justify-center py-1.5 font-syne text-[11px] font-medium transition-colors"
                       style={{ borderRadius: 6, background: color + '18', border: `1px solid ${color}44`, color }}
                     >
                       {event.source === 'ticketmaster' ? 'Entrades' : 'Més info'}
@@ -185,10 +185,10 @@ export default function EventPopup({ popup, onClose }) {
                       openChatWithPromptNoFly(`Explica'm més sobre "${event.title}"${event.place ? ` a ${event.place}` : ''}`)
                       onClose()
                     }}
-                    className="flex-1 flex items-center justify-center py-1.5 font-syne text-[10px] font-medium transition-colors"
-                    style={{ borderRadius: 6, background: '#211F1B', border: '1px solid #2A2A2A', color: '#B0ACA7' }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = '#B8885A'; e.currentTarget.style.color = '#B8885A' }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = '#2A2A2A'; e.currentTarget.style.color = '#B0ACA7' }}
+                    className="flex-1 flex items-center justify-center py-1.5 font-syne text-[11px] font-medium transition-colors"
+                    style={{ borderRadius: 6, background: '#151920', border: '1px solid #262C36', color: '#A3ABB6' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = '#F3B95F'; e.currentTarget.style.color = '#F3B95F' }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = '#262C36'; e.currentTarget.style.color = '#A3ABB6' }}
                   >
                     Preguntar
                   </button>

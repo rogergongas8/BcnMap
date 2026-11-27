@@ -95,7 +95,7 @@ export default function NearbyPoiLayer() {
       if (!mapInstance.getLayer(LYR_HOV)) {
         mapInstance.addLayer({
           id: LYR_HOV, type: 'circle', source: SRC,
-          filter: ['==', 1, 0],
+          filter: ['boolean', false],
           paint: {
             'circle-radius': [
               'interpolate', ['linear'], ['zoom'],
@@ -135,7 +135,7 @@ export default function NearbyPoiLayer() {
     if (!mapInstance || !isLoaded) return
     if (!mapInstance.getLayer(LYR_HOV)) return
     mapInstance.setFilter(LYR_HOV,
-      hoveredId != null ? ['==', ['get', 'id'], hoveredId] : ['==', 1, 0]
+      hoveredId != null ? ['==', ['get', 'id'], hoveredId] : ['boolean', false]
     )
   }, [hoveredId, mapInstance, isLoaded])
 

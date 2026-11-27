@@ -122,12 +122,12 @@ export default function HistorySlider() {
             <span
               className="w-1.5 h-1.5 rounded-full flex-shrink-0"
               style={{
-                background: '#3CB887',
-                boxShadow: '0 0 6px #3CB887',
+                background: '#4CC38A',
+                boxShadow: '0 0 6px #4CC38A',
                 animation: 'hsPulse 1.8s ease-in-out infinite',
               }}
             />
-            <span className="font-mono text-[9px] uppercase tracking-[0.14em]" style={{ color: '#3CB887' }}>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#4CC38A' }}>
               Temps real
             </span>
           </motion.button>
@@ -148,21 +148,21 @@ export default function HistorySlider() {
               className="flex items-center gap-1.5 px-2.5 py-1.5 flex-shrink-0 transition-all"
               style={{
                 borderRadius: 6,
-                border: `1px solid ${!isHistorical ? '#3CB88744' : '#2C2926'}`,
-                background: !isHistorical ? '#3CB88718' : '#211F1B',
+                border: `1px solid ${!isHistorical ? '#4CC38A44' : '#262C36'}`,
+                background: !isHistorical ? '#4CC38A18' : '#151920',
               }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                 style={{
-                  background: !isHistorical ? '#3CB887' : '#8C8884',
-                  boxShadow: !isHistorical ? '0 0 6px #3CB887' : 'none',
+                  background: !isHistorical ? '#4CC38A' : '#8A939F',
+                  boxShadow: !isHistorical ? '0 0 6px #4CC38A' : 'none',
                   animation: !isHistorical ? 'hsPulse 1.8s ease-in-out infinite' : 'none',
                 }}
               />
               <span
-                className="font-mono text-[9px] uppercase tracking-[0.14em]"
-                style={{ color: !isHistorical ? '#3CB887' : '#8C8884' }}
+                className="font-mono text-[11px] uppercase tracking-[0.14em]"
+                style={{ color: !isHistorical ? '#4CC38A' : '#8A939F' }}
               >
                 Live
               </span>
@@ -172,11 +172,11 @@ export default function HistorySlider() {
             <div className="flex-1 flex flex-col gap-1.5 min-w-0">
               <div className="flex items-center justify-center h-3.5">
                 {loading ? (
-                  <span className="font-mono text-[9px] uppercase tracking-[0.1em]" style={{ color: '#C98E2E' }}>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#FF9F43' }}>
                     Carregant…
                   </span>
                 ) : isHistorical && displayAt ? (
-                  <span className="font-mono text-[9px]" style={{ color: '#C98E2E' }}>{displayAt}</span>
+                  <span className="font-mono text-[11px]" style={{ color: '#FF9F43' }}>{displayAt}</span>
                 ) : null}
               </div>
 
@@ -190,16 +190,16 @@ export default function HistorySlider() {
                   onChange={handleSliderChange}
                   className="w-full h-[3px] appearance-none cursor-pointer rounded-full outline-none"
                   style={{
-                    background: `linear-gradient(to right, #B8885A ${value}%, #2C2926 ${value}%)`,
+                    background: `linear-gradient(to right, #F3B95F ${value}%, #262C36 ${value}%)`,
                   }}
                 />
               </div>
 
               <div className="flex justify-between">
-                <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>
+                <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
                   {range?.earliest ? formatAt(range.earliest) : '–24h'}
                 </span>
-                <span className="font-mono text-[9px]" style={{ color: '#8C8884' }}>Ara</span>
+                <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>Ara</span>
               </div>
             </div>
 
@@ -207,9 +207,9 @@ export default function HistorySlider() {
             <button
               onClick={handleClose}
               className="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded transition-colors"
-              style={{ color: '#8C8884' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#B0ACA7' }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#8C8884' }}
+              style={{ color: '#8A939F' }}
+              onMouseEnter={e => { e.currentTarget.style.color = '#A3ABB6' }}
+              onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}
               title="Tancar"
             >
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -225,8 +225,8 @@ export default function HistorySlider() {
           -webkit-appearance: none;
           width: 13px; height: 13px;
           border-radius: 50%;
-          background: #B8885A;
-          box-shadow: 0 0 0 2px #151210, 0 0 8px #B8885A80;
+          background: #F3B95F;
+          box-shadow: 0 0 0 2px #0E1116, 0 0 8px #F3B95F80;
           cursor: pointer;
           transition: transform 0.15s;
         }
@@ -234,8 +234,8 @@ export default function HistorySlider() {
         input[type=range]::-moz-range-thumb {
           width: 13px; height: 13px;
           border-radius: 50%;
-          background: #B8885A;
-          box-shadow: 0 0 0 2px #151210, 0 0 8px #B8885A80;
+          background: #F3B95F;
+          box-shadow: 0 0 0 2px #0E1116, 0 0 8px #F3B95F80;
           border: none;
           cursor: pointer;
         }
