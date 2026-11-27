@@ -45,7 +45,7 @@ class AirQualityService
 
     public function getCurrent(): ?array
     {
-        return Cache::get(self::CACHE_KEY);
+        return Cache::get(self::CACHE_KEY) ?? $this->fetch();
     }
 
     private function aqiLevel(int $aqi): string

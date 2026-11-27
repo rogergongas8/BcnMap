@@ -17,6 +17,9 @@ class TrafficService
     // Snapshot en temps real — s'actualitza cada pocs minuts, 12KB
     private const DAT_URL = 'https://opendata-ajuntament.barcelona.cat/data/dataset/transit-trams/resource/2d456eb5-4ea6-4f68-9794-2f3f1a58a933/download/TRAMS_TRAMS.dat';
 
+    // opendata-ajuntament.barcelona.cat answers 502 to Guzzle's default User-Agent.
+    private const USER_AGENT       = 'BcnMap/1.0 (+https://github.com/rogergongas8/BcnMap)';
+
     private const CACHE_KEY        = 'traffic_current';
     private const CACHE_KEY_COORDS = 'traffic_coords';
     private const CACHE_TTL        = 150;
@@ -31,7 +34,7 @@ class TrafficService
                 return [];
             }
 
-            $response = Http::timeout(15)->withoutVerifying()->get(self::DAT_URL);
+            $response = Http::timeout(15)->withoutVerifying()->withUserAgent(self::USER_AGENT)->get(self::DAT_URL);
             if (!$response->successful()) {
                 Log::warning('TrafficService: DAT fetch failed', ['status' => $response->status()]);
                 return [];
@@ -48,7 +51,7 @@ class TrafficService
 
     public function getCurrent(): array
     {
-        return Cache::get(self::CACHE_KEY, []);
+        return Cache::get(self::CACHE_KEY) ?? $this->fetch();
     }
 
     public function getCurrentSummary(): object
@@ -71,8 +74,13 @@ class TrafficService
 
     private function fetchCoords(): array
     {
-        return Cache::remember(self::CACHE_KEY_COORDS, self::CACHE_TTL_COORDS, function () {
-            $response = Http::timeout(15)->withoutVerifying()->get(self::COORDS_URL);
+        $cached = Cache::get(self::CACHE_KEY_COORDS);
+        if (!empty($cached)) {
+            return $cached;
+        }
+
+        $coords = (function () {
+            $response = Http::timeout(15)->withoutVerifying()->withUserAgent(self::USER_AGENT)->get(self::COORDS_URL);
             if (!$response->successful()) return [];
 
             $coords = [];
@@ -117,7 +125,14 @@ class TrafficService
             }
 
             return $coords;
-        });
+        })();
+
+        // Never cache an empty result for a day: a failed download should retry.
+        if (!empty($coords)) {
+            Cache::put(self::CACHE_KEY_COORDS, $coords, self::CACHE_TTL_COORDS);
+        }
+
+        return $coords;
     }
 
     private function parseDat(string $dat, array $coords): array

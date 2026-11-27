@@ -75,7 +75,7 @@ class BusService
 
     public function getCurrent(): array
     {
-        return Cache::get(self::CACHE_KEY, []);
+        return Cache::get(self::CACHE_KEY) ?? $this->fetch();
     }
 
     /**

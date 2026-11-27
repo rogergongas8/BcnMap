@@ -1,8 +1,49 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../../hooks/useAuth'
+import { useLangStore } from '../../store/langStore'
 
 const EASE = [0.32, 0.72, 0, 1]
+
+// The public demo runs serverless without a database, so accounts are off.
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
+
+const DEMO_COPY = {
+  ca: {
+    title: 'Comptes desactivats a la demo',
+    body:  'Aquesta demo pública no té base de dades. El mapa, el xat amb IA i les rutes funcionen igual; els comptes, preferits i trajectes guardats funcionen a la versió completa amb Docker.',
+    cta:   'Entesos',
+  },
+  es: {
+    title: 'Cuentas desactivadas en la demo',
+    body:  'Esta demo pública no tiene base de datos. El mapa, el chat con IA y las rutas funcionan igual; las cuentas, favoritos y trayectos guardados funcionan en la versión completa con Docker.',
+    cta:   'Entendido',
+  },
+  en: {
+    title: 'Accounts are off in the demo',
+    body:  'This public demo runs without a database. The map, the AI chat and routing work as usual; accounts, favourites and saved trips work in the full Docker version.',
+    cta:   'Got it',
+  },
+}
+
+function DemoNotice({ onClose }) {
+  const lang = useLangStore(s => s.lang)
+  const copy = DEMO_COPY[lang] ?? DEMO_COPY.en
+  return (
+    <div className="px-5 py-5">
+      <p className="font-syne text-[15px] font-semibold mb-2" style={{ color: '#EDE8DF' }}>{copy.title}</p>
+      <p className="text-[12.5px] leading-relaxed mb-5" style={{ color: '#9A8F84' }}>{copy.body}</p>
+      <button
+        type="button"
+        onClick={onClose}
+        className="w-full py-2.5 rounded-lg font-mono text-[12px] font-semibold"
+        style={{ background: '#B8885A', color: '#1A0E06', letterSpacing: '0.04em' }}
+      >
+        {copy.cta}
+      </button>
+    </div>
+  )
+}
 
 // Silhoueta minimalista de la skyline de Barcelona per al header
 function SkylineDecor() {
@@ -174,6 +215,7 @@ export default function LoginModal({ onClose }) {
             </div>
           </div>
 
+          {DEMO_MODE ? <DemoNotice onClose={onClose} /> : (<>
           {/* ── Selector de pestanya ── */}
           <div className="px-5 pt-5">
             <div
@@ -277,6 +319,7 @@ export default function LoginModal({ onClose }) {
               {loading ? '…' : tab === 'login' ? 'Entrar' : 'Crear compte'}
             </button>
           </form>
+          </>)}
         </motion.div>
       </motion.div>
     </AnimatePresence>

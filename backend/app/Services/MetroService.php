@@ -159,7 +159,7 @@ class MetroService
 
     public function getCurrent(): array
     {
-        return Cache::get(self::CACHE_STATIONS, []);
+        return Cache::get(self::CACHE_STATIONS) ?? $this->fetch();
     }
 
     // ── Líneas (shapes) ───────────────────────────────────────────────────────
@@ -222,7 +222,7 @@ class MetroService
 
     public function getLines(): array
     {
-        return Cache::get(self::CACHE_LINES, []);
+        return Cache::get(self::CACHE_LINES) ?? $this->fetchLines();
     }
 
     // ── Llegadas en tiempo real ───────────────────────────────────────────────

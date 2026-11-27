@@ -18,6 +18,13 @@ class RouteService
 
     private string $lang = 'ca';
 
+    // Full /route endpoint. VALHALLA_ROUTE_URL lets the serverless demo use a hosted
+    // Valhalla-compatible API (e.g. Stadia Maps) instead of the local container.
+    private function valhallaRouteUrl(): string
+    {
+        return env('VALHALLA_ROUTE_URL') ?: $this->valhallaBase() . '/route';
+    }
+
     private function valhallaBase(): string
     {
         return rtrim(env('VALHALLA_URL', 'http://valhalla:8002'), '/');
@@ -184,7 +191,7 @@ class RouteService
         try {
             $body = $this->autoBody($fromLat, $fromLng, $toLat, $toLng, alternates: 2);
             $r    = Http::timeout(self::VALHALLA_TIMEOUT)
-                ->post($this->valhallaBase() . '/route', $body);
+                ->post($this->valhallaRouteUrl(), $body);
 
             if (!$r->successful()) {
                 return $this->singleSegment('pedestrian', $fromLat, $fromLng, $toLat, $toLng, 'drive');
@@ -298,9 +305,9 @@ class RouteService
         $dLat = (float)$destStation['lat'];   $dLng = (float)$destStation['lng'];
 
         $responses = Http::pool(fn($pool) => [
-            $pool->as('walk1')->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($fromLat, $fromLng, $oLat, $oLng)),
-            $pool->as('bike') ->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->bikeBody($oLat, $oLng, $dLat, $dLng)),
-            $pool->as('walk2')->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($dLat, $dLng, $toLat, $toLng)),
+            $pool->as('walk1')->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($fromLat, $fromLng, $oLat, $oLng)),
+            $pool->as('bike') ->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->bikeBody($oLat, $oLng, $dLat, $dLng)),
+            $pool->as('walk2')->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($dLat, $dLng, $toLat, $toLng)),
         ]);
 
         $walk1 = $this->parseValhalla($responses['walk1'], 'walk');
@@ -449,11 +456,11 @@ class RouteService
                 $alight = $cand['result']['alight_stop'];
                 $oLat = (float)$origin['lat']; $oLng = (float)$origin['lng'];
                 $dLat = (float)$alight['lat']; $dLng = (float)$alight['lng'];
-                $requests[] = $pool->as("w1_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($fromLat, $fromLng, $oLat, $oLng));
-                $requests[] = $pool->as("w2_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($dLat, $dLng, $toLat, $toLng));
+                $requests[] = $pool->as("w1_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($fromLat, $fromLng, $oLat, $oLng));
+                $requests[] = $pool->as("w2_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($dLat, $dLng, $toLat, $toLng));
                 foreach ($allLegCoords[$ci] ?? [] as $li => $stops) {
                     if (count($stops) >= 2) {
-                        $requests[] = $pool->as("b_{$ci}_{$li}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->busLegBody($stops));
+                        $requests[] = $pool->as("b_{$ci}_{$li}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->busLegBody($stops));
                     }
                 }
             }
@@ -654,9 +661,9 @@ class RouteService
                 $aLat = (float)$c['alight']['lat'];      $aLng = (float)$c['alight']['lng'];
                 $xLat = (float)$c['xferStation']['lat']; $xLng = (float)$c['xferStation']['lng'];
                 $dLat = (float)$c['bestDStn']['lat'];    $dLng = (float)$c['bestDStn']['lng'];
-                $reqs[] = $pool->as("w1_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($fromLat, $fromLng, $oLat, $oLng));
-                $reqs[] = $pool->as("wt_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($aLat, $aLng, $xLat, $xLng));
-                $reqs[] = $pool->as("w2_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($dLat, $dLng, $toLat, $toLng));
+                $reqs[] = $pool->as("w1_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($fromLat, $fromLng, $oLat, $oLng));
+                $reqs[] = $pool->as("wt_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($aLat, $aLng, $xLat, $xLng));
+                $reqs[] = $pool->as("w2_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($dLat, $dLng, $toLat, $toLng));
             }
             return $reqs;
         });
@@ -855,8 +862,8 @@ class RouteService
                 $lastTo    = $c['legs'][count($c['legs']) - 1]['to_station'];
                 $oLat = (float)$firstFrom['lat']; $oLng = (float)$firstFrom['lng'];
                 $dLat = (float)$lastTo['lat'];    $dLng = (float)$lastTo['lng'];
-                $reqs[] = $pool->as("w1_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($fromLat, $fromLng, $oLat, $oLng));
-                $reqs[] = $pool->as("w2_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaBase() . '/route', $this->walkBody($dLat, $dLng, $toLat, $toLng));
+                $reqs[] = $pool->as("w1_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($fromLat, $fromLng, $oLat, $oLng));
+                $reqs[] = $pool->as("w2_{$ci}")->timeout(self::VALHALLA_TIMEOUT)->post($this->valhallaRouteUrl(), $this->walkBody($dLat, $dLng, $toLat, $toLng));
             }
             return $reqs;
         });
@@ -1134,7 +1141,7 @@ class RouteService
                 default      => $this->autoBody($fromLat, $fromLng, $toLat, $toLng),
             };
             $r = Http::timeout(self::VALHALLA_TIMEOUT)
-                ->post($this->valhallaBase() . '/route', $body);
+                ->post($this->valhallaRouteUrl(), $body);
             return $this->parseValhalla($r, $costing === 'bicycle' ? 'bike' : 'walk');
         } catch (\Throwable) { return null; }
     }

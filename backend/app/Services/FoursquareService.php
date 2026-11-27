@@ -33,7 +33,12 @@ class FoursquareService
     public function findPlace(string $name, float $lat, float $lng, string $lang = 'ca'): ?array
     {
         $hash = md5($name . round($lat, 4) . round($lng, 4) . $lang);
-        $placeCache = PlaceCache::where('hash_key', $hash)->first();
+        // The serverless demo runs without a database: treat the DB cache as optional.
+        try {
+            $placeCache = PlaceCache::where('hash_key', $hash)->first();
+        } catch (\Throwable) {
+            $placeCache = null;
+        }
 
         // 1. If we have it in DB and it's less than 30 days old, return it instantly
         if ($placeCache && $placeCache->last_fetched_at && $placeCache->last_fetched_at->diffInDays(now()) < 30) {
@@ -45,17 +50,20 @@ class FoursquareService
 
         if ($result !== null) {
             // 3a. Save or update the DB backup
-            PlaceCache::updateOrCreate(
-                ['hash_key' => $hash],
-                [
-                    'name' => $name,
-                    'lat' => $lat,
-                    'lng' => $lng,
-                    'lang' => $lang,
-                    'data' => $result,
-                    'last_fetched_at' => now(),
-                ]
-            );
+            try {
+                PlaceCache::updateOrCreate(
+                    ['hash_key' => $hash],
+                    [
+                        'name' => $name,
+                        'lat' => $lat,
+                        'lng' => $lng,
+                        'lang' => $lang,
+                        'data' => $result,
+                        'last_fetched_at' => now(),
+                    ]
+                );
+            } catch (\Throwable) {
+            }
             return $result;
         }
 
