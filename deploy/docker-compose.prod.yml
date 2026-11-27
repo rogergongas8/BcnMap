@@ -1,0 +1,125 @@
+# Producción en un solo servidor (pensado para Oracle Cloud Always Free, ARM).
+# Uso, desde la raíz del repo:
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
+# El frontend se publica aparte en Vercel.
+
+x-backend-env: &backend-env
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY}
+  APP_URL: https://${BACKEND_DOMAIN}
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_DATABASE: bcnlive
+  DB_USERNAME: bcnlive
+  DB_PASSWORD: ${DB_PASSWORD}
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  CACHE_STORE: redis
+  GROQ_API_KEY: ${GROQ_API_KEY}
+  GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+  OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY}
+  AQICN_API_KEY: ${AQICN_API_KEY}
+  TMB_APP_ID: ${TMB_APP_ID}
+  TMB_APP_KEY: ${TMB_APP_KEY}
+  FOURSQUARE_API_KEY: ${FOURSQUARE_API_KEY:-}
+  OPENTRIPMAP_API_KEY: ${OPENTRIPMAP_API_KEY:-}
+  BROADCAST_CONNECTION: reverb
+  REVERB_APP_ID: bcnlive
+  REVERB_APP_KEY: ${REVERB_APP_KEY}
+  REVERB_APP_SECRET: ${REVERB_APP_SECRET}
+  REVERB_HOST: reverb
+  REVERB_PORT: 8080
+  REVERB_SCHEME: http
+  VALHALLA_URL: http://valhalla:8002
+  CORS_ALLOWED_ORIGINS: ${FRONTEND_URL}
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      BACKEND_DOMAIN: ${BACKEND_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+      - reverb
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    command: sh -c "php artisan migrate --force && php artisan config:cache && php artisan serve --host=0.0.0.0 --port=8000"
+    environment:
+      <<: *backend-env
+      PHP_CLI_SERVER_WORKERS: 4
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  reverb:
+    build: ../backend
+    restart: unless-stopped
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    environment:
+      <<: *backend-env
+      REVERB_HOST: 0.0.0.0
+    depends_on:
+      - redis
+
+  scheduler:
+    build: ../backend
+    restart: unless-stopped
+    command: php artisan schedule:work
+    environment: *backend-env
+    depends_on:
+      - backend
+      - reverb
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bcnlive
+      POSTGRES_USER: bcnlive
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bcnlive"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    restart: unless-stopped
+    volumes:
+      - valhalla_tiles:/custom_files
+    environment:
+      - tile_urls=https://download.bbbike.org/osm/bbbike/Barcelona/Barcelona.osm.pbf
+      - force_rebuild=false
+      - build_tar=false
+      - server_threads=2
+
+volumes:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  redis_data:
+  valhalla_tiles:

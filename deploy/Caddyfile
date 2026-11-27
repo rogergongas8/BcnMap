@@ -1,0 +1,14 @@
+# HTTPS automático (Let's Encrypt) para el dominio de BACKEND_DOMAIN.
+{$BACKEND_DOMAIN} {
+	encode gzip
+
+	# WebSockets de Reverb: pusher-js abre wss://dominio/app/{key}
+	@reverb path /app/* /apps/*
+	handle @reverb {
+		reverse_proxy reverb:8080
+	}
+
+	handle {
+		reverse_proxy backend:8000
+	}
+}
