@@ -1,4 +1,5 @@
 import React from 'react'
+import i18n, { shortDate } from '../../../i18n'
 import { Icons } from '../icons'
 import { useNearbyStore, NEARBY_CATEGORIES } from '../../../store/nearbyStore'
 import { useDrawerStore } from '../../../store/drawerStore'
@@ -56,9 +57,9 @@ function formatEvtDate(start) {
   const d = new Date(start + 'T00:00:00')
   const today = new Date(); today.setHours(0, 0, 0, 0)
   const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1)
-  if (d.getTime() === today.getTime()) return 'Avui'
-  if (d.getTime() === tomorrow.getTime()) return 'Demà'
-  return d.toLocaleDateString('ca', { day: 'numeric', month: 'short' })
+  if (d.getTime() === today.getTime()) return i18n.t('live.today')
+  if (d.getTime() === tomorrow.getTime()) return i18n.t('live.tomorrow')
+  return shortDate(d)
 }
 
 function EventRow({ evt, onSelect, isHovered, onHover }) {
@@ -73,7 +74,7 @@ function EventRow({ evt, onSelect, isHovered, onHover }) {
     >
       <div className="w-[3px] flex-shrink-0 self-stretch transition-colors" style={{ background: isHovered ? color : 'transparent' }} />
       <div className="flex items-start gap-3 px-3.5 py-3 flex-1 min-w-0">
-        <div className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 font-mono text-[10px] font-bold uppercase"
+        <div className="w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 font-mono text-[10px] font-bold"
           style={{ background: color + '18', color, border: `1px solid ${color}33` }}>
           {(evt.category ?? 'ev').slice(0, 2).toUpperCase()}
         </div>
@@ -184,10 +185,10 @@ export default function NearbyView() {
               <Icons.search size={15} />
             </div>
             <p className="font-syne text-[13px] leading-snug max-w-[200px]" style={{ color: '#A3ABB6' }}>
-              Selecciona una categoría per descobrir llocs a prop
+              {i18n.t('live.nearbyEmpty')}
             </p>
             <p className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
-              {NEARBY_CATEGORIES.length} categories disponibles
+              {i18n.t('live.nearbyCount', { count: NEARBY_CATEGORIES.length })}
             </p>
           </div>
         )}

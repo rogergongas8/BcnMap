@@ -22,7 +22,7 @@ function Card({ accent, children }) {
 }
 
 function Label({ children }) {
-  return <p className="font-mono text-[10px] uppercase tracking-[0.14em] mb-0.5" style={{ color: '#555' }}>{children}</p>
+  return <p className="font-mono text-[10px] tracking-[0.14em] mb-0.5" style={{ color: '#555' }}>{children}</p>
 }
 
 function MiniBar({ pct, color }) {
@@ -104,7 +104,7 @@ function MetroTooltip({ object }) {
             {l.name}
           </span>
         ))}
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em]" style={{ color: '#555' }}>{t('tooltip.operational')}</span>
+        <span className="font-mono text-[10px] tracking-[0.12em]" style={{ color: '#555' }}>{t('tooltip.operational')}</span>
       </div>
       <p className="font-syne text-[13px] font-medium truncate mb-2" style={{ color: '#EDEFF2' }}>{object.station_name}</p>
 
@@ -121,7 +121,7 @@ function MetroTooltip({ object }) {
               <div key={li}>
                 <div className="flex items-center gap-1.5 mb-1">
                   <div className="w-[3px] h-3 rounded-full flex-shrink-0" style={{ background: lineColor }} />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: lineColor }}>{l.name}</span>
+                  <span className="font-mono text-[11px] tracking-[0.1em]" style={{ color: lineColor }}>{l.name}</span>
                   <div className="flex-1 h-px" style={{ background: '#1A1A1A' }} />
                 </div>
                 {lineTrains.length === 0 ? (
@@ -165,7 +165,7 @@ function BicingTooltip({ object }) {
     <Card accent={isActive ? C.orange : '#555'}>
       <div className="flex items-center justify-between mb-1">
         <Label>{t('tooltip.bicingStation')}</Label>
-        <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
+        <span className="font-mono text-[10px] tracking-[0.1em] px-1.5 py-0.5 rounded"
           style={{ background: isActive ? '#F3B95F18' : '#12161C', color: isActive ? C.orange : '#555', border: `1px solid ${isActive ? '#F3B95F44' : '#262C36'}` }}>
           {isActive ? t('tooltip.active') : t('tooltip.inactive')}
         </span>
@@ -173,17 +173,17 @@ function BicingTooltip({ object }) {
       <p className="font-syne text-[13px] font-medium truncate mb-2.5" style={{ color: '#EDEFF2' }}>{object.name}</p>
       <div className="flex gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] mb-0.5" style={{ color: '#555' }}>{t('tooltip.mechanical')}</p>
+          <p className="font-mono text-[11px] tracking-[0.1em] mb-0.5" style={{ color: '#555' }}>{t('tooltip.mechanical')}</p>
           <p className="font-mono text-[16px] font-semibold leading-none" style={{ color: C.orange }}>{bikes}</p>
         </div>
         {ebikes > 0 && (
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] mb-0.5" style={{ color: '#555' }}>{t('tooltip.ebikes')}</p>
+            <p className="font-mono text-[11px] tracking-[0.1em] mb-0.5" style={{ color: '#555' }}>{t('tooltip.ebikes')}</p>
             <p className="font-mono text-[16px] font-semibold leading-none" style={{ color: C.green }}>{ebikes}</p>
           </div>
         )}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] mb-0.5" style={{ color: '#555' }}>{t('tooltip.docks')}</p>
+          <p className="font-mono text-[11px] tracking-[0.1em] mb-0.5" style={{ color: '#555' }}>{t('tooltip.docks')}</p>
           <p className="font-mono text-[16px] font-semibold leading-none" style={{ color: '#888' }}>{docks}</p>
         </div>
       </div>
@@ -216,7 +216,7 @@ function EventTooltip({ object }) {
     <Card accent={color}>
       <div className="flex items-center justify-between gap-2 mb-1.5">
         <span
-          className="font-mono text-[10px] uppercase tracking-[0.12em] px-1.5 py-0.5 rounded"
+          className="font-mono text-[10px] tracking-[0.12em] px-1.5 py-0.5 rounded"
           style={{ background: color + '22', color, border: `1px solid ${color}44` }}
         >
           {catLabel}
@@ -268,7 +268,7 @@ function TrafficTooltip({ object }) {
     <Card accent={color}>
       <Label>{t('tooltip.trafficIncident')}</Label>
       <p className="font-syne text-[13px] font-medium truncate mb-1.5" style={{ color: '#EDEFF2' }}>{object.name}</p>
-      <span className="font-mono text-[11px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
+      <span className="font-mono text-[11px] tracking-[0.1em] px-1.5 py-0.5 rounded"
         style={{ background: color + '18', color, border: `1px solid ${color}44` }}>
         {label}
       </span>

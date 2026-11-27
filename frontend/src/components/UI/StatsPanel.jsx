@@ -25,7 +25,7 @@ export default function StatsPanel() {
       <div className="text-white font-mono text-sm font-bold tracking-widest mb-1">
         BCN LIVE
       </div>
-      <div className="text-white/40 text-xs font-mono mb-3">
+      <div className="text-[var(--ink-3)] text-xs font-mono mb-3">
         {lastUpdated
           ? lastUpdated.toLocaleTimeString('ca', { hour: '2-digit', minute: '2-digit' })
           : 'Connectant...'}
@@ -49,7 +49,7 @@ export default function StatsPanel() {
       {pct != null && (
         <div className="mt-2 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#4CC38A' }} />
-          <span className="text-white/40 text-xs font-mono">EN VIVO</span>
+          <span className="text-[var(--ink-3)] text-xs font-mono">EN VIVO</span>
         </div>
       )}
     </motion.div>

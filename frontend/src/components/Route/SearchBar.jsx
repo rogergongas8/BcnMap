@@ -216,11 +216,11 @@ function SuggestionList({ items, loading, query, onPick }) {
             {[0, 150, 300].map(d => (
               <span key={d} className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: `${d}ms` }} />
             ))}
-            <span className="text-[11px] text-white/30 font-mono ml-1">Buscando...</span>
+            <span className="text-[11px] text-[var(--ink-3)] font-mono ml-1">Buscando...</span>
           </div>
         )}
         {!loading && items.length === 0 && (
-          <div className="px-3 py-2.5 text-[11px] text-white/30 font-mono">Sin resultados en Barcelona</div>
+          <div className="px-3 py-2.5 text-[11px] text-[var(--ink-3)] font-mono">Sin resultados en Barcelona</div>
         )}
         {items.map((s, i) => (
           <motion.button
@@ -232,13 +232,13 @@ function SuggestionList({ items, loading, query, onPick }) {
             className="w-full text-left px-3 py-2 flex items-start gap-2.5
               hover:bg-white/[0.06] transition-colors border-b border-white/[0.04] last:border-0"
           >
-            <span className="text-white/40 flex-shrink-0 mt-0.5"><Icon.pin /></span>
+            <span className="text-[var(--ink-3)] flex-shrink-0 mt-0.5"><Icon.pin /></span>
             <span className="flex-1 min-w-0">
               <span className="block text-white/85 text-xs font-mono leading-snug">{s.main ?? s.label}</span>
-              {s.sub && <span className="block text-white/35 text-[11px] font-mono leading-snug truncate">{s.sub}</span>}
+              {s.sub && <span className="block text-[var(--ink-3)] text-[11px] font-mono leading-snug truncate">{s.sub}</span>}
             </span>
             {s.category && s.category !== 'address' && (
-              <span className="text-[11px] font-mono text-white/30 bg-white/[0.05] px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5">
+              <span className="text-[11px] font-mono text-[var(--ink-3)] bg-white/[0.05] px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5">
                 {CATEGORY_LABELS[s.category] ?? s.category}
               </span>
             )}
@@ -403,14 +403,14 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em]"
+            <span className="font-mono text-[11px] tracking-[0.1em]"
                   style={{ color: inefficient ? '#7B8491' : isActive ? color : '#A3ABB6' }}>
               {t(`modes.${mode.id}`)}
             </span>
 
             <div className="flex items-center gap-2">
               {mode.isRecommended && (
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] px-1.5 py-0.5"
+                <span className="font-mono text-[10px] tracking-[0.08em] px-1.5 py-0.5"
                   style={{ background: '#F3B95F', color: '#1A1204', borderRadius: 3 }}>
                   IA
                 </span>
@@ -421,7 +421,7 @@ function ModeCard({ mode, state, isActive, onClick, onPickAlternative, metroLine
                 </span>
               )}
               {data && inefficient && (
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] flex items-center gap-1" style={{ color: '#FF9F43' }}>
+                <span className="font-mono text-[11px] tracking-[0.08em] flex items-center gap-1" style={{ color: '#FF9F43' }}>
                   <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M5 1L9.3 8.5H0.7L5 1Z" stroke="currentColor" strokeWidth="1" fill="none"/><line x1="5" y1="4" x2="5" y2="6.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/><circle cx="5" cy="7.5" r="0.5" fill="currentColor"/></svg>
                   No eficient
                 </span>
@@ -724,7 +724,7 @@ function StepNodeBicing({ name, bikes, ebikes, docks }) {
       </span>
       <div className="flex-1 min-w-0 py-0.5">
         <p className="font-syne text-[12px] font-semibold text-white/85 truncate">{name}</p>
-        <p className="font-mono text-[11px] text-white/40 mt-0.5">
+        <p className="font-mono text-[11px] text-[var(--ink-3)] mt-0.5">
           {bikes != null && `${bikes} ${bikes === 1 ? 'bici' : 'bicis'}`}
           {ebikes != null && bikes != null && ' · '}
           {ebikes != null && `${ebikes} e-bicis`}
@@ -833,7 +833,7 @@ function StepNodeTransfer({ name, fromLine, fromColor, toLine, toColor, toDirect
       {/* Right */}
       <div className="flex-1 min-w-0 py-0.5">
         <p className="font-syne text-[12px] font-semibold text-white/80 truncate leading-tight">{name}</p>
-        <span className="font-mono text-[11px] uppercase tracking-wide" style={{ color: '#ffffff30' }}>
+        <span className="font-mono text-[11px]" style={{ color: '#ffffff30' }}>
           {t('search.transfer')}
           {toDirection && <span style={{ color: toClr + 'bb' }}> · dir. {toDirection}</span>}
         </span>
@@ -1009,7 +1009,7 @@ function RouteStepPanel({ segments, origin, destination, mode }) {
       <div className="flex items-center justify-between px-3 py-2"
         style={{ borderBottom: '1px solid #262C36' }}>
         <div className="flex items-center gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#8A939F' }}>
+          <p className="font-mono text-[11px] tracking-[0.14em]" style={{ color: '#8A939F' }}>
             {isSimpleRoute && allSteps.length > 0 ? t('search.steps') : t('search.stepByStep')}
           </p>
           {isSimpleRoute && totalSteps > 0 && (
@@ -1102,7 +1102,7 @@ function PointField({ value, onChange, onPickSuggestion, onMyLocation, placehold
             type="button"
             onMouseDown={(e) => { e.preventDefault(); onMyLocation() }}
             title="Mi ubicación"
-            className="text-white/30 hover:text-cyan-300 transition-colors flex-shrink-0"
+            className="text-[var(--ink-3)] hover:text-cyan-300 transition-colors flex-shrink-0"
           >
             <Icon.myLocation />
           </button>
@@ -1573,7 +1573,7 @@ export default function SearchBar({ embedded = false }) {
             {allFailed && originPoint && destPoint && (
               <button
                 onClick={() => computePreviews(originPoint, destPoint)}
-                className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
                 style={{ borderRadius: 6, border: '1px solid #262C36', color: '#A3ABB6', background: 'transparent' }}
                 onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2'; e.currentTarget.style.borderColor = '#8A939F' }}
                 onMouseLeave={e => { e.currentTarget.style.color = '#A3ABB6'; e.currentTarget.style.borderColor = '#6B7480' }}
@@ -1595,7 +1595,7 @@ export default function SearchBar({ embedded = false }) {
             <div className="px-3 pb-3">
               <div className="flex items-center gap-2 px-3 py-2" style={{ borderRadius: 6, background: '#151920' }}>
                 {[0, 150, 300].map(d => <span key={d} className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#F3B95F', animationDelay: `${d}ms` }} />)}
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] ml-1" style={{ color: '#8A939F' }}>{t('search.calculating')}</span>
+                <span className="font-mono text-[11px] tracking-[0.1em] ml-1" style={{ color: '#8A939F' }}>{t('search.calculating')}</span>
               </div>
             </div>
           )}
@@ -1886,7 +1886,7 @@ export default function SearchBar({ embedded = false }) {
                     <button
                       type="button"
                       onMouseDown={(e) => { e.preventDefault(); setDestQuery('') }}
-                      className="text-white/30 hover:text-white/70 transition-colors flex-shrink-0"
+                      className="text-[var(--ink-3)] hover:text-white/70 transition-colors flex-shrink-0"
                     >
                       <Icon.close size={12} />
                     </button>
@@ -1902,7 +1902,7 @@ export default function SearchBar({ embedded = false }) {
               />
 
               {!destQuery && (
-                <div className="mt-3 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#8A939F' }}>
+                <div className="mt-3 px-3 py-2 font-mono text-[11px] tracking-[0.1em]" style={{ color: '#8A939F' }}>
                   Escriu una adreça, restaurant o lloc de Barcelona
                 </div>
               )}
@@ -1940,7 +1940,7 @@ export default function SearchBar({ embedded = false }) {
                     <Icon.back />
                   </button>
                   <div className="flex-1 min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: '#8A939F' }}>Destí</p>
+                    <p className="font-mono text-[10px] tracking-[0.14em]" style={{ color: '#8A939F' }}>Destí</p>
                     <p className="font-syne text-[13px] font-medium truncate" style={{ color: '#EDEFF2' }}>{destPoint?.label ?? '—'}</p>
                   </div>
                   <button
@@ -1972,7 +1972,7 @@ export default function SearchBar({ embedded = false }) {
                     <button
                       onClick={handleSwap}
                       title="Intercambiar origen y destino"
-                      className="text-white/30 hover:text-white/80 transition-colors"
+                      className="text-[var(--ink-3)] hover:text-white/80 transition-colors"
                     >
                       <Icon.swap />
                     </button>
@@ -2010,7 +2010,7 @@ export default function SearchBar({ embedded = false }) {
                   {allFailed && originPoint && destPoint && (
                     <button
                       onClick={() => computePreviews(originPoint, destPoint)}
-                      className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors"
+                      className="w-full flex items-center justify-center gap-2 py-2 mt-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
                       style={{ borderRadius: 6, border: '1px solid #262C36', color: '#A3ABB6', background: 'transparent' }}
                       onMouseEnter={e => { e.currentTarget.style.color = '#EDEFF2'; e.currentTarget.style.borderColor = '#8A939F' }}
                       onMouseLeave={e => { e.currentTarget.style.color = '#A3ABB6'; e.currentTarget.style.borderColor = '#6B7480' }}
@@ -2041,7 +2041,7 @@ export default function SearchBar({ embedded = false }) {
                       {[0, 150, 300].map(d => (
                         <span key={d} className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#F3B95F', animationDelay: `${d}ms` }} />
                       ))}
-                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] ml-1" style={{ color: '#8A939F' }}>{t('search.calculating')}</span>
+                      <span className="font-mono text-[11px] tracking-[0.1em] ml-1" style={{ color: '#8A939F' }}>{t('search.calculating')}</span>
                     </div>
                   </div>
                 )}

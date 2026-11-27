@@ -28,8 +28,8 @@ function PointRow({ label, value, active, onClick }) {
     >
       <span className={`w-2 h-2 rounded-full flex-shrink-0 ${active ? 'bg-cyan-400 animate-pulse' : 'bg-white/25'}`} />
       <div className="flex-1 min-w-0">
-        <p className="text-[11px] text-white/35 font-mono uppercase tracking-wider">{label}</p>
-        <p className={`text-xs font-mono truncate ${value ? 'text-white/80' : 'text-white/30'}`}>
+        <p className="text-[11px] text-[var(--ink-3)] font-mono">{label}</p>
+        <p className={`text-xs font-mono truncate ${value ? 'text-white/80' : 'text-[var(--ink-3)]'}`}>
           {active ? 'Haz clic en el mapa...' : (value?.label ?? 'Seleccionar')}
         </p>
       </div>
@@ -66,7 +66,7 @@ export default function RoutePanel() {
               <span className="text-white/70 text-xs font-mono tracking-wider">RUTA</span>
               <button
                 onClick={closePanel}
-                className="text-white/30 hover:text-white/70 transition-colors text-lg leading-none"
+                className="text-[var(--ink-3)] hover:text-white/70 transition-colors text-lg leading-none"
               >×</button>
             </div>
 
@@ -77,7 +77,7 @@ export default function RoutePanel() {
                   key={m.id}
                   onClick={() => setMode(m.id)}
                   className={`py-2 text-[11px] font-mono transition-colors flex flex-col items-center gap-0.5
-                    ${mode === m.id ? 'text-cyan-400 bg-cyan-500/10' : 'text-white/35 hover:text-white/65 bg-transparent'}`}
+                    ${mode === m.id ? 'text-cyan-400 bg-cyan-500/10' : 'text-[var(--ink-3)] hover:text-white/65 bg-transparent'}`}
                 >
                   <span className="text-sm leading-none">{m.icon}</span>
                   <span>{m.label}</span>
@@ -104,7 +104,7 @@ export default function RoutePanel() {
                     setOrigin(destination)
                     setDestination(tmp)
                   }}
-                  className="text-white/20 hover:text-white/50 transition-colors text-xs font-mono"
+                  className="text-[var(--ink-3)] hover:text-white/50 transition-colors text-xs font-mono"
                   title="Intercambiar origen y destino"
                 >⇅</button>
                 <div className="flex-1 h-px bg-white/[0.06]" />
@@ -128,7 +128,7 @@ export default function RoutePanel() {
                     <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: '0ms' }} />
                     <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: '150ms' }} />
                     <span className="w-1.5 h-1.5 bg-cyan-400/60 rounded-full animate-pulse" style={{ animationDelay: '300ms' }} />
-                    <span className="text-xs text-white/35 font-mono ml-1">Calculando...</span>
+                    <span className="text-xs text-[var(--ink-3)] font-mono ml-1">Calculando...</span>
                   </div>
                 )}
                 {!isLoading && error && (
@@ -140,10 +140,10 @@ export default function RoutePanel() {
                       <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full" />
                       <span className="text-cyan-300 text-sm font-mono font-medium">{fmtTime(route.duration)}</span>
                     </div>
-                    <span className="text-white/40 text-xs font-mono">{fmtDist(route.distance)}</span>
+                    <span className="text-[var(--ink-3)] text-xs font-mono">{fmtDist(route.distance)}</span>
                     <button
                       onClick={clearRoute}
-                      className="text-white/25 hover:text-white/60 transition-colors text-xs font-mono"
+                      className="text-[var(--ink-3)] hover:text-white/60 transition-colors text-xs font-mono"
                     >
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
                     </button>
@@ -154,7 +154,7 @@ export default function RoutePanel() {
 
             {/* Hint when no points yet */}
             {!origin && !destination && !picking && (
-              <p className="text-center text-white/20 text-[11px] font-mono pb-3 px-4">
+              <p className="text-center text-[var(--ink-3)] text-[11px] font-mono pb-3 px-4">
                 Haz clic en "Origen" y luego en el mapa
               </p>
             )}

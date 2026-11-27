@@ -33,4 +33,10 @@ i18n
     interpolation: { escapeValue: false },
   })
 
+// Event category label in the current language; unknown ids fall back to the raw id.
+export const catLabel = (id) => (i18n.exists(`live.cat.${id}`) ? i18n.t(`live.cat.${id}`) : id)
+
+// Short date ("6 de des.", "Dec 6") in the current language.
+export const shortDate = (d) => d.toLocaleDateString(i18n.language, { day: 'numeric', month: 'short' })
+
 export default i18n

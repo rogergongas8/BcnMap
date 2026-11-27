@@ -37,7 +37,7 @@ function DataRow({ label, value, sub, pct, color }) {
   return (
     <div className="space-y-1">
       <div className="flex items-baseline justify-between">
-        <span className="text-[11px] font-mono uppercase tracking-[0.12em]" style={{ color: '#8A939F' }}>
+        <span className="text-[11px] font-mono tracking-[0.12em]" style={{ color: '#8A939F' }}>
           {label}
         </span>
         <div className="flex items-baseline gap-1.5">
@@ -62,7 +62,7 @@ function ForecastStrip({ forecast }) {
 
   return (
     <div className="px-3.5 py-3">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2.5" style={{ color: '#8A939F' }}>
+      <p className="font-mono text-[11px] tracking-[0.14em] mb-2.5" style={{ color: '#8A939F' }}>
         {t('weather.forecast')}
       </p>
       <div className="flex gap-1 overflow-x-auto pb-0.5" style={{ scrollbarWidth: 'none' }}>
@@ -110,7 +110,7 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
       <div className="w-full flex items-center justify-between px-3.5 py-2.5 border-b border-[#262C36]">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#4CC38A] animate-pulse" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#8A939F' }}>
+          <span className="font-mono text-[11px] tracking-[0.14em]" style={{ color: '#8A939F' }}>
             {t('hud.realtime')}
           </span>
         </div>
@@ -171,7 +171,7 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
       {/* AQI pollutant detail */}
       {airQuality && (airQuality.pm25 != null || airQuality.pm10 != null || airQuality.no2 != null || airQuality.o3 != null) && (
         <div className="px-3.5 py-3" style={{ borderBottom: '1px solid #171B22' }}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2.5" style={{ color: '#8A939F' }}>
+          <p className="font-mono text-[11px] tracking-[0.14em] mb-2.5" style={{ color: '#8A939F' }}>
             {t('hud.pollutants')}
           </p>
           <div className="space-y-2">
@@ -186,7 +186,7 @@ function HudExpanded({ weather, airQuality, traffic, bicing, forecast, now }) {
               return (
                 <div key={row.label}>
                   <div className="flex justify-between mb-0.5">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#8A939F' }}>{row.label}</span>
+                    <span className="font-mono text-[11px] tracking-[0.1em]" style={{ color: '#8A939F' }}>{row.label}</span>
                     <span className="font-mono text-[11px] tabular-nums" style={{ color }}>{row.value.toFixed(1)}</span>
                   </div>
                   <div className="h-[2px] w-full rounded-full" style={{ background: '#262C36' }}>

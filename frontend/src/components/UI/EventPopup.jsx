@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useMapStore } from '../../store/mapStore'
 import { useRouteStore } from '../../store/routeStore'
 import { useChatStore } from '../../store/chatStore'
+import i18n, { catLabel, shortDate } from '../../i18n'
 
 const CAT_COLOR = {
   musica:      '#FF9F43',
@@ -13,22 +14,18 @@ const CAT_COLOR = {
   altres:      '#5D6672',
 }
 
-const CAT_LABELS = {
-  musica: 'Música', esport: 'Esport', cultura: 'Cultura',
-  gastronomia: 'Gastro', familia: 'Família', altres: 'Altres',
-}
 
 function formatDate(start, end) {
   if (!start) return null
   const s     = new Date(start + 'T00:00:00')
   const today = new Date(); today.setHours(0, 0, 0, 0)
   const tom   = new Date(today); tom.setDate(tom.getDate() + 1)
-  const label = s.getTime() === today.getTime() ? 'Avui'
-              : s.getTime() === tom.getTime()   ? 'Demà'
-              : s.toLocaleDateString('ca', { day: 'numeric', month: 'short' })
+  const label = s.getTime() === today.getTime() ? i18n.t('live.today')
+              : s.getTime() === tom.getTime()   ? i18n.t('live.tomorrow')
+              : shortDate(s)
   if (end && end !== start) {
     const e = new Date(end + 'T00:00:00')
-    return `${label} → ${e.toLocaleDateString('ca', { day: 'numeric', month: 'short' })}`
+    return `${label} → ${shortDate(e)}`
   }
   return label
 }
@@ -121,10 +118,10 @@ export default function EventPopup({ popup, onClose }) {
                 )}
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className="font-mono text-[10px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
+                    className="font-mono text-[10px] tracking-[0.1em] px-1.5 py-0.5 rounded"
                     style={{ background: color + '18', color, border: `1px solid ${color}33` }}
                   >
-                    {CAT_LABELS[event.category] ?? event.category}
+                    {catLabel(event.category)}
                   </span>
                   {event.start && (
                     <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
@@ -145,7 +142,7 @@ export default function EventPopup({ popup, onClose }) {
                   if (!extras.length) return null
                   const labels = extras.slice(0, 3).map(d => {
                     const dt = new Date(d + 'T00:00:00')
-                    return dt.toLocaleDateString('ca', { day: 'numeric', month: 'short' })
+                    return shortDate(dt)
                   })
                   return (
                     <p className="font-mono text-[11px]" style={{ color: '#8A939F' }}>

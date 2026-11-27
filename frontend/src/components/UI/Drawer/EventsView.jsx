@@ -8,15 +8,10 @@ import { useRouteStore } from '../../../store/routeStore'
 import { useDrawerStore } from '../../../store/drawerStore'
 import { fetchRoutePlan } from '../../../services/api'
 import { addReminder, removeReminder, hasReminder } from '../../../hooks/useReminders'
+import i18n, { catLabel, shortDate } from '../../../i18n'
 
-const CATEGORIES = [
-  { id: null,          label: 'Tots' },
-  { id: 'musica',      label: 'Música' },
-  { id: 'cultura',     label: 'Cultura' },
-  { id: 'esport',      label: 'Esport' },
-  { id: 'gastronomia', label: 'Gastro' },
-  { id: 'familia',     label: 'Família' },
-]
+const getCategories = () => [null, 'musica', 'cultura', 'esport', 'gastronomia', 'familia']
+  .map(id => ({ id, label: catLabel(id ?? 'all') }))
 
 const CAT_COLOR = {
   musica:      '#FF9F43',
@@ -27,10 +22,6 @@ const CAT_COLOR = {
   altres:      '#5D6672',
 }
 
-const CAT_LABELS = {
-  musica: 'Música', esport: 'Esport', cultura: 'Cultura',
-  gastronomia: 'Gastro', familia: 'Família', altres: 'Altres',
-}
 
 // Sources that sell tickets directly
 const TICKET_SOURCES = new Set(['ticketmaster', 'songkick'])
@@ -51,13 +42,13 @@ function formatDate(start, end) {
   const today = new Date(); today.setHours(0,0,0,0)
   const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1)
 
-  const label = s.getTime() === today.getTime()   ? 'Avui'
-              : s.getTime() === tomorrow.getTime() ? 'Demà'
-              : s.toLocaleDateString('ca', { day: 'numeric', month: 'short' })
+  const label = s.getTime() === today.getTime()   ? i18n.t('live.today')
+              : s.getTime() === tomorrow.getTime() ? i18n.t('live.tomorrow')
+              : shortDate(s)
 
   if (end && end !== start) {
     const e = new Date(end + 'T00:00:00')
-    return `${label} → ${e.toLocaleDateString('ca', { day: 'numeric', month: 'short' })}`
+    return `${label} → ${shortDate(e)}`
   }
   return label
 }
@@ -77,7 +68,7 @@ function SearchAndFilter({ search, onSearch, activeCategory, onCategory }) {
           ref={inputRef}
           value={search}
           onChange={e => onSearch(e.target.value)}
-          placeholder="Cerca per nom, lloc…"
+          placeholder={i18n.t('live.searchEvents')}
           className="flex-1 bg-transparent font-mono text-[11px] outline-none placeholder-[#353C47]"
           style={{ color: '#EDEFF2' }}
         />
@@ -97,7 +88,7 @@ function SearchAndFilter({ search, onSearch, activeCategory, onCategory }) {
 
       <div className="px-3 py-2">
         <div className="flex gap-1.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-          {CATEGORIES.map(cat => {
+          {getCategories().map(cat => {
             const isActive = activeCategory === cat.id
             const color = cat.id ? CAT_COLOR[cat.id] : '#F3B95F'
             return (
@@ -224,10 +215,10 @@ function EventRow({ event, expanded, onToggle, rowRef }) {
           )}
           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
             <span
-              className="font-mono text-[10px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded flex-shrink-0"
+              className="font-mono text-[10px] tracking-[0.1em] px-1.5 py-0.5 rounded flex-shrink-0"
               style={{ background: color + '18', color, border: `1px solid ${color}33` }}
             >
-              {CAT_LABELS[event.category] ?? event.category}
+              {catLabel(event.category)}
             </span>
             {event.start && (
               <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>
@@ -285,7 +276,7 @@ function EventRow({ event, expanded, onToggle, rowRef }) {
                       if (!extras.length) return null
                       const labels = extras.slice(0, 4).map(d => {
                         const dt = new Date(d + 'T00:00:00')
-                        return dt.toLocaleDateString('ca', { day: 'numeric', month: 'short' })
+                        return shortDate(dt)
                       })
                       return (
                         <p className="font-mono text-[11px] mt-0.5" style={{ color: '#8A939F' }}>
@@ -299,7 +290,7 @@ function EventRow({ event, expanded, onToggle, rowRef }) {
 
               {/* Source */}
               {sourceLabel && (
-                <p className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#353C47' }}>
+                <p className="font-mono text-[11px] tracking-[0.1em]" style={{ color: '#353C47' }}>
                   via {sourceLabel}
                 </p>
               )}
@@ -471,7 +462,7 @@ export default function EventsView() {
     })
   }, [events, activeCategory, searchQuery])
 
-  const activeMeta = CATEGORIES.find(c => c.id === activeCategory)
+  const activeMeta = getCategories().find(c => c.id === activeCategory)
 
   return (
     <>
@@ -488,7 +479,7 @@ export default function EventsView() {
             <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: '#151920', color: '#8A939F' }}>
               <Icons.calendar size={15} />
             </div>
-            <p className="font-syne text-[13px]" style={{ color: '#A3ABB6' }}>Carregant esdeveniments…</p>
+            <p className="font-syne text-[13px]" style={{ color: '#A3ABB6' }}>{i18n.t('live.loadingEvents')}</p>
           </div>
         )}
 
@@ -510,7 +501,7 @@ export default function EventsView() {
         {filtered.length > 0 && (
           <>
             <div className="px-4 py-2" style={{ borderBottom: '1px solid #171B22' }}>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: '#353C47' }}>
+              <span className="font-mono text-[11px] tracking-[0.12em]" style={{ color: '#353C47' }}>
                 {filtered.length} de {events.length}
                 {activeCategory ? ` · ${activeMeta?.label}` : ''}
                 {searchQuery ? ` · "${searchQuery}"` : ''}
@@ -567,7 +558,7 @@ export default function EventsView() {
                   <circle cx="8"   cy="7.5" r="0.8" fill="currentColor"/>
                   <circle cx="10.5" cy="7.5" r="0.8" fill="currentColor"/>
                 </svg>
-                Preguntar a l'assistent
+                {i18n.t('live.askAssistant')}
               </button>
             </div>
           </>

@@ -71,7 +71,7 @@ function DataRow({ label, value, color, pct }) {
   return (
     <div>
       <div className="flex items-baseline justify-between mb-1">
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: '#8A939F' }}>{label}</span>
+        <span className="font-mono text-[11px] tracking-[0.12em]" style={{ color: '#8A939F' }}>{label}</span>
         <span className="font-mono text-[11px] font-medium" style={{ color: color ?? '#EDEFF2' }}>{value}</span>
       </div>
       {pct != null && (
@@ -231,7 +231,7 @@ function TabBar({ active, onChange }) {
         <button
           key={tab.id}
           onClick={() => onChange(tab.id)}
-          className="flex-1 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors relative"
+          className="flex-1 py-2.5 font-mono text-[11px] tracking-[0.1em] transition-colors relative"
           style={{ color: active === tab.id ? '#EDEFF2' : '#8A939F' }}
         >
           {tab.label}
@@ -276,7 +276,7 @@ function InfoTab({ place, enrich, enrichLoading }) {
             <span className="font-mono text-[11px]" style={{ color: '#8A939F' }}>{enrich.price}</span>
           )}
           {enrich.is_open_now != null && (
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] px-2 py-0.5 rounded"
+            <span className="font-mono text-[11px] tracking-[0.08em] px-2 py-0.5 rounded"
               style={{
                 color:      enrich.is_open_now ? C.green : C.red,
                 background: enrich.is_open_now ? `${C.green}18` : `${C.red}18`,
@@ -329,7 +329,7 @@ function InfoTab({ place, enrich, enrichLoading }) {
       {enrich?.wiki_url && (
         <div className="px-4 pb-3" style={{ borderTop: '1px solid #171B22' }}>
           <a href={enrich.wiki_url} target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] transition-colors"
             style={{ color: '#8A939F' }}
             onMouseEnter={e => { e.currentTarget.style.color = '#A3ABB6' }}
             onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}>
@@ -395,7 +395,7 @@ function HorarisTab({ place, enrich, enrichLoading }) {
   return (
     <div className="flex-1 overflow-y-auto min-h-0">
       <div className="px-4 pt-3 pb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-3" style={{ color: '#8A939F' }}>Horari d'obertura</p>
+        <p className="font-mono text-[11px] tracking-[0.14em] mb-3" style={{ color: '#8A939F' }}>Horari d'obertura</p>
 
         {enrich?.is_open_now != null && (
           <div className="mb-3 flex items-center gap-2">
@@ -517,7 +517,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
           <Icons.alert size={18} />
         </div>
         <p className="font-syne text-[13px]" style={{ color: '#A3ABB6' }}>No s'ha pogut calcular</p>
-        <button onClick={onRefetch} className="font-mono text-[11px] uppercase tracking-wide px-3 py-1.5 rounded"
+        <button onClick={onRefetch} className="font-mono text-[11px] px-3 py-1.5 rounded"
           style={{ background: '#151920', border: '1px solid #262C36', color: '#8A939F' }}>
           Reintentar
         </button>
@@ -604,7 +604,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                   <span className="font-mono text-[11px]" style={{ color: '#3A414C' }}>—</span>
                 )}
                 {isRecom && isEfficient && (
-                  <span className="font-mono text-[7px] uppercase tracking-wide px-1.5 py-0.5 rounded-full"
+                  <span className="font-mono text-[7px] px-1.5 py-0.5 rounded-full"
                     style={{ background: m.color + '22', color: m.color, border: `1px solid ${m.color}44` }}>
                     Recomanat
                   </span>
@@ -622,7 +622,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
         {/* Transit Alternatives (if any) */}
         {transitAlts.length > 1 && (
           <div className="px-3 pb-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] px-1 mb-2" style={{ color: '#5D6672' }}>
+            <p className="font-mono text-[11px] tracking-[0.14em] px-1 mb-2" style={{ color: '#5D6672' }}>
               Rutes alternatives
             </p>
             <div className="flex flex-col gap-1.5">
@@ -683,7 +683,7 @@ function RutaTab({ place, onRoute, plan, planLoading, planError, onRefetch }) {
                           )
                         })}
                       </div>
-                      <p className="font-mono text-[11px] text-white/40">
+                      <p className="font-mono text-[11px] text-[var(--ink-3)]">
                         {alt.transfers === 0 ? 'Sense transbords' : `${alt.transfers} transbord${alt.transfers > 1 ? 's' : ''}`}
                       </p>
                     </div>
@@ -759,10 +759,10 @@ function BeachBody({ place }) {
       {/* Amenities */}
       {b.amenities?.length > 0 && (
         <div className="px-4 py-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2" style={{ color: '#8A939F' }}>Serveis</p>
+          <p className="font-mono text-[11px] tracking-[0.14em] mb-2" style={{ color: '#8A939F' }}>Serveis</p>
           <div className="flex flex-wrap gap-1.5">
             {b.amenities.map(a => (
-              <span key={a} className="font-mono text-[11px] px-2 py-1 uppercase tracking-[0.08em]"
+              <span key={a} className="font-mono text-[11px] px-2 py-1 tracking-[0.08em]"
                 style={{ borderRadius: 4, background: '#151920', border: '1px solid #262C36', color: '#A3ABB6' }}>
                 {a === 'lifeguard' ? 'socorrista' : a === 'showers' ? 'dutxes' : a === 'accessible' ? 'accessible' : a}
               </span>
@@ -779,7 +779,7 @@ function BeachBody({ place }) {
 function PinBody({ place }) {
   return (
     <div className="flex-1 px-4 py-4">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] mb-2" style={{ color: '#8A939F' }}>Coordenades</p>
+      <p className="font-mono text-[11px] tracking-[0.14em] mb-2" style={{ color: '#8A939F' }}>Coordenades</p>
       <p className="font-mono text-[12px] tabular-nums" style={{ color: '#A3ABB6' }}>
         {place.lat.toFixed(5)}, {place.lng.toFixed(5)}
       </p>
@@ -896,7 +896,7 @@ export default function PlaceView() {
         <div className="min-w-0 flex-1">
           {place.kind === 'poi' && (
             <button onClick={back}
-              className="flex items-center gap-1 mb-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors"
+              className="flex items-center gap-1 mb-1.5 font-mono text-[11px] tracking-[0.1em] transition-colors"
               style={{ color: '#8A939F' }}
               onMouseEnter={e => { e.currentTarget.style.color = '#A3ABB6' }}
               onMouseLeave={e => { e.currentTarget.style.color = '#8A939F' }}>
@@ -907,7 +907,7 @@ export default function PlaceView() {
             {place.name}
           </h2>
           {place.kind === 'poi' && place.category?.label && (
-            <span className="inline-block mt-1 font-mono text-[10px] uppercase tracking-[0.1em] px-1.5 py-0.5"
+            <span className="inline-block mt-1 font-mono text-[10px] tracking-[0.1em] px-1.5 py-0.5"
               style={{ color: accent, background: `${accent}18`, borderRadius: 3, border: `1px solid ${accent}30` }}>
               {place.category.label}
             </span>
@@ -1013,7 +1013,7 @@ export default function PlaceView() {
                 style={{ borderRadius: 7, background: '#12161C', border: `1px solid ${shared ? '#4C9BFF55' : '#262C36'}`, color: shared ? '#4C9BFF' : '#8A939F' }}
               >
                 <Icons.external size={12} />
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em]">{shared ? 'Copiat!' : 'Compartir'}</span>
+                <span className="font-mono text-[11px] tracking-[0.08em]">{shared ? 'Copiat!' : 'Compartir'}</span>
               </button>
             )}
 

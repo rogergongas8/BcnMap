@@ -73,7 +73,7 @@ export default function NavigationHUD() {
                 style={{ background: '#FF9F4318', borderBottom: '1px solid #FF9F4344' }}
               >
                 <svg width="12" height="12" viewBox="0 0 10 10" fill="none" style={{ color: '#FF9F43', flexShrink: 0 }}><path d="M5 1L9.3 8.5H0.7L5 1Z" stroke="currentColor" strokeWidth="1" fill="none"/><line x1="5" y1="4" x2="5" y2="6.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/><circle cx="5" cy="7.5" r="0.5" fill="currentColor"/></svg>
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#FF9F43' }}>
+                <span className="font-mono text-[11px] tracking-[0.1em]" style={{ color: '#FF9F43' }}>
                   Fora de ruta — recalculant
                 </span>
               </motion.div>
@@ -134,7 +134,7 @@ export default function NavigationHUD() {
               <div className="flex items-center gap-2 min-w-0">
                 {next && (
                   <>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] flex-shrink-0" style={{ color: '#8A939F' }}>
+                    <span className="font-mono text-[11px] tracking-[0.1em] flex-shrink-0" style={{ color: '#8A939F' }}>
                       després
                     </span>
                     <span className="font-mono text-[11px] truncate" style={{ color: '#A3ABB6' }}>

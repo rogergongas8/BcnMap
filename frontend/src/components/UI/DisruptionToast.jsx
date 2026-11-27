@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import i18n from '../../i18n'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icons } from './icons'
 import { useDataStore } from '../../store/dataStore'
@@ -67,7 +68,7 @@ export default function DisruptionToast() {
                 ? 'Nova incidencia al metro'
                 : `${newCount} noves incidencies al metro`}
             </span>
-            <span className="font-mono text-[11px]" style={{ color: '#555' }}>Veure</span>
+            <span className="font-mono text-[11px]" style={{ color: '#555' }}>{i18n.t('live.see')}</span>
           </button>
         </motion.div>
       )}

@@ -91,7 +91,7 @@ function InputField({ id, label, type, value, onChange, required, minLength }) {
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
-        className="font-mono text-[11px] uppercase tracking-[0.18em]"
+        className="font-mono text-[11px] tracking-[0.18em]"
         style={{ color: '#5D6672' }}
       >
         {label}
@@ -200,14 +200,14 @@ export default function LoginModal({ onClose }) {
                   BCN
                 </span>
                 <span
-                  className="font-mono text-[11px] font-medium uppercase"
+                  className="font-mono text-[11px] font-medium"
                   style={{ color: '#F3B95F', letterSpacing: '0.22em' }}
                 >
                   Live
                 </span>
               </div>
               <p
-                className="font-mono text-[11px] uppercase"
+                className="font-mono text-[11px]"
                 style={{ color: '#3E3530', letterSpacing: '0.14em' }}
               >
                 barcelona · mapa en temps real

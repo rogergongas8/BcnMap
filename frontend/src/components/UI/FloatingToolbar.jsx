@@ -65,14 +65,14 @@ function LayersPopover({ onClose }) {
         <p className="text-white text-[12px] font-medium tracking-wide">Capas</p>
         <button
           onClick={onClose}
-          className="text-white/35 hover:text-white/85 w-6 h-6 flex items-center justify-center rounded-md hover:bg-white/[0.05]"
+          className="text-[var(--ink-3)] hover:text-white/85 w-6 h-6 flex items-center justify-center rounded-md hover:bg-white/[0.05]"
         >
           <Icons.close size={12} />
         </button>
       </header>
 
       <section className="px-3 py-3 border-b border-white/[0.04]">
-        <p className="text-white/35 text-[11px] uppercase tracking-[0.15em] mb-2 px-1">Estilo</p>
+        <p className="text-[var(--ink-3)] text-[11px] tracking-[0.15em] mb-2 px-1">Estilo</p>
         <div className="grid grid-cols-3 gap-1">
           {THEMES.map(t => (
             <button
@@ -91,7 +91,7 @@ function LayersPopover({ onClose }) {
       </section>
 
       <section className="px-3 py-3 border-b border-white/[0.04]">
-        <p className="text-white/35 text-[11px] uppercase tracking-[0.15em] mb-2 px-1">Capas de datos</p>
+        <p className="text-[var(--ink-3)] text-[11px] tracking-[0.15em] mb-2 px-1">Capas de datos</p>
         <div className="flex flex-col gap-1">
           {DATA_LAYERS.map(layer => {
             const isActive = activeLayers.includes(layer.id)
@@ -120,8 +120,8 @@ function LayersPopover({ onClose }) {
                     {disruptions.length}
                   </span>
                 )}
-                {isActive && layer.id !== 'metro' && <span className="text-white/40 text-[11px]">on</span>}
-                {isActive && layer.id === 'metro' && disruptions.length === 0 && <span className="text-white/40 text-[11px]">on</span>}
+                {isActive && layer.id !== 'metro' && <span className="text-[var(--ink-3)] text-[11px]">on</span>}
+                {isActive && layer.id === 'metro' && disruptions.length === 0 && <span className="text-[var(--ink-3)] text-[11px]">on</span>}
               </button>
             )
           })}
@@ -129,18 +129,18 @@ function LayersPopover({ onClose }) {
       </section>
 
       <section className="px-3 py-3">
-        <p className="text-white/35 text-[11px] uppercase tracking-[0.15em] mb-2 px-1">Específico de Barcelona</p>
+        <p className="text-[var(--ink-3)] text-[11px] tracking-[0.15em] mb-2 px-1">Específico de Barcelona</p>
         <button
           onClick={toggleBeaches}
           className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] transition-colors w-full
             ${showBeaches ? 'bg-white/[0.06] text-white' : 'text-white/55 hover:bg-white/[0.04] hover:text-white/85'}
           `}
         >
-          <span className={showBeaches ? 'text-sky-300' : 'text-white/45'}>
+          <span className={showBeaches ? 'text-sky-300' : 'text-[var(--ink-3)]'}>
             <Icons.beach size={13} />
           </span>
           <span className="flex-1 text-left">Platges</span>
-          {showBeaches && <span className="text-white/40 text-[11px]">on</span>}
+          {showBeaches && <span className="text-[var(--ink-3)] text-[11px]">on</span>}
         </button>
       </section>
     </motion.div>
@@ -203,7 +203,7 @@ function ProfileButton() {
           >
             <div className="px-3 py-2.5 border-b border-white/[0.06]">
               <p className="text-white/80 text-[12px] font-medium truncate">{user?.name}</p>
-              <p className="text-white/35 text-[11px] font-mono truncate">{user?.email}</p>
+              <p className="text-[var(--ink-3)] text-[11px] font-mono truncate">{user?.email}</p>
             </div>
             <button
               onClick={async () => { setOpen(false); await logout() }}

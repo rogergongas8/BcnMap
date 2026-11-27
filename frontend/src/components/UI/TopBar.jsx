@@ -85,7 +85,7 @@ function LayersDropdown({ onClose }) {
       </header>
 
       <section className="px-3 py-2.5" style={{ borderBottom: '1px solid #171B22' }}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.15em] mb-2" style={{ color: '#8A939F' }}>{t('topbar.mapStyle')}</p>
+        <p className="font-mono text-[11px] tracking-[0.15em] mb-2" style={{ color: '#8A939F' }}>{t('topbar.mapStyle')}</p>
         <div className="grid grid-cols-3 gap-1">
           {THEME_IDS.map(id => (
             <button key={id} onClick={() => setMapTheme(id)}
@@ -102,7 +102,7 @@ function LayersDropdown({ onClose }) {
       </section>
 
       <section className="px-3 py-2.5" style={{ borderBottom: '1px solid #171B22' }}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.15em] mb-2" style={{ color: '#8A939F' }}>{t('topbar.liveData')}</p>
+        <p className="font-mono text-[11px] tracking-[0.15em] mb-2" style={{ color: '#8A939F' }}>{t('topbar.liveData')}</p>
         <div className="flex flex-col gap-0.5">
           {LAYER_DEFS.map(layer => {
             const on = activeLayers.includes(layer.id)

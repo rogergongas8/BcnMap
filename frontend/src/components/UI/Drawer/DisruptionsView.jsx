@@ -62,7 +62,7 @@ export default function DisruptionsView() {
     <div className="flex-1 overflow-y-auto min-h-0">
       <div className="px-4 py-2.5 flex items-center gap-2" style={{ borderBottom: '1px solid #171B22' }}>
         <span style={{ color: '#FF5D63' }}><Icons.alert size={11} /></span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#FF5D63' }}>
+        <span className="font-mono text-[11px] tracking-[0.14em]" style={{ color: '#FF5D63' }}>
           {disruptions.length} {disruptions.length === 1 ? 'incidencia activa' : 'incidencies actives'}
         </span>
       </div>
@@ -90,7 +90,7 @@ export default function DisruptionsView() {
                     {d.description}
                   </p>
                   <p
-                    className="font-mono text-[11px] mt-1 uppercase tracking-[0.08em]"
+                    className="font-mono text-[11px] mt-1 tracking-[0.08em]"
                     style={{ color: '#8A939F' }}
                   >
                     Metro Barcelona

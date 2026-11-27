@@ -83,7 +83,7 @@ export default function PreferencesModal({ onClose }) {
         <div className="px-5 py-4 flex flex-col gap-5">
           {/* Bicing toggle */}
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.15em] mb-3" style={{ color: '#8A939F' }}>Bicing</p>
+            <p className="font-mono text-[11px] tracking-[0.15em] mb-3" style={{ color: '#8A939F' }}>Bicing</p>
             <button
               onClick={() => setHasBicing(v => !v)}
               className="w-full flex items-center justify-between px-3.5 py-3 rounded-lg transition-all"
@@ -115,7 +115,7 @@ export default function PreferencesModal({ onClose }) {
 
           {/* Mode preferences */}
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.15em] mb-3" style={{ color: '#8A939F' }}>Modes a evitar</p>
+            <p className="font-mono text-[11px] tracking-[0.15em] mb-3" style={{ color: '#8A939F' }}>Modes a evitar</p>
             <div className="flex flex-col gap-1.5">
               {MODES.map(m => {
                 const avoided = avoidModes.has(m.id)
@@ -135,7 +135,7 @@ export default function PreferencesModal({ onClose }) {
                     />
                     <span className="font-syne text-[12px] flex-1" style={{ color: avoided ? '#6B7480' : '#A3ABB6' }}>{m.label}</span>
                     {avoided && (
-                      <span className="font-mono text-[11px] uppercase tracking-wide" style={{ color: '#6B7480' }}>Evitat</span>
+                      <span className="font-mono text-[11px]" style={{ color: '#6B7480' }}>Evitat</span>
                     )}
                   </button>
                 )
@@ -146,7 +146,7 @@ export default function PreferencesModal({ onClose }) {
           {/* Max walk */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="font-mono text-[11px] uppercase tracking-[0.15em]" style={{ color: '#8A939F' }}>Maxim a peu sense alternativa</p>
+              <p className="font-mono text-[11px] tracking-[0.15em]" style={{ color: '#8A939F' }}>Maxim a peu sense alternativa</p>
               <span className="font-syne text-[13px] font-semibold" style={{ color: '#F3B95F' }}>{maxWalk} min</span>
             </div>
             <input

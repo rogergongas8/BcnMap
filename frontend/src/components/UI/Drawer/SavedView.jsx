@@ -31,7 +31,7 @@ function EmptyState({ icon: Icon, title, description, highlightIcon: HighlightIc
       {HighlightIcon && highlightText && (
         <div className="mt-4 px-3 py-1.5 rounded-lg flex items-center gap-2" style={{ background: '#12161C', border: '1px solid #262C36' }}>
           <HighlightIcon size={12} style={{ color: '#8A939F' }} />
-          <span className="font-mono text-[11px] uppercase tracking-[0.05em]" style={{ color: '#A3ABB6' }}>{highlightText}</span>
+          <span className="font-mono text-[11px] tracking-[0.05em]" style={{ color: '#A3ABB6' }}>{highlightText}</span>
         </div>
       )}
     </div>

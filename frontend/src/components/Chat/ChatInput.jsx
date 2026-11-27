@@ -80,7 +80,7 @@ export default function ChatInput({ onSend, isLoading }) {
               />
             ))}
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em]" style={{ color: '#F3B95F' }}>
+          <span className="font-mono text-[11px] tracking-[0.12em]" style={{ color: '#F3B95F' }}>
             {transcript || 'Escoltant…'}
           </span>
         </div>

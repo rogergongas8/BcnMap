@@ -25,7 +25,7 @@ export default function WeatherWidget() {
         </span>
         <div>
           <div className="text-white/60 text-xs capitalize">{weather.description}</div>
-          <div className="text-white/40 text-xs">{weather.wind_speed} m/s vent</div>
+          <div className="text-[var(--ink-3)] text-xs">{weather.wind_speed} m/s vent</div>
         </div>
       </div>
 
@@ -35,7 +35,7 @@ export default function WeatherWidget() {
           <span className="text-xs font-mono" style={{ color: aqiColor }}>
             AQI {airQuality.aqi}
           </span>
-          <span className="text-white/40 text-xs">{airQuality.level}</span>
+          <span className="text-[var(--ink-3)] text-xs">{airQuality.level}</span>
         </div>
       )}
     </motion.div>

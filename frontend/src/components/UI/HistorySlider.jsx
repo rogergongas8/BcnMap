@@ -127,7 +127,7 @@ export default function HistorySlider() {
                 animation: 'hsPulse 1.8s ease-in-out infinite',
               }}
             />
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: '#4CC38A' }}>
+            <span className="font-mono text-[11px] tracking-[0.14em]" style={{ color: '#4CC38A' }}>
               Temps real
             </span>
           </motion.button>
@@ -161,7 +161,7 @@ export default function HistorySlider() {
                 }}
               />
               <span
-                className="font-mono text-[11px] uppercase tracking-[0.14em]"
+                className="font-mono text-[11px] tracking-[0.14em]"
                 style={{ color: !isHistorical ? '#4CC38A' : '#8A939F' }}
               >
                 Live
@@ -172,7 +172,7 @@ export default function HistorySlider() {
             <div className="flex-1 flex flex-col gap-1.5 min-w-0">
               <div className="flex items-center justify-center h-3.5">
                 {loading ? (
-                  <span className="font-mono text-[11px] uppercase tracking-[0.1em]" style={{ color: '#FF9F43' }}>
+                  <span className="font-mono text-[11px] tracking-[0.1em]" style={{ color: '#FF9F43' }}>
                     Carregant…
                   </span>
                 ) : isHistorical && displayAt ? (

@@ -28,11 +28,11 @@ export default class ErrorBoundary extends React.Component {
 
           <div className="flex items-center gap-3 mb-4">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span className="text-red-400/90 text-xs font-mono tracking-[0.2em] uppercase">System fault</span>
+            <span className="text-red-400/90 text-xs font-mono tracking-[0.2em]">System fault</span>
           </div>
 
           <h2 className="text-white text-lg font-medium mb-2">Algo ha fallado en BCN Live</h2>
-          <p className="text-white/40 text-sm leading-relaxed mb-6">
+          <p className="text-[var(--ink-3)] text-sm leading-relaxed mb-6">
             Hemos detectado un error en la interfaz. Puedes intentarlo de nuevo o recargar la página.
           </p>
 
