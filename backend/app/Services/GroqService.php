@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Log;
 class GroqService
 {
     private const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-    private const MODEL   = 'llama-3.3-70b-versatile';
 
     public function chat(string $userMessage, string $cityContext, array $history = [], string $lang = 'ca'): array
     {
@@ -108,10 +107,11 @@ PROMPT;
             $response = Http::withToken(config('services.groq.key'))
                 ->timeout(20)
                 ->post(self::API_URL, [
-                    'model'           => self::MODEL,
-                    'messages'        => $messages,
-                    'temperature'     => 0.7,
-                    'max_tokens'      => 1024,
+                    'model'            => config('services.groq.model'),
+                    'messages'         => $messages,
+                    'temperature'      => 0.7,
+                    'max_tokens'       => 2048,
+                    'reasoning_effort' => 'low',
                     'response_format' => ['type' => 'json_object'],
                 ]);
 
@@ -184,10 +184,11 @@ PROMPT;
             $response = Http::withToken(config('services.groq.key'))
                 ->timeout(10)
                 ->post(self::API_URL, [
-                    'model'       => self::MODEL,
-                    'messages'    => [['role' => 'user', 'content' => $prompt]],
-                    'temperature' => 0.6,
-                    'max_tokens'  => 300,
+                    'model'            => config('services.groq.model'),
+                    'messages'         => [['role' => 'user', 'content' => $prompt]],
+                    'temperature'      => 0.6,
+                    'max_tokens'       => 800,
+                    'reasoning_effort' => 'low',
                 ]);
 
             if ($response->successful()) {

@@ -30,7 +30,7 @@
 - Laravel Sanctum (autenticación API token)
 
 ### IA y Routing
-- Groq API — modelo `gemma2-9b-it` (gratuito, buena adherencia a JSON)
+- Groq API — modelo `openai/gpt-oss-120b` por defecto, configurable con `GROQ_MODEL` (gratuito, JSON mode, reasoning_effort low)
 - Valhalla (Docker, :8002) — routing foot/bicycle/auto con instrucciones en español
 - MetroRouter interno — Dijkstra con penalización de transbordos (240s), velocidad 6.5 m/s
 
@@ -166,7 +166,7 @@ BcnMap/
     │   │   ├── WeatherController.php
     │   │   └── AirQualityController.php
     │   └── Services/
-    │       ├── GroqService.php             ← gemma2-9b-it, system prompt con plan_trip/open_place/calculate_route
+    │       ├── GroqService.php             ← modelo en config(services.groq.model), system prompt con plan_trip/open_place/calculate_route
     │       ├── CityContextService.php      ← buildBaseContext() + appendUserData(), incluye disrupciones metro
     │       ├── RouteService.php            ← calculate() + planMultimodal() + scoreRoutes()
     │       ├── MetroRouter.php             ← Dijkstra, penalización transbordos 240s
@@ -370,7 +370,7 @@ Tres temas en `MAP_THEMES` (MapContainer.jsx):
 | 3 | Pipeline de datos (tráfico, Bicing, clima, aire, metro, bus) | ✅ |
 | 4 | Capas del mapa con datos reales (deck.gl) | ✅ |
 | 5 | WebSockets tiempo real (Laravel Reverb) | ✅ |
-| 6 | Chat IA (Groq gemma2-9b-it, map_actions, Redis context cache) | ✅ |
+| 6 | Chat IA (Groq gpt-oss-120b, map_actions, Redis context cache) | ✅ |
 | 7 | Slider histórico 24h (timeStore, HistorySlider, useMapData) | ✅ |
 
 ### v2 — Features avanzadas
